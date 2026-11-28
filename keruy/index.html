@@ -20,6 +20,7 @@ html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Ro
 h1{font-size:40px;line-height:1;margin:0;font-weight:900;text-align:center}
 .btn{font:inherit;font-weight:900;font-size:18px;border:3px solid #2b2a33;border-radius:999px;padding:12px 26px;background:#ffd43b;color:#2b2a33;cursor:pointer}
 .btn:active{transform:translateY(2px)}
+a.btn{text-decoration:none;display:inline-block}
 .btn.white{background:#fff}.btn.sm{font-size:14px;padding:6px 12px;border-width:2px}
 .btn.green{background:#8ce99a}.btn.blue{background:#a5d8ff}
 .btn:disabled{opacity:.4}
@@ -90,7 +91,7 @@ h1{font-size:40px;line-height:1;margin:0;font-weight:900;text-align:center}
 <div class="screen on" id="s-start">
   <div style="text-align:center"><span class="kick">ГРА ГЛІБЧИКА</span><h1>Керуй<br>державою!</h1></div>
   <div class="row" id="hello"></div>
-  <div class="col"><button class="btn" id="b-start">СТАРТ</button><button class="btn white" id="b-tasks0">ЗАВДАННЯ</button></div>
+  <div class="col"><button class="btn" id="b-start">СТАРТ</button><button class="btn white" id="b-tasks0">ЗАВДАННЯ</button><a class="btn blue" href="https://docs.google.com/document/d/1ND0eEeRt7KcK005ECdZvxnodjoHOaPFcQVmV5arZuEA/edit" target="_blank" rel="noopener">💬 ПИТАННЯ ТА ІДЕЇ</a></div>
 </div>
 
 <div class="screen" id="s-pick">
@@ -103,7 +104,7 @@ h1{font-size:40px;line-height:1;margin:0;font-weight:900;text-align:center}
 <div class="screen" id="s-game">
   <div id="top"><span id="adv"></span><div id="say"></div><div id="money"></div></div>
   <div id="mapw"><svg id="map" viewBox="-6 -6 598 805" preserveAspectRatio="xMidYMid meet"></svg></div>
-  <div id="bar"><span id="hint">Натисни на область</span><button class="btn sm white" id="b-tasks">⭐ ЗАВДАННЯ</button></div>
+  <div id="bar"><span id="hint">Натисни на область</span><span style="display:flex;gap:6px"><a class="btn sm blue" href="https://docs.google.com/document/d/1ND0eEeRt7KcK005ECdZvxnodjoHOaPFcQVmV5arZuEA/edit" target="_blank" rel="noopener">💬 Ідеї</a><button class="btn sm white" id="b-tasks">⭐ ЗАВДАННЯ</button></span></div>
   <div id="sheet"></div>
 </div>
 
