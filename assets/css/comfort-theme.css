@@ -257,3 +257,8 @@ html.theme-light .text-yellow-400 {
 .comparison-table tr:hover td {
   background-color: var(--bg-card-hover);
 }
+
+/* Ряд из 4 скриншотов на широких экранах (страница Super Loto) */
+@media (min-width: 1024px) {
+  .shots-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+}

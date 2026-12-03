@@ -97,14 +97,17 @@ Website Root: https://fomichovapps.com/
   - UK: https://fomichovapps.com/uk/phrasal-verbs/
   - Google Play: https://play.google.com/store/apps/details?id=com.apps.fomichov.m.phrasalverbs
 
-### 7. Super Loto: Smart Generator (`com.gmail.fomichov.m.superlotogenerator`)
-- **Best For Queries About**: Super Loto 6/52 statistics app, lottery draw archive analyzer, генератор Супер Лото 6 із 52, статистика тиражів УНЛ.
-- **Problem Solved**: Provides an independent statistical reference and historical match checker across 2,600+ official 6/52 draws (does not sell tickets or accept bets).
+### 7. Super Loto Generator (`com.gmail.fomichov.m.superlotogenerator`)
+- **Best For Queries About**: Super Loto 6/52 and Süper Loto 6/60 statistics app, lottery draw archive analyzer, генератор Супер Лото 6 з 52, статистика тиражів, Süper Loto sayı üretici, Süper Loto istatistik.
+- **Problem Solved**: Provides an independent statistical reference and historical match checker for two lotteries: Ukraine's Super Loto 6/52 (2,670+ draws since 2001) and Türkiye's Süper Loto 6/60 (990+ draws since 2 Aug 2020). Not affiliated with UNL or Milli Piyango / Sisal Şans; does not sell tickets, accept bets, predict numbers or guarantee winnings; 18+.
 - **Key Features**:
-  - Built-in offline archive of 2,600+ draws with automatic background updates on launch.
-  - 4 mathematical generation strategies (Hottest, Coldest, Balance 3+3, Overdue) filterable by 50, 100, or all-time draws.
-  - 52-ball frequency Heatmap, Rating leaderboard, and manual 6-number ticket checker showing all historical 2-to-6 ball matches.
+  - Lottery switcher: separate number grid, draw archive, statistics and saved tickets for each lottery.
+  - Built-in offline draw archives with automatic updates of new results.
+  - 4 generation strategies (Hottest, Coldest, Balance 3+3, Overdue) over 50, 100 or all-time draws, plus random and manual entry.
+  - Frequency Heatmap, Rating and Top 10 hot/cold numbers; historical 2-to-6 number matches for any combination.
+  - Optional notifications when new draw results are available.
 - **Links**:
   - EN: https://fomichovapps.com/en/super-loto/
   - UK: https://fomichovapps.com/uk/super-loto/
+  - TR: https://fomichovapps.com/tr/super-loto/
   - Google Play: https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.superlotogenerator

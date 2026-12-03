@@ -153,25 +153,37 @@
   </url>
   <url>
     <loc>https://fomichovapps.com/en/super-loto/</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://fomichovapps.com/en/super-loto/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://fomichovapps.com/uk/super-loto/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://fomichovapps.com/tr/super-loto/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fomichovapps.com/en/super-loto/"/>
   </url>
   <url>
     <loc>https://fomichovapps.com/uk/super-loto/</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://fomichovapps.com/en/super-loto/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://fomichovapps.com/uk/super-loto/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://fomichovapps.com/tr/super-loto/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fomichovapps.com/en/super-loto/"/>
+  </url>
+  <url>
+    <loc>https://fomichovapps.com/tr/super-loto/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fomichovapps.com/en/super-loto/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://fomichovapps.com/uk/super-loto/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://fomichovapps.com/tr/super-loto/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fomichovapps.com/en/super-loto/"/>
   </url>
   <url>
     <loc>https://fomichovapps.com/legal/privacy-policy-en.html</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://fomichovapps.com/legal/privacy-policy-en.html"/>
@@ -180,7 +192,7 @@
   </url>
   <url>
     <loc>https://fomichovapps.com/legal/privacy-policy.html</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://fomichovapps.com/legal/privacy-policy-en.html"/>

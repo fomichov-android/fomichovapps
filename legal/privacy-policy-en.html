@@ -48,7 +48,7 @@
         Official Document • Google Play Data Safety Compliant
       </div>
       <h1 class="text-2xl sm:text-4xl font-extrabold text-white">Unified Privacy Policy</h1>
-      <p class="text-xs sm:text-sm text-slate-400">Effective Date &amp; Last Updated: <strong>November 1, 2026</strong> • Developer: <strong>Maksym Fomichov</strong> (Developer ID: 5082361350201276993)</p>
+      <p class="text-xs sm:text-sm text-slate-400">Effective Date &amp; Last Updated: <strong>December 3, 2026</strong> • Developer: <strong>Maksym Fomichov</strong> (Developer ID: 5082361350201276993)</p>
     </div>
 
     <!-- Quick Navigation by App -->
@@ -139,11 +139,11 @@
             </tr>
             <tr>
               <td>
-                <strong class="text-white block">Super Loto: Smart Generator</strong>
+                <strong class="text-white block">Super Loto Generator</strong>
                 <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.superlotogenerator" target="_blank" rel="noopener" class="font-mono text-xs text-brand-blue hover:underline">com.gmail.fomichov.m.superlotogenerator</a>
               </td>
-              <td>Local saved combinations + background sync of public historical draw results.</td>
-              <td>Google AdMob, AppLovin SDK, Firebase Analytics &amp; Crashlytics, Google Play Billing (Premium).</td>
+              <td>Local saved combinations and notes + download of public draw results (data.fomichovapps.com). Optional new-draw notifications.</td>
+              <td>Google AdMob, Google UMP (consent), Firebase Analytics, Google Play Billing (Premium), Google Play In-App Review &amp; In-App Updates.</td>
             </tr>
           </tbody>
         </table>
@@ -228,14 +228,29 @@
       <!-- 3.7 Super Loto -->
       <div id="super-loto" class="bg-brand-card border border-amber-500/40 rounded-2xl p-5 space-y-2.5 scroll-mt-24">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-lg font-bold text-brand-amber">3.7. Super Loto: Smart Generator (com.gmail.fomichov.m.superlotogenerator)</h3>
+          <h3 class="text-lg font-bold text-brand-amber">3.7. Super Loto Generator (com.gmail.fomichov.m.superlotogenerator)</h3>
           <span class="text-xs font-mono px-2 py-0.5 rounded bg-[#0a0f1d] border border-brand-border text-slate-300">#super-loto</span>
         </div>
         <p class="text-xs sm:text-sm text-slate-300">
-          User-saved combinations and custom ticket notes are stored locally on your device. Internet access is used solely to fetch publicly available historical draw results (unl.ua) and verify Google Play purchases.
+          <strong>Lotteries.</strong> The app supports two lotteries: Super Loto 6/52 (Ukraine) and Süper Loto 6/60 (Türkiye). Your lottery choice is stored on the device only.
         </p>
         <p class="text-xs sm:text-sm text-slate-300">
-          <strong>Mandatory Non-Gambling Disclaimer:</strong> Super Loto Generator is an independent statistical and analytical reference utility and is not affiliated with UNL. The app <strong>does not sell lottery tickets, does not accept bets, does not facilitate real-money gambling, and does not guarantee winnings</strong>.
+          <strong>Local data.</strong> Saved combinations, their notes and settings (theme, palette, selected lottery, notifications) are stored only on your device and are never sent to the developer. You can delete them in the app or by clearing the app's data.
+        </p>
+        <p class="text-xs sm:text-sm text-slate-300">
+          <strong>Draw results.</strong> Draw archives are built into the app; new results are downloaded from <code>data.fomichovapps.com</code> (hosted on GitHub Pages), which collects them from publicly available sources. Like any web server, it receives standard technical request data (IP address, time, User-Agent); no personal user data is sent.
+        </p>
+        <p class="text-xs sm:text-sm text-slate-300">
+          <strong>Notifications.</strong> If you allow notifications (Android <code>POST_NOTIFICATIONS</code> permission), the app notifies you about results of new draws for your lottery. To do this, the app periodically checks for new results in the background (a request to data.fomichovapps.com). You can turn notifications off in the app's or Android settings.
+        </p>
+        <p class="text-xs sm:text-sm text-slate-300">
+          <strong>Turkish lottery announcement.</strong> To suggest the Turkish lottery to relevant users, the app checks the system language and the SIM/network country on the device (no extra permissions). These values never leave the device — analytics only receives the trigger type (<code>locale</code> or <code>sim</code>).
+        </p>
+        <p class="text-xs sm:text-sm text-slate-300">
+          <strong>Third-party services.</strong> Google AdMob (ads; for users in the EEA/UK/Switzerland, consent is requested via Google User Messaging Platform), Firebase Analytics (pseudonymous usage statistics: events, app version, device model, font scale), Google Play Billing (one-time Premium purchase to remove ads), Google Play In-App Review and In-App Updates (app rating and updates).
+        </p>
+        <p class="text-xs sm:text-sm text-slate-300">
+          <strong>Important disclaimer:</strong> the app is an independent information and statistics tool and is <strong>not affiliated</strong> with the Ukrainian National Lottery (UNL) or Milli Piyango / Sisal Şans, nor is it their official product. The app <strong>does not sell lottery tickets, accept bets, facilitate real-money gambling, predict winning numbers or guarantee any winnings</strong>. Combinations are generated randomly or by statistical rules for reference only. The app is intended for users aged 18+.
         </p>
       </div>
     </section>

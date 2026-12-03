@@ -48,7 +48,7 @@
         Офіційний документ • Google Play Data Safety Compliant
       </div>
       <h1 class="text-2xl sm:text-4xl font-extrabold text-white">Єдина Політика конфіденційності</h1>
-      <p class="text-xs sm:text-sm text-slate-400">Дата набрання чинності та останнього оновлення: <strong>1 листопада 2026 року</strong> • Розробник: <strong>Maksym Fomichov</strong> (Developer ID: 5082361350201276993)</p>
+      <p class="text-xs sm:text-sm text-slate-400">Дата набрання чинності та останнього оновлення: <strong>3 грудня 2026 року</strong> • Розробник: <strong>Maksym Fomichov</strong> (Developer ID: 5082361350201276993)</p>
     </div>
 
     <!-- Quick Navigation by App -->
@@ -139,11 +139,11 @@
             </tr>
             <tr>
               <td>
-                <strong class="text-white block">Супер Лото: Розумний Генератор</strong>
+                <strong class="text-white block">Супер Лото Генератор</strong>
                 <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.superlotogenerator" target="_blank" rel="noopener" class="font-mono text-xs text-brand-blue hover:underline">com.gmail.fomichov.m.superlotogenerator</a>
               </td>
-              <td>Локальна база комбінацій + фонове завантаження публічної бази тиражів.</td>
-              <td>Google AdMob, AppLovin SDK, Firebase Analytics &amp; Crashlytics, Google Play Billing (Premium).</td>
+              <td>Локальні збережені комбінації та примітки + завантаження відкритих результатів тиражів (data.fomichovapps.com). Сповіщення про нові тиражі — за бажанням.</td>
+              <td>Google AdMob, Google UMP (згода), Firebase Analytics, Google Play Billing (Premium), Google Play In-App Review та In-App Updates.</td>
             </tr>
           </tbody>
         </table>
@@ -228,14 +228,29 @@
       <!-- 3.7 Super Loto -->
       <div id="super-loto" class="bg-brand-card border border-amber-500/40 rounded-2xl p-5 space-y-2.5 scroll-mt-24">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-lg font-bold text-brand-amber">3.7. Супер Лото: Розумний Генератор (com.gmail.fomichov.m.superlotogenerator)</h3>
+          <h3 class="text-lg font-bold text-brand-amber">3.7. Супер Лото Генератор (com.gmail.fomichov.m.superlotogenerator)</h3>
           <span class="text-xs font-mono px-2 py-0.5 rounded bg-[#0a0f1d] border border-brand-border text-slate-300">#super-loto</span>
         </div>
         <p class="text-xs sm:text-sm text-slate-300">
-          Збережені користувачем комбінації номерів та особисті нотатки зберігаються виключно в локальній пам'яті пристрою. Інтернет-з'єднання використовується для автоматичного завантаження відкритих статистичних даних про результати нових тиражів (unl.ua).
+          <strong>Лотереї.</strong> Застосунок підтримує дві лотереї: «Супер Лото» 6 з 52 (Україна) та Süper Loto 6/60 (Туреччина). Вибір лотереї зберігається лише на пристрої.
         </p>
         <p class="text-xs sm:text-sm text-slate-300">
-          <strong>Важливе правове застереження:</strong> Додаток є незалежним інформаційно-статистичним інструментом і не пов'язаний з Українською Національною Лотереєю (УНЛ). Додаток <strong>не продає лотерейні білети, не приймає ставки, не проводить азартних ігор на реальні гроші та не гарантує виграшу</strong>. Усі комбінації генеруються математичними алгоритмами виключно в довідкових цілях.
+          <strong>Локальні дані.</strong> Збережені комбінації, примітки до них і налаштування (тема, палітра, обрана лотерея, сповіщення) зберігаються виключно в пам'яті пристрою й не передаються розробнику. Їх можна видалити в застосунку або очищенням даних застосунку.
+        </p>
+        <p class="text-xs sm:text-sm text-slate-300">
+          <strong>Результати тиражів.</strong> Архіви тиражів вбудовані в застосунок; нові результати завантажуються з <code>data.fomichovapps.com</code> (хостинг GitHub Pages), куди вони потрапляють із відкритих джерел. Під час такого запиту сервер, як і будь-який вебсервер, отримує звичайні технічні дані запиту (IP-адресу, час, User-Agent); особисті дані користувача не надсилаються.
+        </p>
+        <p class="text-xs sm:text-sm text-slate-300">
+          <strong>Сповіщення.</strong> Якщо ви дозволите сповіщення (Android-дозвіл <code>POST_NOTIFICATIONS</code>), застосунок повідомлятиме про результати нових тиражів обраної лотереї. Для цього застосунок періодично у фоні перевіряє наявність нових результатів (запит до data.fomichovapps.com). Вимкнути сповіщення можна в Налаштуваннях застосунку або Android.
+        </p>
+        <p class="text-xs sm:text-sm text-slate-300">
+          <strong>Анонс турецької лотереї.</strong> Щоб запропонувати турецьку лотерею доречним користувачам, застосунок на пристрої перевіряє мову системи та країну SIM-картки/мережі (без додаткових дозволів). Самі ці дані з пристрою не передаються — в аналітику надходить лише тип причини показу (<code>locale</code> або <code>sim</code>).
+        </p>
+        <p class="text-xs sm:text-sm text-slate-300">
+          <strong>Сторонні сервіси.</strong> Google AdMob (реклама; для користувачів з ЄЕЗ/Великої Британії/Швейцарії згода запитується через Google User Messaging Platform), Firebase Analytics (знеособлена статистика використання: події, версія застосунку, модель пристрою, масштаб шрифту), Google Play Billing (разова покупка Premium для вимкнення реклами), Google Play In-App Review та In-App Updates (оцінка й оновлення застосунку).
+        </p>
+        <p class="text-xs sm:text-sm text-slate-300">
+          <strong>Важливе правове застереження:</strong> застосунок є незалежним інформаційно-статистичним інструментом і <strong>не пов'язаний</strong> з Українською національною лотереєю (УНЛ) чи Milli Piyango / Sisal Şans і не є їхнім офіційним продуктом. Застосунок <strong>не продає лотерейні білети, не приймає ставки, не проводить азартних ігор на реальні гроші, не прогнозує виграшні номери й не гарантує виграшу</strong>. Комбінації генеруються випадково або за статистичними правилами виключно в довідкових цілях. Застосунок призначений для осіб від 18 років.
         </p>
       </div>
     </section>
