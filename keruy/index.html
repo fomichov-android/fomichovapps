@@ -97,6 +97,24 @@ a.btn{text-decoration:none;display:inline-block}
 .hb .nm{text-align:center;font-weight:900;font-size:13px;margin-top:-4px;opacity:0;transition:opacity .4s}
 .hb.in .nm{opacity:1}
 #hi-btns{display:flex;flex-direction:column;gap:10px;align-items:center;min-height:110px;justify-content:flex-end}
+/* chat */
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#e03131;border:2px solid #2b2a33;margin-left:6px;vertical-align:middle}
+.dot[hidden]{display:none}
+.msg{border:2px solid #2b2a33;border-radius:14px;padding:8px 10px;margin:0 0 8px;font-weight:600;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.msg small{display:block;font-weight:900;font-size:11px;letter-spacing:.04em;color:#555;margin-bottom:2px}
+.msg.claude{background:#e7f5ff;margin-right:22px}
+.msg.glib{background:#fff3bf;margin-left:22px}
+.qa{border:2.5px dashed #2b2a33;border-radius:14px;padding:9px 10px;margin:0 0 8px;background:#fff}
+.qa b{display:block;font-size:15px;line-height:1.25;margin-bottom:7px}
+.qa .opts{display:flex;flex-wrap:wrap;gap:6px}
+.qa .opts .btn{text-align:left;border-radius:14px}
+.qa.done{border-style:solid;background:#ebfbee}
+.qa.done b{margin-bottom:3px}
+.qa .ans{font-weight:800;color:#2b8a3e;overflow-wrap:anywhere}
+.cin{font:inherit;font-size:16px;font-weight:600;flex:1;min-width:0;width:100%;border:2.5px solid #2b2a33;border-radius:12px;padding:8px 10px;resize:none;background:#fff;color:#2b2a33;user-select:text;-webkit-user-select:text}
+.cform{display:flex;gap:6px;align-items:flex-end;margin-top:8px}
+.cnote{font-size:12.5px;font-weight:700;color:#555;margin:8px 0 0}
+.cnote.bad{color:#c92a2a}
 /* modal */
 #modal{position:absolute;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
 #modal.on{display:flex}
@@ -119,7 +137,7 @@ a.btn{text-decoration:none;display:inline-block}
 <div class="screen" id="s-start">
   <div style="text-align:center"><span class="kick">ГРА ГЛІБЧИКА</span><h1>Керуй<br>державою!</h1></div>
   <div class="row" id="hello"></div>
-  <div class="col"><button class="btn" id="b-start">СТАРТ</button><button class="btn white" id="b-tasks0">ЗАВДАННЯ</button><a class="btn blue" href="https://docs.google.com/document/d/1ND0eEeRt7KcK005ECdZvxnodjoHOaPFcQVmV5arZuEA/edit" target="_blank" rel="noopener">💬 ПИТАННЯ ТА ІДЕЇ</a></div>
+  <div class="col"><button class="btn" id="b-start">СТАРТ</button><button class="btn white" id="b-tasks0">ЗАВДАННЯ</button><button class="btn blue" id="b-chat0">💬 ПИТАННЯ ТА ІДЕЇ<i class="dot" hidden></i></button></div>
 </div>
 
 <div class="screen" id="s-pick">
@@ -132,7 +150,7 @@ a.btn{text-decoration:none;display:inline-block}
 <div class="screen" id="s-game">
   <div id="top"><span id="adv"></span><div id="say"></div><div id="money"></div></div>
   <div id="mapw"><svg id="map" viewBox="-6 -6 598 805" preserveAspectRatio="xMidYMid meet"></svg></div>
-  <div id="bar"><span id="hint">Натисни на область</span><span style="display:flex;gap:6px"><a class="btn sm blue" href="https://docs.google.com/document/d/1ND0eEeRt7KcK005ECdZvxnodjoHOaPFcQVmV5arZuEA/edit" target="_blank" rel="noopener">💬 Ідеї</a><button class="btn sm white" id="b-tasks">⭐ ЗАВДАННЯ</button></span></div>
+  <div id="bar"><span id="hint">Натисни на область</span><span style="display:flex;gap:6px"><button class="btn sm blue" id="b-chat">💬 Ідеї<i class="dot" hidden></i></button><button class="btn sm white" id="b-tasks">⭐ ЗАВДАННЯ</button></span></div>
   <div id="sheet"></div>
 </div>
 
@@ -313,6 +331,72 @@ function tasks(inGame){
   if(inGame) h += `<div style="margin-top:14px;text-align:center"><button class="btn sm white" data-m="new">Почати нову гру</button></div>`;
   modal(h);
 }
+
+/* ---------- питання та ідеї ---------- */
+const CHAT_API = "https://keruy-chat.fomichov-developer.workers.dev", CHAT_DOC = "https://docs.google.com/document/d/1ND0eEeRt7KcK005ECdZvxnodjoHOaPFcQVmV5arZuEA/edit";
+const MON = ["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
+let CK = null, CM = null, cErr = "", cOwn = {}, cDraft = "", cBusy = false;
+try{ const u = new URL(location.href), k = u.searchParams.get("k");
+  if(k){ localStorage.setItem("kd_chat_key", k); u.searchParams.delete("k"); history.replaceState(null, "", u.pathname + u.search + u.hash); }
+  CK = localStorage.getItem("kd_chat_key"); }catch(e){}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function chatApi(path, body){
+  const r = await fetch(CHAT_API + path, { method: body ? "POST" : "GET", headers: body ? {"Content-Type":"application/json","X-Key":CK} : {"X-Key":CK}, body: body ? JSON.stringify(body) : undefined });
+  if(r.status===401) throw new Error("key"); if(r.status===429) throw new Error("limit"); if(!r.ok) throw new Error("net");
+  return r.json();
+}
+const chatAns = id => CM.filter(m => m.from==="glib" && m.re===id);
+function chatWaiting(){ if(!CM) return 0; const last = [...CM].reverse().find(m => m.from==="claude" && m.qs && m.qs.length); return last ? last.qs.filter(q => !chatAns(q.id).length).length : 0; }
+function chatBadge(){ const n = chatWaiting(); document.querySelectorAll(".dot").forEach(d => d.hidden = !n); }
+const chatShown = () => $("modal").classList.contains("on") && !!$("mbox").querySelector("[data-chat]");
+function chatDraw(){
+  let h = `<div class="sh" data-chat="1"><b>💬 Питання та ідеї</b><button class="x" data-m="close">✕</button></div>`;
+  if(!CK){ h += `<p class="cnote" style="font-size:15px">Тут буде наша розмова про гру. Попроси тата один раз відкрити на цьому телефоні особливе посилання. А поки можна писати в документі.</p><div style="text-align:center;margin-top:12px"><a class="btn sm blue" href="${CHAT_DOC}" target="_blank" rel="noopener">Відкрити документ</a></div>`; return modal(h); }
+  if(!CM){ h += `<p class="cnote ${cErr?"bad":""}" style="font-size:15px">${cErr || "Завантажую…"}</p>` + (cErr ? `<div style="text-align:center;margin-top:12px"><button class="btn sm white" data-c="retry">Спробувати ще раз</button></div>` : ""); return modal(h); }
+  if(!CM.length) h += `<p class="cnote" style="font-size:15px">Тут поки порожньо. Напиши свою ідею!</p>`;
+  let first = "";
+  CM.forEach((m,i) => {
+    if(m.from==="glib" && m.re) return;
+    const d = new Date(m.ts);
+    h += `<div class="msg ${m.from}" id="cm-${i}"><small>${m.from==="claude"?"CLAUDE":"ГЛІБ"} · ${d.getDate()} ${MON[d.getMonth()]}</small>${esc(m.text)}</div>`;
+    (m.qs||[]).forEach(q => { const an = chatAns(q.id);
+      if(an.length){ h += `<div class="qa done"><b>${esc(q.text)}</b><span class="ans">✔ ${an.map(x=>esc(x.text)).join(" · ")}</span></div>`; return; }
+      if(!first) first = "cq-" + q.id;
+      h += `<div class="qa" id="cq-${esc(q.id)}"><b>${esc(q.text)}</b><div class="opts">` + (q.opts||[]).map(o => `<button class="btn sm" data-c="opt" data-q="${esc(q.id)}" data-t="${esc(o)}">${esc(o)}</button>`).join("")
+        + (q.id in cOwn ? "" : `<button class="btn sm white" data-c="own" data-q="${esc(q.id)}">✏️ Своя відповідь</button>`) + `</div>`
+        + (q.id in cOwn ? `<div class="cform"><input class="cin" id="co-${esc(q.id)}" data-own="${esc(q.id)}" maxlength="600" placeholder="Напиши тут…" value="${esc(cOwn[q.id])}"><button class="btn sm green" data-c="ownsend" data-q="${esc(q.id)}">OK</button></div>` : "") + `</div>`; });
+  });
+  h += `<div class="cform"><textarea class="cin" id="c-txt" rows="2" maxlength="600" placeholder="Напиши ідею або питання…">${esc(cDraft)}</textarea><button class="btn sm green" data-c="send">Надіслати</button></div>`;
+  h += cErr ? `<p class="cnote bad">${cErr}</p>` : `<p class="cnote">Claude читає і відповідає раз на день. Тато теж бачить цю розмову.</p>`;
+  modal(h);
+  const f = first && document.getElementById(first), mb = $("mbox");
+  if(f) mb.scrollTop = Math.max(0, f.offsetTop - mb.offsetTop - 60); else mb.scrollTop = mb.scrollHeight;
+}
+const CERR = { key:"Код не підійшов. Попроси тата відкрити особливе посилання ще раз.", limit:"На сьогодні досить повідомлень. Продовжимо завтра!", net:"Немає зв'язку. Перевір інтернет і спробуй ще раз." };
+async function chatLoad(){
+  try{ const r = await chatApi("/thread"); CM = r.messages || []; cErr = ""; }
+  catch(e){ if(!CM) cErr = CERR[e.message] || CERR.net; }
+  chatBadge(); if(chatShown()) chatDraw();
+}
+async function chatSend(text, re){
+  text = String(text||"").trim(); if(!text || cBusy || !CM) return; cBusy = true;
+  try{ const r = await chatApi("/msg", re ? {text, re} : {text}); CM.push(r.message); cErr = ""; if(re) delete cOwn[re]; else cDraft = ""; ding(); }
+  catch(e){ cErr = e.message==="net" || !CERR[e.message] ? "Не вдалося надіслати. Перевір інтернет і спробуй ще раз." : CERR[e.message]; }
+  cBusy = false; chatBadge(); if(chatShown()) chatDraw();
+}
+function chat(){ beep(520,.06); cErr = ""; chatDraw(); if(CK) chatLoad(); }
+$("mbox").addEventListener("click", e=>{
+  const t = e.target.closest("[data-c]"); if(!t) return; const a = t.dataset.c, q = t.dataset.q;
+  if(a==="opt") chatSend(t.dataset.t, q);
+  if(a==="own"){ cOwn[q] = ""; chatDraw(); const i = $("co-"+q); if(i) i.focus(); }
+  if(a==="ownsend") chatSend(cOwn[q], q);
+  if(a==="send") chatSend(cDraft);
+  if(a==="retry"){ cErr = ""; chatDraw(); chatLoad(); }
+});
+$("mbox").addEventListener("input", e=>{ if(e.target.id==="c-txt") cDraft = e.target.value; else if(e.target.dataset.own) cOwn[e.target.dataset.own] = e.target.value; });
+$("mbox").addEventListener("keydown", e=>{ if(e.key==="Enter" && e.target.dataset.own){ e.preventDefault(); chatSend(cOwn[e.target.dataset.own], e.target.dataset.own); } });
+$("b-chat0").onclick = chat; $("b-chat").onclick = chat;
+if(CK) chatLoad();
 
 /* ---------- цикл ---------- */
 function tick(){
