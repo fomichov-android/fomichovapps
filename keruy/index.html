@@ -53,7 +53,9 @@ a.btn{text-decoration:none;display:inline-block}
 #say.bad{background:#ffe3e3;color:#c92a2a}
 #money{font-weight:900;font-size:18px;background:#fff3bf;border:2.5px solid #2b2a33;border-radius:999px;padding:5px 12px;white-space:nowrap}
 #mapw{flex:1;min-height:0;position:relative}
-#map{width:100%;height:100%;display:block}
+#map{width:100%;height:100%;display:block;touch-action:none}
+#zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:3}
+#zoom .rb{width:40px;height:40px;font-size:24px;background:#fff}
 .st{fill:#d8f0c8;stroke:#2b2a33;stroke-width:1.6;cursor:pointer}
 .st.has{fill:#fff1b8}.st.sel{fill:#ffc078}
 .ico{font-size:30px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
@@ -131,7 +133,7 @@ a.btn{text-decoration:none;display:inline-block}
 
 <div class="screen" id="s-game">
   <div id="top"><span id="adv"></span><div id="say"></div><div id="money"></div></div>
-  <div id="mapw"><svg id="map" viewBox="-6 -6 598 805" preserveAspectRatio="xMidYMid meet"></svg></div>
+  <div id="mapw"><svg id="map" viewBox="-6 -6 598 805" preserveAspectRatio="xMidYMid meet"></svg><div id="zoom"><button class="rb" id="z-in">+</button><button class="rb" id="z-out">−</button></div></div>
   <div id="bar"><span id="hint">Натисни на область</span><span style="display:flex;gap:6px"><a class="btn sm blue" href="https://docs.google.com/document/d/1ND0eEeRt7KcK005ECdZvxnodjoHOaPFcQVmV5arZuEA/edit" target="_blank" rel="noopener">💬 Ідеї</a><button class="btn sm white" id="b-tasks">⭐ ЗАВДАННЯ</button></span></div>
   <div id="sheet"></div>
 </div>
@@ -153,7 +155,7 @@ const FL = {
   CH:{s:["#e03131"],name:"Швейцарія",hi:"Grüezi!"}
 };
 const HAT = {
-  DE:``,
+  DE:`<path d="M24 16 Q24 -4 50 -4 Q76 -4 76 16 Z" fill="${INK}" ${S}/><path d="M45 -4 L50 -17 L55 -4 Z" fill="#ced4da" ${S}/><rect x="22" y="11" width="56" height="6" rx="2" fill="#ffd43b" ${S}/><circle cx="50" cy="4" r="4.5" fill="#ffd43b" ${S}/>`,
   AT:`<path d="M26 16 L24 -8 L38 4 L50 -12 L62 4 L76 -8 L74 16 Z" fill="#ffd43b" ${S}/><circle cx="50" cy="-12" r="4" fill="#e03131" ${S}/>`,
   FR:`<ellipse cx="50" cy="8" rx="34" ry="12" fill="${INK}"/><path d="M50 -4 v-8" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`,
   IT:`<path d="M24 16 Q26 -10 50 -10 Q74 -10 76 16 Z" fill="#1c7ed6" ${S}/><path d="M70 14 Q92 12 96 20 L70 20 Z" fill="#1864ab" ${S}/>`,
@@ -170,7 +172,7 @@ document.getElementById("fx").innerHTML = [3,11,19,27,35].map((seed,i)=>`<filter
   <feComposite in="d" in2="m" operator="in"/></filter>
 <filter id="wob${i}" x="-10%" y="-10%" width="120%" height="120%">
   <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="${seed}" result="w"/>
-  <feDisplacementMap in="SourceGraphic" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>`).join("");
+  <feDisplacementMap in="SourceGraphic" in2="w" scale="2" xChannelSelector="R" yChannelSelector="G"/></filter>`).join("");
 function ball(code, mood){
   const f = FL[code], n = f.s.length, id = "c" + (++uid);
   let p = "";
@@ -202,11 +204,11 @@ const B = {
   wire:{n:"Завод дроту",e:"🧵",cost:30,r:[{out:"wire",t:10,in:{copper:2}}]},
   lamp:{n:"Завод ламп",e:"💡",cost:30,r:[{out:"lamp",t:15,in:{glass:1,wire:1}},{out:"torch",t:20,in:{glass:1,wire:2}}]}
 };
-const BUILD_T = 10, TRUCK_CAP = 40, CUR = "€";
+const BUILD_T = 10, TRUCK_CAP = 40, CUR = "€", RICH = 800;
 const TASKS = [
-  {id:"pick",t:"Вибрати державу"},{id:"quarry",t:"Побудувати кар'єр"},{id:"glass",t:"Зробити перше скло"},
-  {id:"lamp",t:"Зробити першу лампу"},{id:"sell",t:"Продати лампу"},{id:"five",t:"Розбудувати державу: 5 будівель"},
-  {id:"rich",t:"Заробити 30000 " + CUR},{id:"u",t:"Союз",soon:1},{id:"w",t:"Війна",soon:1}
+  {id:"pick",t:"Вибрати державу"},{id:"quarry",t:"Побудувати кар'єр",pay:100},{id:"glass",t:"Зробити перше скло",pay:300},
+  {id:"lamp",t:"Зробити першу лампу",pay:200},{id:"sell",t:"Продати лампу",pay:200},{id:"five",t:"Розбудувати державу: 5 будівель",pay:300},
+  {id:"rich",t:"Заробити " + RICH + " " + CUR,pay:500},{id:"city",t:"Нове місто",soon:1},{id:"u",t:"Союз",soon:1},{id:"w",t:"Війна",soon:1}
 ];
 let G = null, sel = null, CEN = {};
 const fresh = () => ({money:500, earned:0, b:{}, truck:null, done:{pick:1}});
@@ -215,8 +217,9 @@ function load(){ try{ const s = localStorage.getItem("kd_save1"); return s ? JSO
 const now = () => Date.now()/1000;
 
 function say(t, mood){ $("say").textContent = t; $("say").className = mood==="sad" ? "bad" : ""; $("adv").innerHTML = ball("DE", mood); }
-function star(id){ if(G.done[id]) return; G.done[id]=1; ding(); const t = TASKS.find(x=>x.id===id); say("Зірочка! Завдання виконано: " + t.t, "happy"); }
-function money(d){ G.money += d; if(d>0){ G.earned += d; if(G.earned>=30000) star("rich"); } $("money").textContent = Math.round(G.money) + " " + CUR; }
+function star(id){ if(G.done[id]) return; G.done[id]=1; ding(); const t = TASKS.find(x=>x.id===id);
+  say("Зірочка! Завдання виконано: " + t.t + (t.pay ? ". Нагорода " + t.pay + " " + CUR + "!" : ""), "happy"); if(t.pay) money(t.pay); }
+function money(d){ G.money += d; if(d>0){ G.earned += d; if(G.earned>=RICH) star("rich"); } $("money").textContent = Math.round(G.money) + " " + CUR; }
 
 /* ---------- карта ---------- */
 const NS = "http://www.w3.org/2000/svg";
@@ -246,6 +249,38 @@ function drawMap(){
 function pick(id){ beep(440,.04); sel = id; drawMap(); sheet(); }
 function closeSheet(){ sel=null; $("sheet").classList.remove("on"); drawMap(); }
 
+/* ---------- наближення карти: два пальці, колесо миші або кнопки + і − ---------- */
+const VB0 = {x:-6, y:-6, w:598, h:805}; let VB = {...VB0}; const ZMAX = 4;
+function setVB(){ const z = VB0.w/VB.w;
+  VB.x = Math.max(VB0.x - VB.w*.25, Math.min(VB0.x + VB0.w - VB.w*.75, VB.x));
+  VB.y = Math.max(VB0.y - VB.h*.25, Math.min(VB0.y + VB0.h - VB.h*.75, VB.y));
+  if(z<=1.001) VB = {...VB0};
+  $("map").setAttribute("viewBox", `${VB.x} ${VB.y} ${VB.w} ${VB.h}`); }
+function unit(){ const r = $("map").getBoundingClientRect(); return Math.max(VB.w/r.width, VB.h/r.height); }
+function toMap(cx, cy){ const r = $("map").getBoundingClientRect(), k = unit();
+  return {x: VB.x + VB.w/2 + (cx - r.left - r.width/2)*k, y: VB.y + VB.h/2 + (cy - r.top - r.height/2)*k}; }
+function zoomAt(f, cx, cy){ const r = $("map").getBoundingClientRect(); if(cx==null){ cx = r.left + r.width/2; cy = r.top + r.height/2; }
+  const z = VB0.w/VB.w, nz = Math.max(1, Math.min(ZMAX, z*f)); if(nz===z) return;
+  const p = toMap(cx, cy), nw = VB0.w/nz, nh = VB0.h/nz, k = nw/VB.w;
+  VB = {x: p.x - (p.x - VB.x)*k, y: p.y - (p.y - VB.y)*k, w: nw, h: nh}; setVB(); }
+(function(){
+  const m = $("map"), pts = new Map(); let moved = 0, pinch = 0;
+  m.addEventListener("pointerdown", e=>{ pts.set(e.pointerId, {x:e.clientX, y:e.clientY}); if(pts.size===1) moved = 0; });
+  m.addEventListener("pointermove", e=>{ const old = pts.get(e.pointerId); if(!old) return; const cur = {x:e.clientX, y:e.clientY};
+    if(pts.size===2){ const [a,b] = [...pts.values()], o = [...pts.keys()].find(k=>k!==e.pointerId), q = pts.get(o);
+      const d0 = Math.hypot(old.x-q.x, old.y-q.y), d1 = Math.hypot(cur.x-q.x, cur.y-q.y);
+      if(d0>0) zoomAt(d1/d0, (cur.x+q.x)/2, (cur.y+q.y)/2); moved = 99; }
+    else if(pts.size===1 && VB.w < VB0.w){ const k = unit(), dx = cur.x-old.x, dy = cur.y-old.y; moved += Math.abs(dx)+Math.abs(dy);
+      if(moved > 8){ VB.x -= dx*k; VB.y -= dy*k; setVB(); } }
+    pts.set(e.pointerId, cur); });
+  const up = e=>{ pts.delete(e.pointerId); };
+  m.addEventListener("pointerup", up); m.addEventListener("pointercancel", up); m.addEventListener("pointerleave", up);
+  m.addEventListener("click", e=>{ if(moved > 8){ e.stopPropagation(); e.preventDefault(); moved = 0; } }, true);
+  m.addEventListener("wheel", e=>{ e.preventDefault(); zoomAt(e.deltaY<0 ? 1.15 : 1/1.15, e.clientX, e.clientY); }, {passive:false});
+  $("z-in").onclick = ()=>{ beep(500,.03); zoomAt(1.5); };
+  $("z-out").onclick = ()=>{ beep(400,.03); zoomAt(1/1.5); };
+})();
+
 /* ---------- панель ---------- */
 function have(b, r, q){ return Object.entries(r.in||{}).every(([k,v]) => (b.stock[k]||0) >= v*q); }
 function needTxt(b, r, q){ return Object.entries(r.in||{}).map(([k,v]) => { const ok=(b.stock[k]||0)>=v*q; return `<span class="${ok?"":"red"}">${RES[k].n} ${v*q}${ok?"":" — є "+(b.stock[k]||0)}</span>`; }).join(" + "); }
@@ -274,6 +309,8 @@ function sheet(){
       ${cs.length ? `<button class="btn sm blue" data-a="send" data-r="${k}" ${G.truck?"disabled":""}>🚚 Везти</button>` : ""}
       <button class="btn sm" data-a="sell" data-r="${k}">Продати</button></div>`; });
     if(G.truck) h += `<div style="font-weight:700;color:#555">Вантажівка в дорозі…</div>`;
+    const busy = G.truck && (G.truck.from===sel || G.truck.to===sel);
+    h += `<div style="margin-top:12px;text-align:center"><button class="btn sm white" data-a="del" ${busy?"disabled":""}>🧨 Знести будівлю (+${Math.floor(d.cost/2)} ${CUR})</button></div>`;
   }
   sh.innerHTML = h; sh.classList.add("on");
 }
@@ -288,6 +325,8 @@ $("sheet").addEventListener("click", e=>{
     b.job = {i, q, t0:now(), dur:r.t*q}; beep(600,.06); say("Працюємо! " + RES[r.out].n + " × " + q); }
   if(a==="sell"){ const k=t.dataset.r, n=b.stock[k]; b.stock[k]=0; money(n*RES[k].p); ding(); say("Продано: " + RES[k].n + " × " + n + ". Отримано " + n*RES[k].p + " " + CUR + "!", "happy"); if(k==="lamp") star("sell"); }
   if(a==="send") return chooseDest(t.dataset.r);
+  if(a==="del"){ const d = B[b.type]; beep(300,.05);
+    return modal(`<div class="sh"><b>Знести ${d.n}?</b><button class="x" data-m="close">✕</button></div><p style="font-weight:700">Будівля зникне разом з усім, що лежить на складі. Ти отримаєш назад ${Math.floor(d.cost/2)} ${CUR} — половину ціни.</p><div style="display:flex;gap:10px;justify-content:center"><button class="btn sm white" data-m="close">Ні</button><button class="btn sm" data-m="del">Так, знести</button></div>`); }
   save(); drawMap(); sheet();
 });
 function chooseDest(res){
@@ -304,12 +343,13 @@ $("modal").addEventListener("click", e=>{
   const m = t.dataset.m;
   if(m==="to"){ const from=sel, to=t.dataset.id, r=t.dataset.r, n=Math.min(TRUCK_CAP, G.b[from].stock[r]); G.b[from].stock[r]-=n;
     G.truck = {from,to,r,n,t0:now(),dur:tripT(from,to)}; beep(380,.1); say("Вантажівка везе " + RES[r].n + " × " + n + "."); save(); sheet(); drawMap(); }
+  if(m==="del" && sel && G.b[sel]){ const d = B[G.b[sel].type]; delete G.b[sel]; money(Math.floor(d.cost/2)); beep(120,.25,"sawtooth"); say("Бум! " + d.n + " знесено. Тепер тут можна будувати знову."); save(); drawMap(); sheet(); }
   if(m==="new"){ G = fresh(); save(); closeSheet(); money(0); say("Нова гра! Почни з кар'єра."); }
   $("modal").classList.remove("on");
 });
 function tasks(inGame){
   const d = G ? G.done : {pick:0}; let h = `<div class="sh"><b>Завдання</b><button class="x" data-m="close">✕</button></div>`;
-  TASKS.forEach(t=>{ h += `<div class="task ${d[t.id]?"done":""} ${t.soon?"soon":""}"><span class="s">${d[t.id]?"⭐":t.soon?"🔒":"☆"}</span>${t.t}${t.soon?" — скоро":""}</div>`; });
+  TASKS.forEach(t=>{ h += `<div class="task ${d[t.id]?"done":""} ${t.soon?"soon":""}"><span class="s">${d[t.id]?"⭐":t.soon?"🔒":"☆"}</span>${t.t}${t.soon?" — скоро":""}${t.pay?`<span style="margin-left:auto;color:#e67700;white-space:nowrap">+${t.pay} ${CUR}</span>`:""}</div>`; });
   if(inGame) h += `<div style="margin-top:14px;text-align:center"><button class="btn sm white" data-m="new">Почати нову гру</button></div>`;
   modal(h);
 }
@@ -341,7 +381,7 @@ function startGame(){ show("s-game"); buildMap(); money(0); drawMap();
 const HI_NAME = "Глібе";
 const HI = {
   IT:{x:20,y:38,w:34,lang:"it-IT",pitch:1.4,from:"-120vw",rot:"-720deg",me:"Я Італія. У мене синя кепка!",more:["Я люблю піцу і макарони!","Давай дружити!"]},
-  DE:{x:50,y:24,w:40,lang:"de-DE",pitch:1.0,from:"0",rot:"0deg",me:"Я Німеччина. Будуймо заводи!",more:["Я твоя країна! Керуй мною!","Зробимо лампи і ліхтарики!"]},
+  DE:{x:50,y:24,w:40,lang:"de-DE",pitch:1.0,from:"0",rot:"0deg",me:"Я Німеччина. Бачиш мій шолом?",more:["Будуймо заводи!","Я твоя країна! Керуй мною!","Зробимо лампи і ліхтарики!"]},
   FR:{x:80,y:38,w:34,lang:"fr-FR",pitch:1.6,from:"120vw",rot:"720deg",me:"Я Франція. Бачиш мій берет?",more:["У мене є Ейфелева вежа!","Давай торгувати!"]},
   AT:{x:30,y:76,w:34,lang:"de-AT",pitch:1.2,from:"-120vw",rot:"-720deg",me:"Я Австрія. У мене корона!",more:["Я маленька, але гарна!","Давай дружити!"]},
   CH:{x:70,y:76,w:34,lang:"de-CH",pitch:.8,from:"120vw",rot:"720deg",me:"Я Швейцарія. У мене роги!",more:["У мене високі гори і сир!","Я дружу з усіма!"]}
@@ -358,7 +398,7 @@ function speak(text, lang, pitch){
     const v = window.speechSynthesis && voiceFor(lang);
     const est = 600 + text.length*70;
     if(!v){ chirp(text, pitch); setTimeout(res, Math.min(est, 1800)); return; }
-    const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.pitch = Math.min(2, pitch*1.15); u.rate = 1.05;
+    const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.pitch = 1 + (pitch-1)*.35; u.rate = 1;
     let done = false; const fin = ()=>{ if(!done){ done = true; res(); } };
     u.onend = fin; u.onerror = fin; setTimeout(fin, est + 2500);
     speechSynthesis.speak(u);
