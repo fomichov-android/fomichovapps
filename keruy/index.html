@@ -115,7 +115,7 @@ a.btn{text-decoration:none;display:inline-block}
 <div class="screen on" id="s-hi">
   <div style="text-align:center"><span class="kick">ГРА ГЛІБЧИКА</span><div id="hi-title">Країни-кульки чекають на тебе!</div></div>
   <div id="stage"></div>
-  <div id="hi-btns"><button class="btn" id="b-call">👋 ПОКЛИКАТИ КРАЇНИ</button><button class="btn green" id="b-next" hidden>ДАЛІ ▶</button></div>
+  <div id="hi-btns"><button class="btn" id="b-call">👋 ПОКЛИКАТИ КРАЇНИ</button><button class="btn green" id="b-next" hidden>ДАЛІ ▶</button><button class="btn sm white" id="b-skip">ПРОПУСТИТИ ⏭</button></div>
 </div>
 
 <div class="screen" id="s-start">
@@ -415,10 +415,12 @@ function hbSay(c, big, small, ms){ const b = $("hbb-"+c); b.innerHTML = big + (s
 $("stage").innerHTML = HI_ORDER.map(c=>{ const h = HI[c];
   return `<div class="hb out ${h.x<35?"l":h.x>65?"r":""}" id="hb-${c}" data-c="${c}" style="left:${h.x}%;top:${h.y}%;width:${h.w}%;--from:${h.from};--rot:${h.rot}"><div class="bub" id="hbb-${c}"></div><div class="body">${ball(c,"sleep")}</div><div class="nm">${FL[c].name}</div></div>`; }).join("");
 let hiState = 0, taps = {};
+let hiSkip = false;
 async function greet(){
   hiState = 1; $("b-call").hidden = true; $("hi-title").textContent = "Ой, хтось іде…";
   try{ if(window.speechSynthesis){ speechSynthesis.cancel(); loadVoices(); } }catch(e){}
   for(const c of HI_ORDER){
+    if(hiSkip) return;
     const e = $("hb-"+c), h = HI[c];
     e.classList.remove("out"); e.classList.add("in"); beep(300,.05,"sine");
     await sleep(c==="DE" ? 350 : 900);
@@ -430,6 +432,7 @@ async function greet(){
     hbSay(c, h.me, "", 2600);
     await sleep(500);
   }
+  if(hiSkip) return;
   HI_ORDER.forEach((c,i)=>setTimeout(()=>{ hbMood(c,"happy"); hbAnim(c,"jump"); hbSay(c,"Ура!","",1600); },i*120));
   ding(); $("hi-title").textContent = "Ми — твої друзі-країни! Натискай на нас.";
   speak("Ми твої друзі! Натискай на нас.", "uk-UA", 1.2);
@@ -447,6 +450,7 @@ $("stage").addEventListener("click", e=>{ const el = e.target.closest(".hb"); if
   try{ speechSynthesis.cancel(); }catch(e){} speak(line, "uk-UA", h.pitch);
   setTimeout(()=>hbMood(c), 900);
 });
+$("b-skip").onclick = ()=>{ hiSkip = true; beep(520,.06); try{ speechSynthesis.cancel(); }catch(e){} show("s-start"); };
 $("b-next").onclick = ()=>{ beep(520,.06); try{ speechSynthesis.cancel(); }catch(e){} show("s-start"); };
 
 const order = ["IT","FR","DE","AT","CH"];
