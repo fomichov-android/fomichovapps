@@ -1,0 +1,8 @@
+name = "keruy-chat"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "keruy-chat"
+database_id = "8bfb6633-40d0-4450-8040-5ad3d086bddb"
