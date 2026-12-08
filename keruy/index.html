@@ -99,6 +99,22 @@ a.btn{text-decoration:none;display:inline-block}
 .hb .nm{text-align:center;font-weight:900;font-size:13px;margin-top:-4px;opacity:0;transition:opacity .4s}
 .hb.in .nm{opacity:1}
 #hi-btns{display:flex;flex-direction:column;gap:10px;align-items:center;min-height:110px;justify-content:flex-end}
+/* чат з Claude */
+.chat-open{position:relative}
+.dot{position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:#e03131;border:2px solid #fff}
+#chat{position:absolute;inset:0;background:#e8f4fb;display:none;flex-direction:column;z-index:10}
+#chat.on{display:flex}
+#chat .sh{padding:10px 12px;margin:0;background:#fff;border-bottom:3px solid #2b2a33}
+#chat-list{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;border:2.5px solid #2b2a33;border-radius:16px;padding:8px 11px;font-weight:600;font-size:16px;line-height:1.3;white-space:pre-wrap;word-wrap:break-word}
+.msg b{display:block;font-size:12px;letter-spacing:.05em}
+.msg small{display:block;font-size:11px;color:#777;margin-top:3px;font-weight:600}
+.msg.gleb{align-self:flex-end;background:#fff3bf;border-bottom-right-radius:4px}
+.msg.claude{align-self:flex-start;background:#d0ebff;border-bottom-left-radius:4px}
+.msg.claude b{color:#1864ab}.msg.gleb b{color:#c25a00}
+#chat-info{font-size:12.5px;font-weight:700;color:#555;text-align:center;padding:0 12px 4px}
+#chat-form{display:flex;gap:8px;padding:8px 10px 12px;background:#fff;border-top:3px solid #2b2a33;align-items:flex-end}
+#chat-text{flex:1;font:inherit;font-size:17px;font-weight:600;border:2.5px solid #2b2a33;border-radius:14px;padding:8px 10px;resize:none;min-height:48px;max-height:140px;user-select:text}
 /* modal */
 #modal{position:absolute;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
 #modal.on{display:flex}
@@ -121,7 +137,7 @@ a.btn{text-decoration:none;display:inline-block}
 <div class="screen" id="s-start">
   <div style="text-align:center"><span class="kick">ГРА ГЛІБЧИКА</span><h1>Керуй<br>державою!</h1></div>
   <div class="row" id="hello"></div>
-  <div class="col"><button class="btn" id="b-start">СТАРТ</button><button class="btn white" id="b-tasks0">ЗАВДАННЯ</button><a class="btn blue" href="https://docs.google.com/document/d/1ND0eEeRt7KcK005ECdZvxnodjoHOaPFcQVmV5arZuEA/edit" target="_blank" rel="noopener">💬 ПИТАННЯ ТА ІДЕЇ</a></div>
+  <div class="col"><button class="btn" id="b-start">СТАРТ</button><button class="btn white" id="b-tasks0">ЗАВДАННЯ</button><button class="btn blue chat-open">💬 ПИТАННЯ ТА ІДЕЇ<i class="dot" hidden></i></button></div>
 </div>
 
 <div class="screen" id="s-pick">
@@ -134,11 +150,17 @@ a.btn{text-decoration:none;display:inline-block}
 <div class="screen" id="s-game">
   <div id="top"><span id="adv"></span><div id="say"></div><div id="money"></div></div>
   <div id="mapw"><svg id="map" viewBox="-6 -6 598 805" preserveAspectRatio="xMidYMid meet"></svg><div id="zoom"><button class="rb" id="z-in">+</button><button class="rb" id="z-out">−</button></div></div>
-  <div id="bar"><span id="hint">Натисни на область</span><span style="display:flex;gap:6px"><a class="btn sm blue" href="https://docs.google.com/document/d/1ND0eEeRt7KcK005ECdZvxnodjoHOaPFcQVmV5arZuEA/edit" target="_blank" rel="noopener">💬 Ідеї</a><button class="btn sm white" id="b-tasks">⭐ ЗАВДАННЯ</button></span></div>
+  <div id="bar"><span id="hint">Натисни на область</span><span style="display:flex;gap:6px"><button class="btn sm blue chat-open">💬 Ідеї<i class="dot" hidden></i></button><button class="btn sm white" id="b-tasks">⭐ ЗАВДАННЯ</button></span></div>
   <div id="sheet"></div>
 </div>
 
 <div id="modal"><div id="mbox"></div></div>
+<div id="chat">
+  <div class="sh"><b>💬 Питання та ідеї</b><button class="x" id="chat-x">✕</button></div>
+  <div id="chat-list"></div>
+  <div id="chat-info">Пиши сюди все про гру: ідеї, питання, що зламалося. Claude читає і відповідає раз на день, увечері.</div>
+  <div id="chat-form"><textarea id="chat-text" rows="2" placeholder="Напиши тут…"></textarea><button class="btn green" id="chat-send">▶</button></div>
+</div>
 </div>
 
 <script>
@@ -465,6 +487,41 @@ $("b-start").onclick = ()=>{ beep(520,.06); const s = load(); if(s && s.b && Obj
 $("b-go").onclick = ()=>{ ding(); G = fresh(); save(); startGame(); };
 $("b-tasks0").onclick = ()=>tasks(false);
 $("b-tasks").onclick = ()=>tasks(true);
+/* ---------- чат з Claude ---------- */
+const CHAT_API = "https://keruy-chat.fomichov-developer.workers.dev/messages";
+let chatMsgs = [];
+const seenId = () => +(localStorage.getItem("kd_chat_seen") || 0);
+function esc(t){ return String(t).replace(/[&<>]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+function when(ts){ const d = new Date(ts); return d.toLocaleDateString("uk-UA",{day:"numeric",month:"long"}) + ", " + d.toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit"}); }
+function chatDraw(){
+  const l = $("chat-list");
+  l.innerHTML = chatMsgs.length ? chatMsgs.map(m=>`<div class="msg ${m.who==="claude"?"claude":"gleb"}"><b>${m.who==="claude"?"CLAUDE":"ГЛІБ"}</b>${esc(m.text)}${m.ts?`<small>${when(m.ts)}</small>`:""}</div>`).join("")
+    : `<div style="text-align:center;color:#868e96;font-weight:700;margin-top:30px">Тут ще порожньо. Напиши перше повідомлення!</div>`;
+  l.scrollTop = l.scrollHeight;
+}
+function chatDot(){ const n = chatMsgs.some(m=>m.who==="claude" && m.id>seenId()); document.querySelectorAll(".chat-open .dot").forEach(d=>d.hidden=!n); }
+async function chatLoad(){
+  try{ const r = await fetch(CHAT_API, {cache:"no-store"}); if(!r.ok) throw 0; chatMsgs = (await r.json()).messages || []; }
+  catch(e){ if(!chatMsgs.length) $("chat-info").textContent = "Немає зв'язку з інтернетом. Спробуй пізніше."; return false; }
+  chatDot(); return true;
+}
+function chatSeen(){ const mx = Math.max(0, ...chatMsgs.map(m=>m.id||0)); localStorage.setItem("kd_chat_seen", mx); chatDot(); }
+async function chatOpen(){ beep(520,.05); $("chat").classList.add("on"); $("chat-text").value = localStorage.getItem("kd_chat_draft") || "";
+  chatDraw(); if(await chatLoad()){ chatDraw(); chatSeen(); } }
+document.querySelectorAll(".chat-open").forEach(b=>b.onclick = chatOpen);
+$("chat-x").onclick = ()=>{ beep(400,.04); $("chat").classList.remove("on"); };
+$("chat-text").oninput = e=>localStorage.setItem("kd_chat_draft", e.target.value);
+$("chat-send").onclick = async ()=>{
+  const ta = $("chat-text"), text = ta.value.trim(); if(!text) return;
+  const btn = $("chat-send"); btn.disabled = true;
+  try{ const r = await fetch(CHAT_API, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({text})});
+    if(!r.ok) throw 0; const m = (await r.json()).message; chatMsgs.push(m); ta.value = ""; localStorage.removeItem("kd_chat_draft");
+    ding(); $("chat-info").textContent = "Надіслано! Claude відповість увечері."; chatDraw(); chatSeen(); }
+  catch(e){ beep(160,.2,"sawtooth"); $("chat-info").textContent = "Не вдалося надіслати. Перевір інтернет і натисни ▶ ще раз."; }
+  btn.disabled = false;
+};
+chatLoad();
+
 setInterval(tick, 150);
 </script>
 </body>
