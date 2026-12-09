@@ -145,6 +145,7 @@ a.btn{text-decoration:none;display:inline-block}
   <div class="grid" id="pick"></div>
   <div class="note" id="pnote">Натисни на кульку</div>
   <button class="btn" id="b-go" disabled>ПОЧАТИ</button>
+  <button class="btn sm white" id="b-key">🔑 Я КОНСТРУКТОР</button>
 </div>
 
 <div class="screen" id="s-game">
@@ -234,6 +235,27 @@ const TASKS = [
 ];
 let G = null, sel = null, CEN = {};
 const fresh = () => ({money:500, earned:0, b:{}, truck:null, done:{pick:1}});
+/* Ідея Гліба: раз на тиждень у випадковий день країна просить про допомогу.
+   Поки що є одне прохання — «нема світла». Дороги і маркет додамо з містами (етап 2). */
+const EV_NEED = 3, EV_PAY = 300, EV_TIME = 2*86400, DAY = 86400;
+const evNext = () => now() + DAY*(1 + Math.random()*6);
+function evTick(t){
+  if(!G.done.lamp) return false;
+  if(!G.ev) G.ev = {next: t + 180};
+  const e = G.ev;
+  if(e.active){
+    if(e.active.got >= EV_NEED){ money(EV_PAY); ding(); say("Дякую! Тепер у нас світло! Нагорода " + EV_PAY + " " + CUR + ".", "happy"); G.ev = {next: evNext()}; return true; }
+    if(t > e.active.until){ say("Ой… люди так і сиділи без світла. Наступного разу встигнемо!", "sad"); G.ev = {next: evNext()}; return true; }
+    return false; }
+  if(t >= e.next){ e.active = {got:0, until: t + EV_TIME}; beep(220,.15,"sawtooth"); evShow(); return true; }
+  return false;
+}
+function evShow(){ const a = G.ev && G.ev.active; if(!a) return;
+  say("Нема світла! Продай " + EV_NEED + " лампи або ліхтарики!", "sad");
+  modal(`<div class="sh"><b>🚨 Німеччина просить!</b><button class="x" data-m="close">✕</button></div><div style="width:40%;margin:0 auto">${ball("DE","sad")}</div>
+    <p style="font-weight:900;font-size:19px;text-align:center">Нема світла! Люди сидять у темряві.</p>
+    <p style="font-weight:700;text-align:center">Продай ${EV_NEED} лампи або ліхтарики за 2 дні.<br>Продано: ${a.got} з ${EV_NEED}. Нагорода: ${EV_PAY} ${CUR}.</p>
+    <div style="text-align:center"><button class="btn sm" data-m="close">Допоможу!</button></div>`); }
 function save(){ try{ localStorage.setItem("kd_save1", JSON.stringify(G)); }catch(e){} }
 function load(){ try{ const s = localStorage.getItem("kd_save1"); return s ? JSON.parse(s) : null; }catch(e){ return null; } }
 const now = () => Date.now()/1000;
@@ -345,7 +367,8 @@ $("sheet").addEventListener("click", e=>{
     if(!have(b,r,q)){ const miss = Object.entries(r.in).filter(([k,v])=>(b.stock[k]||0)<v*q).map(([k])=>RES[k].n).join(", "); beep(160,.2,"sawtooth"); say("Мені погано! Не вистачає: " + miss + ". Привези вантажівкою.", "sad"); sheet(); return; }
     for(const k in (r.in||{})) b.stock[k] -= r.in[k]*q;
     b.job = {i, q, t0:now(), dur:r.t*q}; beep(600,.06); say("Працюємо! " + RES[r.out].n + " × " + q); }
-  if(a==="sell"){ const k=t.dataset.r, n=b.stock[k]; b.stock[k]=0; money(n*RES[k].p); ding(); say("Продано: " + RES[k].n + " × " + n + ". Отримано " + n*RES[k].p + " " + CUR + "!", "happy"); if(k==="lamp") star("sell"); }
+  if(a==="sell"){ const k=t.dataset.r, n=b.stock[k]; b.stock[k]=0; money(n*RES[k].p); ding(); say("Продано: " + RES[k].n + " × " + n + ". Отримано " + n*RES[k].p + " " + CUR + "!", "happy"); if(k==="lamp") star("sell");
+    if((k==="lamp"||k==="torch") && G.ev && G.ev.active){ G.ev.active.got += n; if(G.ev.active.got < EV_NEED) say("Світло повертається! Продано " + G.ev.active.got + " з " + EV_NEED + ".", "happy"); } }
   if(a==="send") return chooseDest(t.dataset.r);
   if(a==="del"){ const d = B[b.type]; beep(300,.05);
     return modal(`<div class="sh"><b>Знести ${d.n}?</b><button class="x" data-m="close">✕</button></div><p style="font-weight:700">Будівля зникне разом з усім, що лежить на складі. Ти отримаєш назад ${Math.floor(d.cost/2)} ${CUR} — половину ціни.</p><div style="display:flex;gap:10px;justify-content:center"><button class="btn sm white" data-m="close">Ні</button><button class="btn sm" data-m="del">Так, знести</button></div>`); }
@@ -372,13 +395,15 @@ $("modal").addEventListener("click", e=>{
 function tasks(inGame){
   const d = G ? G.done : {pick:0}; let h = `<div class="sh"><b>Завдання</b><button class="x" data-m="close">✕</button></div>`;
   TASKS.forEach(t=>{ h += `<div class="task ${d[t.id]?"done":""} ${t.soon?"soon":""}"><span class="s">${d[t.id]?"⭐":t.soon?"🔒":"☆"}</span>${t.t}${t.soon?" — скоро":""}${t.pay?`<span style="margin-left:auto;color:#e67700;white-space:nowrap">+${t.pay} ${CUR}</span>`:""}</div>`; });
+  const ea = G && G.ev && G.ev.active;
+  if(ea) h += `<div class="task" style="color:#e03131"><span class="s">🚨</span>Прохання: продати ${EV_NEED} лампи або ліхтарики (${ea.got}/${EV_NEED})<span style="margin-left:auto;color:#e67700;white-space:nowrap">+${EV_PAY} ${CUR}</span></div>`;
   if(inGame) h += `<div style="margin-top:14px;text-align:center"><button class="btn sm white" data-m="new">Почати нову гру</button></div>`;
   modal(h);
 }
 
 /* ---------- цикл ---------- */
 function tick(){
-  if(!G) return; const t = now(); let ch = false;
+  if(!G) return; const t = now(); let ch = evTick(t);
   for(const id in G.b){ const b = G.b[id];
     if(b.t0 && t >= b.ready){ delete b.t0; ch = true; ding(); say(B[b.type].n + " готовий! Натисни на нього.", "happy"); if(b.type==="quarry") star("quarry"); if(Object.keys(G.b).length>=5) star("five"); }
     if(b.job && t >= b.job.t0 + b.job.dur){ const r = B[b.type].r[b.job.i]; b.stock[r.out] = (b.stock[r.out]||0) + b.job.q; ch = true; ding(); say("Готово: " + RES[r.out].n + " × " + b.job.q + "!", "happy"); if(r.out==="glass") star("glass"); if(r.out==="lamp") star("lamp"); b.job = null; }
@@ -415,7 +440,10 @@ function loadVoices(){ try{ VOICES = speechSynthesis.getVoices(); }catch(e){} }
 if(window.speechSynthesis){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
 function voiceFor(lang){ const l = lang.toLowerCase(); return VOICES.find(v=>v.lang.toLowerCase().replace("_","-")===l) || VOICES.find(v=>v.lang.toLowerCase().startsWith(l.slice(0,2))); }
 /* кулька говорить уголос, а якщо голосу немає — щебече */
+/* Гліб попросив: кульки не говорять уголос, привіт тільки написано. speak() лише чекає, поки текст прочитають. */
+const VOICE_ON = false;
 function speak(text, lang, pitch){
+  if(!VOICE_ON) return sleep(Math.min(2600, 700 + text.length*45));
   return new Promise(res=>{
     const v = window.speechSynthesis && voiceFor(lang);
     const est = 600 + text.length*70;
@@ -479,9 +507,22 @@ const order = ["IT","FR","DE","AT","CH"];
 $("hello").innerHTML = order.map(c=>`<div class="bw"><div class="bub" id="hb-${c}">${FL[c].hi}</div>${ball(c)}</div>`).join("");
 order.forEach((c,i)=> setTimeout(()=>$("hb-"+c).classList.add("on"), 500 + i*650));
 let chosen = null;
-$("pick").innerHTML = ["DE","IT","FR","AT","CH"].map(c=>`<div class="card ${c==="DE"?"":"lock"}" data-c="${c}">${ball(c)}<div>${FL[c].name}</div><small>${c==="DE"?"гроші: євро":"скоро"}</small></div>`).join("");
+const isKey = () => localStorage.getItem("kd_key")==="1";
+const CINFO = {IT:{cur:"ліра (до євро)",cap:"Рим",what:"піца, машини, мода"},FR:{cur:"франк (до євро)",cap:"Париж",what:"літаки, сир, вино"},AT:{cur:"шилінг (до євро)",cap:"Відень",what:"гори, музика, ліс"},CH:{cur:"швейцарський франк — досі, євро там немає",cap:"Берн",what:"годинники, сир, шоколад"}};
+function drawPick(){ $("pick").innerHTML = ["DE","IT","FR","AT","CH"].map(c=>`<div class="card ${c==="DE"||isKey()?"":"lock"}" data-c="${c}">${ball(c)}<div>${FL[c].name}</div><small>${c==="DE"?"гроші: євро":isKey()?"🔑 конструктор":"скоро"}</small></div>`).join("");
+  $("b-key").textContent = isKey() ? "🔑 КЛЮЧ КОНСТРУКТОРА Є" : "🔑 Я КОНСТРУКТОР"; }
+$("b-key").onclick = ()=>{ if(isKey()){ beep(400,.04); return; } ding(); localStorage.setItem("kd_key","1"); drawPick(); $("pnote").textContent = "Ключ конструктора! Тепер можна дивитися всі країни."; };
+drawPick();
 $("pick").addEventListener("click", e=>{ const c = e.target.closest(".card"); if(!c) return; beep(440,.04);
-  if(c.dataset.c!=="DE"){ $("pnote").textContent = FL[c.dataset.c].name + " відкриється пізніше. Поки що грай за Німеччину!"; return; }
+  if(c.dataset.c!=="DE"){ const k = c.dataset.c;
+    if(!isKey()){ $("pnote").textContent = FL[k].name + " відкриється пізніше. Поки що грай за Німеччину!"; return; }
+    const i = CINFO[k];
+    return modal(`<div class="sh"><b>${FL[k].name}</b><button class="x" data-m="close">✕</button></div><div style="width:45%;margin:0 auto">${ball(k,"happy")}</div>
+      <p style="font-weight:800;font-size:17px;text-align:center;margin:6px 0">${FL[k].hi}</p>
+      <div class="li"><span class="e">🏛️</span><span class="t">Столиця<small>${i.cap}</small></span></div>
+      <div class="li"><span class="e">💰</span><span class="t">Гроші<small>${i.cur}</small></span></div>
+      <div class="li"><span class="e">🏭</span><span class="t">Чим славиться<small>${i.what}</small></span></div>
+      <p style="font-weight:700;color:#555;text-align:center">🔑 Режим конструктора: карта і заводи цієї країни ще будуються (етап 3). Поки грати можна за Німеччину.</p>`); }
   chosen="DE"; document.querySelectorAll(".card").forEach(x=>x.classList.toggle("sel", x===c)); $("pnote").textContent = "Німеччина каже: Hallo! Привіт!"; $("b-go").disabled=false; });
 $("b-start").onclick = ()=>{ beep(520,.06); const s = load(); if(s && s.b && Object.keys(s.b).length){ G = s; startGame(); } else show("s-pick"); };
 $("b-go").onclick = ()=>{ ding(); G = fresh(); save(); startGame(); };
