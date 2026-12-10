@@ -245,7 +245,7 @@ function evTick(t){
   const e = G.ev;
   if(e.active){
     if(e.active.got >= EV_NEED){ money(EV_PAY); ding(); say("Дякую! Тепер у нас світло! Нагорода " + EV_PAY + " " + CUR + ".", "happy"); G.ev = {next: evNext()}; return true; }
-    if(t > e.active.until){ say("Ой… люди так і сиділи без світла. Наступного разу встигнемо!", "sad"); G.ev = {next: evNext()}; return true; }
+    if(t > e.active.until){ say("Мені погано… Люди так і сиділи без світла.", "sad"); G.ev = {next: evNext()}; return true; }
     return false; }
   if(t >= e.next){ e.active = {got:0, until: t + EV_TIME}; beep(220,.15,"sawtooth"); evShow(); return true; }
   return false;
