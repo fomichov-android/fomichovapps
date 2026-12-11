@@ -7,6 +7,17 @@
  * 2. Вставьте ваш идентификатор Google Analytics 4 (формата "G-XXXXXXXXXX") в поле ga4MeasurementId.
  * 3. При желании вставьте ID Microsoft Clarity (бесплатные тепловые карты кликов) в поле clarityProjectId.
  */
+// 0. Force HTTPS: if the page was opened over http://, reload it over https://
+// (a fallback for the "Enforce HTTPS" option in GitHub Pages settings).
+(function () {
+  try {
+    var h = window.location.hostname;
+    if (window.location.protocol === "http:" && (h === "fomichovapps.com" || h === "www.fomichovapps.com")) {
+      window.location.replace("https://fomichovapps.com" + window.location.pathname + window.location.search + window.location.hash);
+    }
+  } catch (e) {}
+})();
+
 window.FOMICHOV_CONFIG = {
   siteUrl: "https://fomichovapps.com",
   ga4MeasurementId: "G-JJ6DF5LLTM",         // Пример: "G-1234567890" (оставьте пустым, пока не создадите счётчик в Google Analytics)
