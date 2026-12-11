@@ -27,6 +27,11 @@
 .pc-mode.is-active { background: var(--accent-amber, #eab308); color: var(--accent-amber-text, #0f172a); }
 .pc-list { display: grid; grid-template-columns: 1fr; gap: .75rem; }
 @media (min-width: 768px) { .pc-list { grid-template-columns: repeat(2, 1fr); } }
+/* Desktop: all products side by side in one row, like columns in the app */
+@media (min-width: 1024px) {
+  .pc-list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .pc-list .pc-fields { grid-template-columns: 1fr; }
+}
 .pc-row {
   border: 1px solid var(--border-color, #26344d); border-radius: .85rem;
   padding: .85rem; background: var(--bg-primary, #111827);
