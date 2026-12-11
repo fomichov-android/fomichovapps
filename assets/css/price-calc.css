@@ -92,3 +92,9 @@ html.theme-light .pc-diff { color: #dc2626; }
   font-weight: 800; padding: .8rem 1.4rem; border-radius: .75rem;
 }
 .pc-cta-btn:hover { background: var(--accent-amber-hover, #ca8a04); }
+/* Save as PDF / Share */
+.pc-export { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .9rem; }
+.pc-btn-pdf, .pc-btn-share { border-color: var(--accent-amber, #eab308); }
+.pc-btn-pdf:hover:not(:disabled), .pc-btn-share:hover:not(:disabled) { background: var(--accent-amber, #eab308); color: var(--accent-amber-text, #0f172a); }
+.pc-btn:disabled { opacity: .5; cursor: not-allowed; }
+.pc-export-msg { color: var(--accent-emerald, #10b981); font-size: .875rem; font-weight: 700; }

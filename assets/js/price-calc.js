@@ -24,7 +24,22 @@
       saving: "%p better deal than %c (save %d %u)",
       equalTitle: "Prices are equal",
       equalDesc: "The cost %u is the same for these items",
-      kgNote: "Amounts under 15 are read as kg or L, e.g. 0.87 = 870 ml."
+      kgNote: "Amounts under 15 are read as kg or L, e.g. 0.87 = 870 ml.",
+      pdf: "Save PDF", share: "Share", copied: "Link copied", preparing: "Preparing…",
+      needTwo: "Enter at least two products",
+      pdfError: "Could not create the PDF. Please try again.",
+      docTitle: "Price comparison",
+      colProduct: "Product", colPrice: "Price", colUnit: "Price %u", colDiff: "Difference",
+      modeLine: { weight: "By weight, price per 1 kg", volume: "By volume, price per 1 L", pieces: "By quantity, price per 1 pc" },
+      units: { g: "g", kg: "kg", ml: "ml", l: "L", pcs: "pcs" },
+      adTitle: "Compare prices right in the store",
+      adText: "The free Price Comparator app for Android does the same offline, saves every comparison and remembers prices by shop.",
+      adLink: "Get it free on Google Play",
+      qrCaption: "Scan to install",
+      madeAt: "Calculated at fomichovapps.com",
+      shareHead: "Price comparison (%u):",
+      shareOpen: "Open this comparison:",
+      shareApp: "Free Price Comparator app for Android:"
     },
     uk: {
       weight: "Вага, г", volume: "Об'єм, мл", pieces: "К-сть, шт",
@@ -39,7 +54,22 @@
       saving: "На %p вигідніше за %c (економія %d %u)",
       equalTitle: "Ціни однакові",
       equalDesc: "Вартість %u у цих товарів однакова",
-      kgNote: "Число менше 15 рахується як кг або л, наприклад 0,87 = 870 мл."
+      kgNote: "Число менше 15 рахується як кг або л, наприклад 0,87 = 870 мл.",
+      pdf: "Зберегти PDF", share: "Поділитися", copied: "Посилання скопійовано", preparing: "Готую…",
+      needTwo: "Введіть щонайменше два товари",
+      pdfError: "Не вдалося створити PDF. Спробуйте ще раз.",
+      docTitle: "Порівняння цін",
+      colProduct: "Товар", colPrice: "Ціна", colUnit: "Ціна %u", colDiff: "Різниця",
+      modeLine: { weight: "За вагою, ціна за 1 кг", volume: "За об'ємом, ціна за 1 л", pieces: "За кількістю, ціна за 1 шт" },
+      units: { g: "г", kg: "кг", ml: "мл", l: "л", pcs: "шт" },
+      adTitle: "Порівнюйте ціни прямо в магазині",
+      adText: "Безкоштовний додаток Price Comparator для Android рахує так само без інтернету, зберігає порівняння і пам'ятає ціни за магазинами.",
+      adLink: "Встановити безкоштовно з Google Play",
+      qrCaption: "Скануйте, щоб встановити",
+      madeAt: "Розраховано на fomichovapps.com",
+      shareHead: "Порівняння цін (%u):",
+      shareOpen: "Відкрити розрахунок:",
+      shareApp: "Безкоштовний додаток Price Comparator для Android:"
     },
     es: {
       weight: "Peso, g", volume: "Volumen, ml", pieces: "Cant., uds",
@@ -54,11 +84,106 @@
       saving: "Un %p más rentable que %c (ahorro de %d %u)",
       equalTitle: "Precios iguales",
       equalDesc: "El coste %u es exactamente el mismo para estos artículos",
-      kgNote: "Las cantidades menores de 15 se leen como kg o L, p. ej. 0,87 = 870 ml."
+      kgNote: "Las cantidades menores de 15 se leen como kg o L, p. ej. 0,87 = 870 ml.",
+      pdf: "Guardar PDF", share: "Compartir", copied: "Enlace copiado", preparing: "Preparando…",
+      needTwo: "Introduce al menos dos productos",
+      pdfError: "No se pudo crear el PDF. Inténtalo de nuevo.",
+      docTitle: "Comparación de precios",
+      colProduct: "Producto", colPrice: "Precio", colUnit: "Precio %u", colDiff: "Diferencia",
+      modeLine: { weight: "Por peso, precio por 1 kg", volume: "Por volumen, precio por 1 L", pieces: "Por cantidad, precio por 1 ud" },
+      units: { g: "g", kg: "kg", ml: "ml", l: "L", pcs: "uds" },
+      adTitle: "Compara precios en el súper",
+      adText: "La app gratuita Price Comparator para Android hace lo mismo sin conexión, guarda cada comparación y recuerda los precios por tienda.",
+      adLink: "Descargar gratis en Google Play",
+      qrCaption: "Escanea para instalar",
+      madeAt: "Calculado en fomichovapps.com",
+      shareHead: "Comparación de precios (%u):",
+      shareOpen: "Abrir esta comparación:",
+      shareApp: "App gratuita Price Comparator para Android:"
     }
   };
 
   var MAX_ITEMS = 5, MIN_ITEMS = 2;
+  var PLAY_URL = "https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.compareprice";
+  var MODES = { w: "weight", v: "volume", p: "pieces" };
+
+  // Base URL of /assets/ (this file lives in /assets/js/)
+  var ASSETS = (function () {
+    var cs = document.currentScript;
+    var src = cs && cs.src ? cs.src : "";
+    return src ? src.replace(/js\/price-calc\.js(?:[?#].*)?$/, "") : "/assets/";
+  })();
+
+  var scriptCache = {};
+  function loadScript(src) {
+    if (!scriptCache[src]) {
+      scriptCache[src] = new Promise(function (resolve, reject) {
+        var s = document.createElement("script");
+        s.src = src; s.async = true;
+        s.onload = resolve;
+        s.onerror = function () { delete scriptCache[src]; reject(new Error("load " + src)); };
+        document.head.appendChild(s);
+      });
+    }
+    return scriptCache[src];
+  }
+
+  function fetchBase64(url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error("fetch " + url);
+      return r.arrayBuffer();
+    }).then(function (buf) {
+      var bytes = new Uint8Array(buf), bin = "", CH = 0x8000;
+      for (var i = 0; i < bytes.length; i += CH) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+      }
+      return btoa(bin);
+    });
+  }
+
+  function withUtm(url, source, medium, campaign) {
+    var u = new URL(url);
+    u.searchParams.set("utm_source", source);
+    u.searchParams.set("utm_medium", medium);
+    u.searchParams.set("utm_campaign", campaign);
+    return u.toString();
+  }
+
+  // Calculation <-> URL hash (#calc=...), base64url of UTF-8 JSON
+  function encodeState(state) {
+    var code = state.mode === "volume" ? "v" : state.mode === "pieces" ? "p" : "w";
+    var data = [code].concat(state.items.map(function (i) {
+      return [i.price.trim(), i.amount.trim(), i.name.trim().slice(0, 40)];
+    }));
+    var bytes = new TextEncoder().encode(JSON.stringify(data)), bin = "";
+    bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function decodeState(str) {
+    try {
+      var b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      var bin = atob(b64), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var data = JSON.parse(new TextDecoder().decode(bytes));
+      if (!Array.isArray(data) || !MODES[data[0]]) return null;
+      var num = /^\d{0,9}(?:[.,]\d{0,6})?$/;
+      var items = data.slice(1, 1 + MAX_ITEMS).filter(Array.isArray).map(function (x) {
+        var price = String(x[0] == null ? "" : x[0]).slice(0, 16);
+        var amount = String(x[1] == null ? "" : x[1]).slice(0, 16);
+        return {
+          price: num.test(price) ? price : "",
+          amount: num.test(amount) ? amount : "",
+          name: String(x[2] == null ? "" : x[2]).replace(/[\u0000-\u001f]/g, " ").slice(0, 40)
+        };
+      });
+      if (items.length < MIN_ITEMS) return null;
+      return { mode: MODES[data[0]], items: items };
+    } catch (e) {
+      return null;
+    }
+  }
 
   function parseNum(value) {
     if (value == null) return 0;
@@ -96,8 +221,26 @@
     var state = { mode: "weight", items: [], nextId: 1 };
     var tracked = false;
 
+    var nf3 = new Intl.NumberFormat(lang === "uk" ? "uk-UA" : lang === "es" ? "es-ES" : "en-US",
+      { maximumFractionDigits: 3 });
+    var campaign = "price_calc_" + lang;
+    var last = null; // results of the latest recalc()
+
     function newItem() { return { id: state.nextId++, name: "", price: "", amount: "" }; }
-    state.items.push(newItem(), newItem());
+
+    var fromLink = null;
+    var hm = /^#calc=([A-Za-z0-9_-]+)/.exec(window.location.hash || "");
+    if (hm) fromLink = decodeState(hm[1]);
+    if (fromLink) {
+      state.mode = fromLink.mode;
+      fromLink.items.forEach(function (x) {
+        var it = newItem();
+        it.price = x.price; it.amount = x.amount; it.name = x.name;
+        state.items.push(it);
+      });
+    } else {
+      state.items.push(newItem(), newItem());
+    }
 
     root.textContent = "";
 
@@ -146,6 +289,32 @@
     var insight = el("div", "pc-insight");
     insight.setAttribute("aria-live", "polite");
     root.appendChild(insight);
+
+    // Save as PDF / Share
+    var exportRow = el("div", "pc-export");
+    var pdfBtn = el("button", "pc-btn pc-btn-pdf", t.pdf);
+    pdfBtn.type = "button";
+    var shareBtn = el("button", "pc-btn pc-btn-share", t.share);
+    shareBtn.type = "button";
+    var exportMsg = el("span", "pc-export-msg");
+    exportMsg.setAttribute("role", "status");
+    exportRow.appendChild(pdfBtn);
+    exportRow.appendChild(shareBtn);
+    exportRow.appendChild(exportMsg);
+    root.appendChild(exportRow);
+
+    var msgTimer = null;
+    function flash(text) {
+      exportMsg.textContent = text;
+      clearTimeout(msgTimer);
+      msgTimer = setTimeout(function () { exportMsg.textContent = ""; }, 3500);
+    }
+    function track(name, params) {
+      if (typeof window.gtag === "function") {
+        params.page_language = lang;
+        window.gtag("event", name, params);
+      }
+    }
 
     function makeInput(cls, value, placeholder, mode, onInput) {
       var i = el("input", "pc-input " + cls);
@@ -216,6 +385,11 @@
       });
       var valid = calc.filter(function (x) { return x != null; });
       var min = valid.length ? Math.min.apply(null, valid) : null;
+      last = { calc: calc, min: min, ready: valid.length >= 2, mode: state.mode };
+      [pdfBtn, shareBtn].forEach(function (b) {
+        b.disabled = !last.ready;
+        b.title = last.ready ? "" : t.needTwo;
+      });
 
       var rows = list.querySelectorAll(".pc-row");
       calc.forEach(function (up, idx) {
@@ -271,7 +445,286 @@
       }
     }
 
+    // ---- Shared helpers for PDF and share ----
+    function amountText(item) {
+      var a = parseNum(item.amount);
+      if (state.mode === "pieces") return nf3.format(a) + " " + t.units.pcs;
+      var big = a >= 15;
+      if (state.mode === "volume") return nf3.format(a) + " " + (big ? t.units.ml : t.units.l);
+      return nf3.format(a) + " " + (big ? t.units.g : t.units.kg);
+    }
+
+    function rowsData() {
+      var out = [];
+      state.items.forEach(function (item, idx) {
+        var up = last.calc[idx];
+        if (up == null) return;
+        var isBest = Math.abs(up - last.min) < 0.0001;
+        out.push({
+          n: out.length + 1,
+          name: displayName(item, idx),
+          price: nf.format(parseNum(item.price)),
+          amount: amountText(item),
+          unit: nf.format(up) + " " + t.per[state.mode],
+          best: isBest,
+          diff: isBest ? t.best : "+" + nf.format(((up - last.min) / last.min) * 100) + "%"
+        });
+      });
+      return out;
+    }
+
+    function insightText() {
+      var title = insight.querySelector(".pc-insight-title");
+      var desc = insight.querySelector(".pc-insight-desc");
+      return { title: title ? title.textContent : "", desc: desc ? desc.textContent : "" };
+    }
+
+    function pageUrl(medium) {
+      var base = window.location.origin + window.location.pathname;
+      if (!/^https?:/.test(base)) base = "https://fomichovapps.com/" + lang + "/price-comparator/";
+      return withUtm(base, "price_calc", medium, campaign) + "#calc=" + encodeState(state);
+    }
+
+    // ---- Share ----
+    function shareText() {
+      var lines = [t.shareHead.replace("%u", t.perLong[state.mode])];
+      rowsData().forEach(function (r) {
+        lines.push(r.n + ". " + r.name + ": " + r.price + " / " + r.amount + " = " + r.unit +
+          (r.best ? " (" + t.best + ")" : " (" + r.diff + ")"));
+      });
+      var ins = insightText();
+      if (ins.title) lines.push("", ins.title + ". " + ins.desc);
+      lines.push("", t.shareOpen, pageUrl("share"));
+      lines.push("", t.shareApp, withUtm(PLAY_URL, "fomichovapps_website", "share", campaign));
+      return lines.join("\n");
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise(function (resolve, reject) {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        if (ok) { resolve(); } else { reject(new Error("copy")); }
+      });
+    }
+
+    shareBtn.addEventListener("click", function () {
+      if (!last || !last.ready) return;
+      var text = shareText();
+      if (navigator.share) {
+        navigator.share({ title: t.docTitle, text: text }).then(function () {
+          track("price_calc_share", { method: "share", unit_mode: state.mode });
+        }).catch(function (err) {
+          if (err && err.name === "AbortError") return;
+          copyText(text).then(function () {
+            flash(t.copied);
+            track("price_calc_share", { method: "copy", unit_mode: state.mode });
+          }).catch(function () {});
+        });
+      } else {
+        copyText(text).then(function () {
+          flash(t.copied);
+          track("price_calc_share", { method: "copy", unit_mode: state.mode });
+        }).catch(function () { window.prompt(t.share, text); });
+      }
+    });
+
+    // ---- PDF ----
+    var pdfAssets = null;
+    function loadPdfAssets() {
+      if (!pdfAssets) {
+        pdfAssets = Promise.all([
+          loadScript(ASSETS + "vendor/jspdf.umd.min.js"),
+          loadScript(ASSETS + "vendor/qrcode.js"),
+          fetchBase64(ASSETS + "fonts/NotoSans-Regular.ttf"),
+          fetchBase64(ASSETS + "fonts/NotoSans-Bold.ttf"),
+          fetchBase64(ASSETS + "price-comparator/pdf-icon.png").catch(function () { return null; })
+        ]).then(function (r) { return { regular: r[2], bold: r[3], icon: r[4] }; });
+        pdfAssets.catch(function () { pdfAssets = null; });
+      }
+      return pdfAssets;
+    }
+
+    function buildPdf(a) {
+      var JsPDF = window.jspdf.jsPDF;
+      var doc = new JsPDF({ unit: "mm", format: "a4", compress: true });
+      doc.addFileToVFS("NotoSans-Regular.ttf", a.regular);
+      doc.addFont("NotoSans-Regular.ttf", "NotoSans", "normal");
+      doc.addFileToVFS("NotoSans-Bold.ttf", a.bold);
+      doc.addFont("NotoSans-Bold.ttf", "NotoSans", "bold");
+      doc.setProperties({ title: t.docTitle, creator: "fomichovapps.com" });
+
+      var W = 210, M = 16, CW = W - 2 * M;
+      var INK = [15, 23, 42], MUTED = [100, 116, 139], AMBER = [234, 179, 8],
+        GREEN = [16, 185, 129], GREEN_BG = [236, 253, 245], RED = [220, 38, 38], LINE = [226, 232, 240];
+      function font(style, size, color) {
+        doc.setFont("NotoSans", style); doc.setFontSize(size);
+        doc.setTextColor(color[0], color[1], color[2]);
+      }
+
+      // Header
+      doc.setFillColor(AMBER[0], AMBER[1], AMBER[2]);
+      doc.rect(0, 0, W, 5, "F");
+      font("bold", 22, INK);
+      doc.text(t.docTitle, M, 22);
+      font("normal", 10.5, MUTED);
+      var dateStr = new Intl.DateTimeFormat(lang === "uk" ? "uk-UA" : lang === "es" ? "es-ES" : "en-US",
+        { year: "numeric", month: "long", day: "numeric" }).format(new Date());
+      doc.text(t.modeLine[state.mode] + "  ·  " + dateStr, M, 29);
+
+      var y = 38;
+      // Insight box
+      var ins = insightText();
+      if (ins.title) {
+        font("normal", 10.5, INK);
+        var descLines = doc.splitTextToSize(ins.desc, CW - 12);
+        var boxH = 12 + descLines.length * 5;
+        var win = insight.classList.contains("is-win");
+        var bc = win ? GREEN : [56, 189, 248], bg = win ? GREEN_BG : [240, 249, 255];
+        doc.setFillColor(bg[0], bg[1], bg[2]); doc.setDrawColor(bc[0], bc[1], bc[2]); doc.setLineWidth(0.5);
+        doc.roundedRect(M, y, CW, boxH, 3, 3, "FD");
+        font("bold", 13, win ? [4, 120, 87] : [3, 105, 161]);
+        doc.text(doc.splitTextToSize(ins.title, CW - 12)[0], M + 6, y + 8);
+        font("normal", 10.5, INK);
+        doc.text(descLines, M + 6, y + 14);
+        y += boxH + 9;
+      }
+
+      // Table
+      var cols = [
+        { w: 9, title: "#" },
+        { w: 50, title: t.colProduct },
+        { w: 24, title: t.colPrice },
+        { w: 28, title: t.amount[state.mode] },
+        { w: 32, title: t.colUnit.replace("%u", t.perLong[state.mode]) },
+        { w: 35, title: t.colDiff }
+      ];
+      function colX(i) { var x = M; for (var k = 0; k < i; k++) x += cols[k].w; return x; }
+      font("bold", 9, MUTED);
+      var headH = 0;
+      cols.forEach(function (c, i) {
+        var lines = doc.splitTextToSize(c.title, c.w - 3);
+        headH = Math.max(headH, lines.length);
+        doc.text(lines, colX(i) + 1.5, y);
+      });
+      y += (headH - 1) * 4 + 3;
+      doc.setDrawColor(LINE[0], LINE[1], LINE[2]); doc.setLineWidth(0.4);
+      doc.line(M, y, M + CW, y);
+
+      rowsData().forEach(function (r) {
+        font("normal", 10.5, INK);
+        var nameLines = doc.splitTextToSize(r.name, cols[1].w - 4).slice(0, 2);
+        var rowH = Math.max(11, 6 + nameLines.length * 5);
+        if (r.best) {
+          doc.setFillColor(GREEN_BG[0], GREEN_BG[1], GREEN_BG[2]);
+          doc.rect(M, y + 0.3, CW, rowH - 0.6, "F");
+          doc.setFillColor(GREEN[0], GREEN[1], GREEN[2]);
+          doc.rect(M, y + 0.3, 1.2, rowH - 0.6, "F");
+        }
+        var ty = y + 7;
+        font("normal", 10, MUTED); doc.text(String(r.n), colX(0) + 2.5, ty);
+        font(r.best ? "bold" : "normal", 10.5, INK); doc.text(nameLines, colX(1) + 1.5, ty);
+        font("normal", 10.5, INK);
+        doc.text(r.price, colX(2) + 1.5, ty);
+        doc.text(doc.splitTextToSize(r.amount, cols[3].w - 3)[0], colX(3) + 1.5, ty);
+        font("bold", 10.5, INK); doc.text(r.unit, colX(4) + 1.5, ty);
+        if (r.best) { font("bold", 10, [4, 120, 87]); } else { font("bold", 10.5, RED); }
+        doc.text(doc.splitTextToSize(r.diff, cols[5].w - 3)[0], colX(5) + 1.5, ty);
+        y += rowH;
+        doc.setDrawColor(LINE[0], LINE[1], LINE[2]);
+        doc.line(M, y, M + CW, y);
+      });
+
+      if (state.mode !== "pieces") {
+        font("normal", 8.5, MUTED);
+        doc.text(doc.splitTextToSize(t.kgNote, CW), M, y + 6);
+      }
+
+      // Ad block at the bottom of the page
+      var playLink = withUtm(PLAY_URL, "fomichovapps_website", "pdf", campaign);
+      var adH = 52, qrS = 34;
+      var adY = Math.min(y + (state.mode !== "pieces" ? 20 : 14), 297 - 20 - adH);
+      doc.setFillColor(254, 252, 232); doc.setDrawColor(AMBER[0], AMBER[1], AMBER[2]); doc.setLineWidth(0.6);
+      doc.roundedRect(M, adY, CW, adH, 4, 4, "FD");
+      var tx = M + 7;
+      if (a.icon) {
+        doc.addImage("data:image/png;base64," + a.icon, "PNG", M + 7, adY + 7, 16, 16);
+        doc.link(M + 7, adY + 7, 16, 16, { url: playLink });
+        tx = M + 28;
+      }
+      var textW = CW - (tx - M) - qrS - 12;
+      font("bold", 13, INK);
+      doc.text(doc.splitTextToSize(t.adTitle, textW), tx, adY + 11);
+      font("normal", 9.5, [51, 65, 85]);
+      var adLines = doc.splitTextToSize(t.adText, textW).slice(0, 4);
+      doc.text(adLines, tx, adY + 18);
+      var ly = adY + 18 + adLines.length * 4.3 + 4;
+      font("bold", 10.5, [161, 98, 7]);
+      doc.textWithLink(t.adLink, tx, ly, { url: playLink });
+      var lw = doc.getTextWidth(t.adLink);
+      doc.setDrawColor(161, 98, 7); doc.setLineWidth(0.3);
+      doc.line(tx, ly + 0.8, tx + lw, ly + 0.8);
+
+      // QR code to Google Play
+      try {
+        var qr = window.qrcode(0, "M");
+        qr.addData(playLink);
+        qr.make();
+        var count = qr.getModuleCount(), cell = qrS / count;
+        var qx = M + CW - qrS - 6, qy = adY + 5;
+        doc.setFillColor(255, 255, 255);
+        doc.rect(qx - 1.5, qy - 1.5, qrS + 3, qrS + 3, "F");
+        doc.setFillColor(INK[0], INK[1], INK[2]);
+        for (var r = 0; r < count; r++) {
+          for (var c = 0; c < count; c++) {
+            if (qr.isDark(r, c)) doc.rect(qx + c * cell, qy + r * cell, cell + 0.02, cell + 0.02, "F");
+          }
+        }
+        doc.link(qx, qy, qrS, qrS, { url: playLink });
+        font("normal", 7.5, MUTED);
+        doc.text(t.qrCaption, qx + qrS / 2, qy + qrS + 5.5, { align: "center" });
+      } catch (e) {}
+
+      // Footer
+      font("normal", 8.5, MUTED);
+      doc.textWithLink(t.madeAt, M, adY + adH + 9, { url: pageUrl("pdf") });
+      return doc;
+    }
+
+    pdfBtn.addEventListener("click", function () {
+      if (!last || !last.ready) return;
+      pdfBtn.disabled = true;
+      pdfBtn.textContent = t.preparing;
+      loadPdfAssets().then(function (a) {
+        var doc = buildPdf(a);
+        var d = new Date();
+        var stamp = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+        doc.save("price-comparison-" + stamp + ".pdf");
+        track("price_calc_pdf", { unit_mode: state.mode, items: rowsData().length });
+      }).catch(function () {
+        flash(t.pdfError);
+      }).then(function () {
+        pdfBtn.textContent = t.pdf;
+        pdfBtn.disabled = !(last && last.ready);
+      });
+    });
+
     render();
+
+    if (fromLink) {
+      track("price_calc_shared_open", { unit_mode: state.mode });
+      var section = document.getElementById("calculator") || root;
+      setTimeout(function () {
+        if (section.scrollIntoView) section.scrollIntoView({ block: "start" });
+      }, 50);
+    }
   }
 
   function start() {
@@ -284,5 +737,5 @@
   }
 
   // Exposed for tests only
-  window.__priceCalc = { unitPrice: unitPrice };
+  window.__priceCalc = { unitPrice: unitPrice, encodeState: encodeState, decodeState: decodeState };
 })();
