@@ -1,0 +1,89 @@
+/* Online unit price calculator (Price Comparator pages). Uses comfort-theme.css variables. */
+.pc-calc {
+  background: var(--bg-elevated, #182235);
+  border: 1px solid var(--accent-amber, #eab308);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card, none);
+}
+@media (min-width: 640px) { .pc-calc { padding: 2.25rem; } }
+.pc-calc .pc-title {
+  color: var(--text-heading, #f1f5f9);
+  font-size: 1.5rem; line-height: 1.25; font-weight: 800; margin: 0 0 .5rem;
+}
+@media (min-width: 640px) { .pc-calc .pc-title { font-size: 1.875rem; } }
+.pc-calc .pc-sub { color: var(--text-body, #cbd5e1); margin: 0 0 1.25rem; line-height: 1.6; }
+.pc-app { color: var(--text-body, #cbd5e1); }
+.pc-modes {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: .25rem;
+  background: var(--bg-subtle, #0e1523); border: 1px solid var(--border-color, #26344d);
+  border-radius: .75rem; padding: .25rem; margin-bottom: 1rem;
+}
+.pc-mode {
+  border: 0; background: transparent; color: var(--text-muted, #94a3b8);
+  font: inherit; font-size: .875rem; font-weight: 700; padding: .6rem .25rem;
+  border-radius: .55rem; cursor: pointer;
+}
+.pc-mode.is-active { background: var(--accent-amber, #eab308); color: var(--accent-amber-text, #0f172a); }
+.pc-list { display: grid; grid-template-columns: 1fr; gap: .75rem; }
+@media (min-width: 768px) { .pc-list { grid-template-columns: repeat(2, 1fr); } }
+.pc-row {
+  border: 1px solid var(--border-color, #26344d); border-radius: .85rem;
+  padding: .85rem; background: var(--bg-primary, #111827);
+  transition: border-color .15s ease;
+}
+.pc-row.is-best { border-color: var(--accent-emerald, #10b981); }
+.pc-row-head { display: flex; gap: .5rem; align-items: center; margin-bottom: .5rem; }
+.pc-fields { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.pc-input {
+  width: 100%; min-width: 0; box-sizing: border-box;
+  background: var(--bg-subtle, #0e1523); color: var(--text-heading, #f1f5f9);
+  border: 1px solid var(--border-color, #26344d); border-radius: .6rem;
+  padding: .7rem .75rem; font: inherit; font-size: 1rem;
+}
+.pc-input::placeholder { color: var(--text-muted, #94a3b8); opacity: 1; }
+.pc-input:focus { outline: 2px solid var(--accent-amber, #eab308); outline-offset: 0; border-color: transparent; }
+.pc-name { font-size: .9rem; padding: .5rem .7rem; }
+.pc-del {
+  flex: none; width: 2.25rem; height: 2.25rem; border-radius: .6rem; cursor: pointer;
+  border: 1px solid var(--border-color, #26344d); background: transparent;
+  color: var(--text-muted, #94a3b8); font-size: 1.25rem; line-height: 1;
+}
+.pc-del:hover { color: var(--text-heading, #f1f5f9); }
+.pc-result { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; min-height: 1.75rem; margin-top: .6rem; }
+.pc-unit { color: var(--text-heading, #f1f5f9); font-weight: 800; font-size: 1.05rem; }
+.pc-badge {
+  background: var(--accent-emerald, #10b981); color: #052e1c; font-size: .75rem; font-weight: 800;
+  padding: .2rem .55rem; border-radius: 999px;
+}
+.pc-diff { color: #f87171; font-weight: 700; font-size: .9rem; }
+html.theme-light .pc-diff { color: #dc2626; }
+.pc-note { color: var(--text-muted, #94a3b8); font-size: .8rem; margin: .6rem 0 0; }
+.pc-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
+.pc-btn {
+  font: inherit; font-size: .875rem; font-weight: 700; cursor: pointer;
+  padding: .6rem 1rem; border-radius: .6rem; border: 1px solid var(--border-color, #26344d);
+  background: var(--bg-subtle, #0e1523); color: var(--text-heading, #f1f5f9);
+}
+.pc-btn-clear { color: var(--text-muted, #94a3b8); }
+.pc-insight {
+  margin-top: 1rem; border-radius: .85rem; padding: 1rem 1.1rem;
+  border: 1px dashed var(--border-highlight, #384b6b); background: var(--bg-subtle, #0e1523);
+}
+.pc-insight.is-win { border: 1px solid var(--accent-emerald, #10b981); }
+.pc-insight.is-equal { border: 1px solid var(--accent-blue, #38bdf8); }
+.pc-insight-title { color: var(--text-heading, #f1f5f9); font-weight: 800; font-size: 1.05rem; }
+.pc-insight.is-win .pc-insight-title { color: var(--accent-emerald, #10b981); }
+.pc-insight-desc { margin-top: .25rem; font-size: .95rem; line-height: 1.5; }
+.pc-cta {
+  margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border-color, #26344d);
+  display: flex; flex-direction: column; gap: .85rem; align-items: flex-start;
+}
+@media (min-width: 640px) { .pc-cta { flex-direction: row; align-items: center; justify-content: space-between; } }
+.pc-cta p { margin: 0; color: var(--text-body, #cbd5e1); line-height: 1.5; }
+.pc-cta-btn {
+  flex: none; display: inline-flex; align-items: center; gap: .5rem; text-decoration: none;
+  background: var(--accent-amber, #eab308); color: var(--accent-amber-text, #0f172a);
+  font-weight: 800; padding: .8rem 1.4rem; border-radius: .75rem;
+}
+.pc-cta-btn:hover { background: var(--accent-amber-hover, #ca8a04); }

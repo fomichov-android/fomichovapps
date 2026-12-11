@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Калькулятор ціни за кг, літр і штуку — порівняння товарів | Android</title>
-  <meta name="description" content="Безкоштовний Android-додаток: порівняйте 2–5 товарів за ціною за 1 кг, 1 л або 1 шт за секунду. Дізнайтеся, яка упаковка справді вигідніша, і зберігайте історію цін.">
+  <title>Калькулятор ціни за кг, літр і штуку онлайн — порівняння товарів</title>
+  <meta name="description" content="Безкоштовний онлайн-калькулятор: порівняйте 2–5 товарів за ціною за 1 кг, 1 л або 1 шт прямо на цій сторінці. Дізнайтеся, яка упаковка справді вигідніша. Android-додаток зберігає історію цін.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#111827">
   <meta name="author" content="Maksym Fomichov">
@@ -26,8 +26,8 @@
   <meta property="og:site_name" content="Maksym Fomichov Apps">
   <meta property="og:locale" content="uk_UA">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:title" content="Калькулятор ціни за кг, літр і штуку — порівняння товарів | Android">
-  <meta property="og:description" content="Безкоштовний Android-додаток: порівняйте 2–5 товарів за ціною за 1 кг, 1 л або 1 шт за секунду. Дізнайтеся, яка упаковка справді вигідніша, і зберігайте історію цін.">
+  <meta property="og:title" content="Калькулятор ціни за кг, літр і штуку онлайн — порівняння товарів">
+  <meta property="og:description" content="Безкоштовний онлайн-калькулятор: порівняйте 2–5 товарів за ціною за 1 кг, 1 л або 1 шт прямо на цій сторінці. Дізнайтеся, яка упаковка справді вигідніша. Android-додаток зберігає історію цін.">
   <meta property="og:url" content="https://fomichovapps.com/uk/price-comparator/">
   <meta property="og:image" content="https://fomichovapps.com/assets/cover.jpg">
   <meta property="og:image:width" content="1200">
@@ -36,8 +36,8 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Калькулятор ціни за кг, літр і штуку — порівняння товарів | Android">
-  <meta name="twitter:description" content="Безкоштовний Android-додаток: порівняйте 2–5 товарів за ціною за 1 кг, 1 л або 1 шт за секунду. Дізнайтеся, яка упаковка справді вигідніша, і зберігайте історію цін.">
+  <meta name="twitter:title" content="Калькулятор ціни за кг, літр і штуку онлайн — порівняння товарів">
+  <meta name="twitter:description" content="Безкоштовний онлайн-калькулятор: порівняйте 2–5 товарів за ціною за 1 кг, 1 л або 1 шт прямо на цій сторінці. Дізнайтеся, яка упаковка справді вигідніша. Android-додаток зберігає історію цін.">
   <meta name="twitter:image" content="https://fomichovapps.com/assets/cover.jpg">
 
   <!-- Schema.org JSON-LD (@graph: SoftwareApplication, BreadcrumbList, FAQPage, Person) -->
@@ -172,6 +172,8 @@
   <!-- Tailwind CSS CDN -->
   <link rel="stylesheet" href="../../assets/css/comfort-theme.css">
   <script src="../../assets/js/site-core.js"></script>
+  <link rel="stylesheet" href="../../assets/css/price-calc.css">
+  <script src="../../assets/js/price-calc.js" defer></script>
   <link rel="stylesheet" href="/assets/css/tailwind.css">
 </head>
 <body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
@@ -243,9 +245,9 @@
               <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
               Завантажити безкоштовно
             </a>
-            <a href="#logic" 
+            <a href="#calculator" 
                class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-brand-card hover:bg-brand-border text-white text-sm font-bold border border-brand-border transition">
-              Як це працює ↓
+              Порахувати онлайн ↓
             </a>
           </div>
 
@@ -268,6 +270,19 @@
         </div>
       </div>
 
+    </section>
+
+    <!-- ONLINE UNIT PRICE CALCULATOR -->
+    <section id="calculator" class="pc-calc" aria-labelledby="calculator-title">
+      <h2 id="calculator-title" class="pc-title">Калькулятор ціни за кг, літр або штуку</h2>
+      <p class="pc-sub">Введіть ціну і вагу або об'єм 2–5 товарів. Калькулятор покаже ціну за 1 кг, 1 л або 1 шт, позначить найвигідніший товар і скільки переплачуєте за інші.</p>
+      <div class="pc-app" data-price-calc>
+        <noscript><p>Увімкніть JavaScript, щоб скористатися калькулятором, або встановіть безкоштовний додаток.</p></noscript>
+      </div>
+      <div class="pc-cta">
+        <p>У магазині безкоштовний додаток рахує так само без інтернету, зберігає порівняння і пам'ятає ціни за магазинами.</p>
+        <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.compareprice" target="_blank" rel="noopener noreferrer" class="js-gp-link pc-cta-btn">Встановити додаток</a>
+      </div>
     </section>
 
     <!-- BEFORE / AFTER / REAL LIFE PAIN -->

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calculadora de precio por kilo, litro y unidad | App Android</title>
-  <meta name="description" content="App gratuita para Android: compara de 2 a 5 productos por precio por kilo, litro o unidad en un segundo. Descubre qué envase sale más barato, evita la reduflación y guarda el historial de precios.">
+  <title>Calculadora de precio por kilo, litro y unidad online gratis</title>
+  <meta name="description" content="Calculadora online gratis: compara de 2 a 5 productos por precio por kilo, litro o unidad aquí mismo. Descubre qué envase sale más barato. La app para Android guarda el historial de precios.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#111827">
   <meta name="author" content="Maksym Fomichov">
@@ -27,8 +27,8 @@
   <meta property="og:locale" content="es_ES">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:locale:alternate" content="uk_UA">
-  <meta property="og:title" content="Calculadora de precio por kilo, litro y unidad | App Android">
-  <meta property="og:description" content="App gratuita para Android: compara de 2 a 5 productos por precio por kilo, litro o unidad en un segundo. Descubre qué envase sale más barato, evita la reduflación y guarda el historial de precios.">
+  <meta property="og:title" content="Calculadora de precio por kilo, litro y unidad online gratis">
+  <meta property="og:description" content="Calculadora online gratis: compara de 2 a 5 productos por precio por kilo, litro o unidad aquí mismo. Descubre qué envase sale más barato. La app para Android guarda el historial de precios.">
   <meta property="og:url" content="https://fomichovapps.com/es/price-comparator/">
   <meta property="og:image" content="https://fomichovapps.com/assets/cover.jpg">
   <meta property="og:image:width" content="1200">
@@ -37,8 +37,8 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Calculadora de precio por kilo, litro y unidad | App Android">
-  <meta name="twitter:description" content="App gratuita para Android: compara de 2 a 5 productos por precio por kilo, litro o unidad en un segundo. Descubre qué envase sale más barato, evita la reduflación y guarda el historial de precios.">
+  <meta name="twitter:title" content="Calculadora de precio por kilo, litro y unidad online gratis">
+  <meta name="twitter:description" content="Calculadora online gratis: compara de 2 a 5 productos por precio por kilo, litro o unidad aquí mismo. Descubre qué envase sale más barato. La app para Android guarda el historial de precios.">
   <meta name="twitter:image" content="https://fomichovapps.com/assets/cover.jpg">
 
   <!-- Schema.org JSON-LD (@graph: SoftwareApplication, BreadcrumbList, FAQPage, Person) -->
@@ -174,6 +174,8 @@
   <!-- Tailwind CSS CDN -->
   <link rel="stylesheet" href="../../assets/css/comfort-theme.css">
   <script src="../../assets/js/site-core.js"></script>
+  <link rel="stylesheet" href="../../assets/css/price-calc.css">
+  <script src="../../assets/js/price-calc.js" defer></script>
   <link rel="stylesheet" href="/assets/css/tailwind.css">
 </head>
 <body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
@@ -245,9 +247,9 @@
               <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
               Descargar gratis
             </a>
-            <a href="#logic" 
+            <a href="#calculator" 
                class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-brand-card hover:bg-brand-border text-white text-sm font-bold border border-brand-border transition">
-              Cómo funciona ↓
+              Calcular online ↓
             </a>
           </div>
 
@@ -270,6 +272,19 @@
         </div>
       </div>
 
+    </section>
+
+    <!-- ONLINE UNIT PRICE CALCULATOR -->
+    <section id="calculator" class="pc-calc" aria-labelledby="calculator-title">
+      <h2 id="calculator-title" class="pc-title">Calculadora de precio por kilo, litro o unidad</h2>
+      <p class="pc-sub">Introduce el precio y el peso o volumen de 2 a 5 productos. La calculadora muestra el precio por 1 kg, 1 L o 1 unidad, marca el más barato y cuánto más cuestan los demás.</p>
+      <div class="pc-app" data-price-calc>
+        <noscript><p>Activa JavaScript para usar la calculadora o instala la app gratuita.</p></noscript>
+      </div>
+      <div class="pc-cta">
+        <p>En el súper, la app gratuita hace lo mismo sin conexión, guarda cada comparación y recuerda los precios por tienda.</p>
+        <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.compareprice" target="_blank" rel="noopener noreferrer" class="js-gp-link pc-cta-btn">Descargar la app gratis</a>
+      </div>
     </section>
 
     <!-- BEFORE / AFTER / REAL LIFE PAIN -->
