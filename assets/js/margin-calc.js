@@ -293,6 +293,8 @@
     root.innerHTML = "";
 
     // Inputs
+    var inPane = el("div", "mc-in");
+    root.appendChild(inPane);
     var grid = el("div", "mc-fields");
     var inputs = {}, tags = {}, rows = {};
     FIELDS.forEach(function (f) {
@@ -334,7 +336,7 @@
         recalc();
       });
     });
-    root.appendChild(grid);
+    inPane.appendChild(grid);
 
     // VAT
     var vatBox = el("div", "mc-vat");
@@ -357,7 +359,7 @@
     rate.addEventListener("input", recalc);
     rateWrap.appendChild(rate);
     vatBox.appendChild(rateWrap);
-    root.appendChild(vatBox);
+    inPane.appendChild(vatBox);
 
     function renderModes() {
       Object.keys(modeBtns).forEach(function (k) {
@@ -369,9 +371,8 @@
 
     // Output
     var status = el("p", "mc-status");
-    status.setAttribute("aria-live", "polite");
-    root.appendChild(status);
     var out = el("div", "mc-out");
+    out.setAttribute("aria-live", "polite");
     root.appendChild(out);
 
     var actions = el("div", "mc-actions");
@@ -384,7 +385,7 @@
       inputs.cost.focus();
     });
     actions.appendChild(clearBtn);
-    root.appendChild(actions);
+    inPane.appendChild(actions);
 
     function recalc() {
       var known = {};
@@ -415,6 +416,7 @@
         if (res.error === "two") status.textContent = t.hintTwo;
         else if (res.error === "one") status.textContent = t.hintOne;
         else { status.textContent = t.errors[res.error] || t.errors.invalid; status.className = "mc-status is-error"; }
+        renderEmpty();
         return;
       }
       status.textContent = "";
@@ -439,6 +441,21 @@
       s.appendChild(el("div", "mc-stat-value", value));
       s.appendChild(el("div", "mc-stat-label", label));
       return s;
+    }
+
+    function renderEmpty() {
+      var card = el("div", "mc-card is-empty");
+      var head = el("div", "mc-card-head");
+      head.appendChild(el("div", "mc-card-label", t.profitUnit));
+      head.appendChild(el("div", "mc-card-value", "—"));
+      card.appendChild(head);
+      var stats = el("div", "mc-stats");
+      stats.appendChild(stat(t.statMargin, "—"));
+      stats.appendChild(stat(t.statMarkup, "—"));
+      stats.appendChild(stat(t.statDiscount, "—"));
+      card.appendChild(stats);
+      card.appendChild(status);
+      out.appendChild(card);
     }
 
     function renderResult(res) {
