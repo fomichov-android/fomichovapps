@@ -20,7 +20,7 @@
     en: {
       locale: "en-US", vatDefault: "20",
       fields: { cost: "Cost", price: "Selling price", margin: "Margin", markup: "Markup", profit: "Profit" },
-      hints: { cost: "what you pay per unit", price: "what you sell it for", margin: "% of the price", markup: "% on top of cost", profit: "money per unit" },
+      hints: { cost: "you pay per unit", price: "you sell it for", margin: "% of price", markup: "% on cost", profit: "money per unit" },
       vat: "VAT / sales tax", vatNone: "No VAT", vatIncluded: "Included in price", vatOnTop: "Added on top", vatRate: "Rate, %",
       hintTwo: "Enter any two values — the rest is calculated instantly.",
       hintOne: "Enter one more value.",
@@ -44,7 +44,7 @@
     uk: {
       locale: "uk-UA", vatDefault: "20",
       fields: { cost: "Собівартість", price: "Ціна продажу", margin: "Маржа", markup: "Націнка", profit: "Прибуток" },
-      hints: { cost: "скільки платите за 1 шт", price: "за скільки продаєте", margin: "% від ціни", markup: "% зверху на собівартість", profit: "гроші з 1 шт" },
+      hints: { cost: "закупівля за 1 шт", price: "за скільки продаєте", margin: "% від ціни", markup: "% до собівартості", profit: "гроші з 1 шт" },
       vat: "ПДВ", vatNone: "Без ПДВ", vatIncluded: "Включено в ціну", vatOnTop: "Зверху", vatRate: "Ставка, %",
       hintTwo: "Введіть будь-які два значення — решта порахується одразу.",
       hintOne: "Введіть ще одне значення.",
@@ -68,7 +68,7 @@
     es: {
       locale: "es-MX", vatDefault: "16",
       fields: { cost: "Costo", price: "Precio de venta", margin: "Margen", markup: "Markup", profit: "Ganancia" },
-      hints: { cost: "lo que pagas por unidad", price: "a cuánto lo vendes", margin: "% del precio", markup: "% sobre el costo", profit: "dinero por unidad" },
+      hints: { cost: "pagas por unidad", price: "a cuánto vendes", margin: "% del precio", markup: "% sobre costo", profit: "dinero por unidad" },
       vat: "IVA", vatNone: "Sin IVA", vatIncluded: "Incluido en el precio", vatOnTop: "Aparte", vatRate: "Tasa, %",
       hintTwo: "Ingresa dos valores cualesquiera: el resto se calcula al instante.",
       hintOne: "Ingresa un valor más.",
@@ -92,7 +92,7 @@
     pt: {
       locale: "pt-BR", vatDefault: "0",
       fields: { cost: "Custo", price: "Preço de venda", margin: "Margem", markup: "Markup", profit: "Lucro" },
-      hints: { cost: "quanto você paga por unidade", price: "por quanto você vende", margin: "% do preço", markup: "% sobre o custo", profit: "dinheiro por unidade" },
+      hints: { cost: "custo por unidade", price: "por quanto vende", margin: "% do preço", markup: "% sobre custo", profit: "dinheiro por unidade" },
       vat: "Imposto sobre a venda (IVA)", vatNone: "Sem imposto", vatIncluded: "Incluso no preço", vatOnTop: "Por fora", vatRate: "Alíquota, %",
       hintTwo: "Digite dois valores quaisquer — o resto é calculado na hora.",
       hintOne: "Digite mais um valor.",
@@ -116,7 +116,7 @@
     de: {
       locale: "de-DE", vatDefault: "19",
       fields: { cost: "Einkaufspreis", price: "Verkaufspreis", margin: "Marge", markup: "Aufschlag", profit: "Gewinn" },
-      hints: { cost: "was du pro Stück zahlst", price: "wofür du verkaufst", margin: "% vom Preis", markup: "% auf den Einkaufspreis", profit: "Betrag pro Stück" },
+      hints: { cost: "Einkauf pro Stück", price: "wofür du verkaufst", margin: "% vom Preis", markup: "% auf Einkauf", profit: "Betrag pro Stück" },
       vat: "MwSt.", vatNone: "Ohne MwSt.", vatIncluded: "Im Preis enthalten", vatOnTop: "Zuzüglich", vatRate: "Satz, %",
       hintTwo: "Gib zwei beliebige Werte ein – der Rest wird sofort berechnet.",
       hintOne: "Gib noch einen Wert ein.",
@@ -140,7 +140,7 @@
     fr: {
       locale: "fr-FR", vatDefault: "20",
       fields: { cost: "Coût d'achat HT", price: "Prix de vente", margin: "Taux de marque", markup: "Taux de marge", profit: "Marge (bénéfice)" },
-      hints: { cost: "ce que vous payez par unité", price: "votre prix de vente", margin: "% du prix de vente HT", markup: "% du coût d'achat", profit: "montant par unité" },
+      hints: { cost: "coût par unité", price: "prix de vente", margin: "% du prix HT", markup: "% du coût", profit: "montant par unité" },
       vat: "TVA", vatNone: "Sans TVA", vatIncluded: "Prix TTC", vatOnTop: "Prix HT (TVA en sus)", vatRate: "Taux, %",
       hintTwo: "Saisissez deux valeurs au choix : le reste est calculé instantanément.",
       hintOne: "Saisissez encore une valeur.",
