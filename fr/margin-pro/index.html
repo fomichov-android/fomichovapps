@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calcul de marge en ligne : taux de marge et taux de marque | Margin Pro</title>
+  <meta name="description" content="Calculateur de marge gratuit : saisissez 2 valeurs sur 5 (coût, prix de vente, taux de marque, taux de marge, bénéfice) et obtenez le reste, en HT ou TTC. Frais Etsy, Amazon, eBay, Cdiscount dans l&#x27;appli.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#111827">
+  <meta name="author" content="Maksym Fomichov">
+
+  <!-- Canonical & Bidirectional Hreflang -->
+  <link rel="canonical" href="https://fomichovapps.com/fr/margin-pro/">
+  <link rel="alternate" hreflang="en" href="https://fomichovapps.com/en/margin-pro/">
+  <link rel="alternate" hreflang="uk" href="https://fomichovapps.com/uk/margin-pro/">
+  <link rel="alternate" hreflang="es" href="https://fomichovapps.com/es/margin-pro/">
+  <link rel="alternate" hreflang="pt" href="https://fomichovapps.com/pt/margin-pro/">
+  <link rel="alternate" hreflang="de" href="https://fomichovapps.com/de/margin-pro/">
+  <link rel="alternate" hreflang="fr" href="https://fomichovapps.com/fr/margin-pro/">
+  <link rel="alternate" hreflang="x-default" href="https://fomichovapps.com/en/margin-pro/">
+  <link rel="manifest" href="../../manifest.webmanifest">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../../assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/margin-pro.png">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maksym Fomichov Apps">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:title" content="Calculateur de marge et de taux de marque gratuit — Margin Pro">
+  <meta property="og:description" content="Calculateur de marge gratuit : saisissez 2 valeurs sur 5 (coût, prix de vente, taux de marque, taux de marge, bénéfice) et obtenez le reste, en HT ou TTC. Frais Etsy, Amazon, eBay, Cdiscount dans l&#x27;appli.">
+  <meta property="og:url" content="https://fomichovapps.com/fr/margin-pro/">
+  <meta property="og:image" content="https://fomichovapps.com/assets/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Calculateur de marge et de taux de marque gratuit — Margin Pro">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculateur de marge et de taux de marque gratuit — Margin Pro">
+  <meta name="twitter:description" content="Calculateur de marge gratuit : saisissez 2 valeurs sur 5 (coût, prix de vente, taux de marque, taux de marge, bénéfice) et obtenez le reste, en HT ou TTC. Frais Etsy, Amazon, eBay, Cdiscount dans l&#x27;appli.">
+  <meta name="twitter:image" content="https://fomichovapps.com/assets/cover.jpg">
+
+  <!-- Schema.org JSON-LD (@graph: Person, BreadcrumbList, WebApplication, SoftwareApplication, FAQPage) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://fomichovapps.com/#developer",
+      "name": "Maksym Fomichov",
+      "jobTitle": "Android Developer & Software Engineer",
+      "email": "fomichov.developer@gmail.com",
+      "url": "https://fomichovapps.com/en/",
+      "sameAs": [
+        "https://play.google.com/store/apps/dev?id=5082361350201276993"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Maksym Fomichov Apps",
+          "item": "https://fomichovapps.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Margin Pro : calcul de marge",
+          "item": "https://fomichovapps.com/fr/margin-pro/"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://fomichovapps.com/fr/margin-pro/#calculator",
+      "name": "Calculateur de marge, taux de marge et taux de marque en ligne",
+      "url": "https://fomichovapps.com/fr/margin-pro/#calculator",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (web browser)",
+      "inLanguage": "fr",
+      "isAccessibleForFree": true,
+      "description": "Saisissez deux valeurs parmi coût d'achat, prix de vente, taux de marque, taux de marge ou bénéfice ; le calculateur trouve le reste, en HT ou TTC, et affiche la remise maximale sans perte.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://fomichovapps.com/#developer"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://fomichovapps.com/en/margin-pro/#app",
+      "name": "Margin Pro: Margin Calculator",
+      "operatingSystem": "Android",
+      "applicationCategory": "BusinessApplication",
+      "inLanguage": [
+        "en",
+        "uk",
+        "de",
+        "es",
+        "es-419",
+        "pt",
+        "fr",
+        "id",
+        "hi",
+        "ja",
+        "zh",
+        "ar",
+        "ko",
+        "fa",
+        "ru"
+      ],
+      "url": "https://fomichovapps.com/fr/margin-pro/",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.defun.checkmargins",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.defun.checkmargins",
+      "image": "https://fomichovapps.com/assets/icons/margin-pro.png",
+      "screenshot": [
+        "https://fomichovapps.com/assets/margin-pro/screen-main-en.png",
+        "https://fomichovapps.com/assets/margin-pro/screen-chart-en.png",
+        "https://fomichovapps.com/assets/margin-pro/screen-history-en.png",
+        "https://fomichovapps.com/assets/margin-pro/screen-settings-en.png"
+      ],
+      "description": "Margin Pro est un calculateur de marge pour les vendeurs : 2 valeurs sur 5, frais Etsy, Amazon, eBay et Cdiscount, TVA et impôts pour plus de 60 pays, tableau des remises, graphique du seuil de rentabilité et comparaison des plateformes.",
+      "featureList": [
+        "Frais des plateformes intégrés",
+        "TVA et impôts pour plus de 60 pays",
+        "Tableau des remises et graphique",
+        "Comparer les plateformes",
+        "Lots, livraison et vos modèles",
+        "Historique, 15 langues, thème sombre"
+      ],
+      "softwareVersion": "3.3.0",
+      "author": {
+        "@id": "https://fomichovapps.com/#developer"
+      },
+      "publisher": {
+        "@id": "https://fomichovapps.com/#developer"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://play.google.com/store/apps/details?id=com.defun.checkmargins"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fomichovapps.com/fr/margin-pro/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quelle est la différence entre taux de marge et taux de marque ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le taux de marque rapporte la marge au prix de vente HT : marge ÷ prix de vente. Le taux de marge rapporte la marge au coût d'achat HT : marge ÷ coût d'achat. Acheter 80 € et vendre 100 € donne un taux de marque de 20 % et un taux de marge de 25 %. Le taux de marque est toujours inférieur à 100 %."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment calculer un prix de vente à partir du coût et de la marge ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Avec un taux de marque visé, divisez le coût par (1 − taux de marque) : 70 ÷ 0,7 = 100 € pour 30 %. Avec un taux de marge, multipliez le coût par (1 + taux de marge) ou par le coefficient : 70 × 1,5 = 105 €. Dans le calculateur ci-dessus, saisissez le coût et l'un des taux, et le prix s'affiche aussitôt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le taux de marge se calcule-t-il en HT ou en TTC ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En HT. La TVA est reversée à l'État, donc les taux se calculent sur les montants hors taxes. Choisissez « Prix TTC » si votre prix inclut la TVA, ou « Prix HT » si la TVA s'ajoute à la vente."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle est la remise maximale sans perte ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "C'est la remise à laquelle le bénéfice tombe à zéro. Sans frais ni impôts, elle est égale au taux de marque : avec 20 % de taux de marque, vous pouvez accorder jusqu'à 20 % de remise. Avec les frais de plateforme et les impôts, elle est plus faible, et l'appli Margin Pro affiche le chiffre exact."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Margin Pro compte-t-il les frais Etsy, Amazon, eBay et Cdiscount ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. L'appli contient des modèles pour Cdiscount, Amazon, eBay, Etsy et les plateformes de nombreux pays, avec les frais fixes par commande et la TVA sur les frais pour les vendeurs non assujettis. Vous pouvez aussi saisir vos propres frais."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Est-ce gratuit ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le calculateur en ligne est gratuit et sans inscription. L'appli Margin Pro est gratuite avec publicité ; Pro est un achat unique qui retire la publicité et ajoute la comparaison des plateformes et la sauvegarde de l'historique."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+
+  <link rel="stylesheet" href="../../assets/css/comfort-theme.css">
+  <script src="../../assets/js/site-core.js"></script>
+  <link rel="stylesheet" href="../../assets/css/margin-calc.css">
+  <script src="../../assets/js/margin-calc.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/tailwind.css">
+</head>
+<body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
+
+  <!-- Navigation -->
+  <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+
+      <div class="flex items-center gap-3">
+        <a href="../../en/" class="text-xs font-semibold text-slate-400 hover:text-white transition flex items-center gap-1.5 mr-2">
+          ← <span class="hidden sm:inline">Toutes les applis</span>
+        </a>
+        <div class="h-4 w-px bg-slate-800 hidden sm:block"></div>
+        <a href="./" class="flex items-center gap-2.5">
+          <img width="512" height="512" src="../../assets/icons/margin-pro.webp" alt="Margin Pro"
+               class="w-8 h-8 rounded-lg border border-slate-700 bg-slate-900 object-cover">
+          <span class="font-extrabold text-base tracking-tight text-white">Margin <span class="text-brand-amber">Pro</span></span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="https://play.google.com/store/apps/details?id=com.defun.checkmargins&hl=fr" target="_blank" rel="noopener noreferrer"
+           class="js-gp-link hidden sm:inline-flex items-center gap-2 bg-brand-amber hover:bg-brand-amberHover text-black text-xs font-black px-4 py-2 rounded-lg transition active:scale-95 shadow-md shrink-0">
+          <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+          <span>Installer sur Google Play</span>
+        </a>
+
+        <!-- Eye-Comfort Theme Switcher -->
+        <button type="button" class="theme-toggle-btn js-theme-toggle" aria-label="Toggle theme"></button>
+
+        <!-- Lang Switcher -->
+        <details class="mp-lang"><summary aria-label="Langue">🌐 FR ▾</summary><ul><li><a href="../../en/margin-pro/" hreflang="en" lang="en">English</a></li><li><a href="../../uk/margin-pro/" hreflang="uk" lang="uk">Українська</a></li><li><a href="../../es/margin-pro/" hreflang="es" lang="es">Español</a></li><li><a href="../../pt/margin-pro/" hreflang="pt" lang="pt">Português</a></li><li><a href="../../de/margin-pro/" hreflang="de" lang="de">Deutsch</a></li><li><span class="is-current">Français</span></li></ul></details>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20 flex-grow w-full space-y-16">
+
+    <!-- HERO -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
+          Calculateur en ligne gratuit + appli Android
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Calcul de marge : <br>
+          <span class="text-brand-amber">prix, taux de marge et taux de marque avec 2 chiffres.</span>
+        </h1>
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+          Vous connaissez le coût d'achat et visez 30 % de taux de marque ? Vous connaissez le prix et le taux de marge ? Saisissez deux valeurs et voyez le reste, en HT ou TTC. Pour les frais Etsy, Amazon, eBay ou Cdiscount et les impôts, utilisez l'appli gratuite Margin Pro.
+        </p>
+        <div class="space-y-4 pt-2">
+          <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+            <a href="#calculator"
+               class="inline-flex items-center justify-center gap-2.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-sm sm:text-base px-7 py-3.5 rounded-xl shadow-lg transition active:scale-95">
+              Calculer en ligne ↓
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.defun.checkmargins&hl=fr" target="_blank" rel="noopener noreferrer"
+               class="js-gp-link inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-brand-card hover:bg-brand-border text-white text-sm font-bold border border-brand-border transition">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+              Télécharger l&#x27;appli
+            </a>
+          </div>
+          <div class="flex flex-wrap gap-3 justify-center lg:justify-start text-xs font-semibold text-slate-400">
+            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Sans inscription</span><span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Prix HT ou TTC</span><span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Mêmes formules que l'appli</span>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="w-full max-w-[300px] sm:max-w-[330px] flex items-center justify-center">
+          <img width="1410" height="2968" fetchpriority="high" decoding="async" src="../../assets/margin-pro/screen-main-en.webp"
+               alt="Appli Margin Pro : calculateur de bénéfice, de marge et de majoration" class="w-full h-auto drop-shadow-2xl select-none">
+        </div>
+      </div>
+    </section>
+
+    <!-- ONLINE MARGIN CALCULATOR -->
+    <section id="calculator" class="mc-calc" aria-labelledby="calculator-title">
+      <h2 id="calculator-title" class="mc-title">Calculateur de marge : taux de marge et taux de marque</h2>
+      <p class="mc-sub">Remplissez deux champs au choix : coût d'achat, prix de vente, taux de marque, taux de marge ou bénéfice. Les trois autres sont calculés instantanément. Les taux se calculent sur le prix HT.</p>
+      <div class="mc-app" data-margin-calc>
+        <noscript><p>Activez JavaScript pour utiliser le calculateur ou installez l'appli gratuite Margin Pro.</p></noscript>
+      </div>
+      <div class="mc-cta">
+        <p>Vous vendez sur Etsy, Amazon, eBay ou Cdiscount ? L'appli déduit les frais de la plateforme, la livraison et les impôts et montre ce qui vous reste vraiment.</p>
+        <a href="https://play.google.com/store/apps/details?id=com.defun.checkmargins&hl=fr" target="_blank" rel="noopener noreferrer" class="js-gp-link mc-cta-btn">Calculer avec les frais dans l&#x27;appli</a>
+      </div>
+    </section>
+
+    <!-- MARGIN VS MARKUP -->
+    <section id="formulas" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-6">
+      <div class="max-w-3xl space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Taux de marge et taux de marque : formules et exemples</h2>
+        <p class="text-sm text-slate-400">Les deux expriment la marge en pourcentage, mais pas sur la même base. Les confondre est l'erreur de prix la plus fréquente.</p>
+      </div>
+      <div class="mp-prose max-w-3xl">
+        <h3>Formules</h3>
+        <code class="mp-formula">Marge = Prix de vente HT − Coût d'achat HT</code>
+        <code class="mp-formula">Taux de marque = Marge ÷ Prix de vente HT × 100 %</code>
+        <code class="mp-formula">Taux de marge = Marge ÷ Coût d'achat HT × 100 %</code>
+        <code class="mp-formula">Coefficient multiplicateur = Prix de vente HT ÷ Coût d'achat HT</code>
+        <h3>Exemple</h3>
+        <p>Vous achetez un article <strong>80 €</strong> HT et le vendez <strong>100 €</strong> HT. La marge est de 20 €. Le taux de marque est 20 ÷ 100 = <strong>20 %</strong>, le taux de marge 20 ÷ 80 = <strong>25 %</strong>, le coefficient 1,25. Même vente, deux pourcentages différents.</p>
+        <p>Dans l'appli Margin Pro, le taux de marque s'appelle « Marge » et le taux de marge « Majoration ».</p>
+        <h3>Prix de vente à partir du coût et du taux de marque visé</h3>
+        <code class="mp-formula">Prix de vente HT = Coût d'achat HT ÷ (1 − Taux de marque)</code>
+        <p>Pour un taux de marque de 30 % sur un coût de 70 € : 70 ÷ 0,7 = <strong>100 €</strong>. Ajouter simplement 30 % au coût (70 × 1,3 = 91 €) ne donne qu'un taux de marque de 23 %.</p>
+        <h3>Correspondance</h3>
+        <table class="mp-table"><thead><tr><th>Taux de marge</th><th>Coefficient</th><th>Taux de marque</th></tr></thead><tbody>
+          <tr><td>25 %</td><td>1,25</td><td>20 %</td></tr><tr><td>33,3 %</td><td>1,33</td><td>25 %</td></tr><tr><td>50 %</td><td>1,5</td><td>33,3 %</td></tr>
+          <tr><td>100 %</td><td>2</td><td>50 %</td></tr><tr><td>200 %</td><td>3</td><td>66,7 %</td></tr></tbody></table>
+        <h3>TVA</h3>
+        <p>Les taux se calculent toujours sur les montants HT, car la TVA n'est pas à vous. Un prix de 120 € TTC avec 20 % de TVA vous rapporte 120 ÷ 1,2 = 100 € HT.</p>
+      </div>
+    </section>
+
+    <!-- WHAT THE APP ADDS -->
+    <section class="space-y-10">
+      <div class="border-b border-brand-border pb-4">
+        <span class="text-xs font-bold text-brand-amber uppercase tracking-wider">Dans l&#x27;appli Margin Pro</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Ce que l'appli gratuite ajoute</h2>
+        <p class="text-sm text-slate-400 mt-2 max-w-3xl">Le calculateur en ligne couvre l'essentiel. Margin Pro pour Android calcule tout ce qui se passe entre le paiement du client et votre poche.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🏪</div>
+          <h3 class="text-base font-bold text-white">Frais des plateformes intégrés</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Cdiscount, Amazon, eBay et Etsy avec des frais locaux en euros, plus les plateformes de nombreux autres pays. Frais fixes par commande et TVA sur les frais pour les vendeurs non assujettis compris.</p>
+        </div>
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🧾</div>
+          <h3 class="text-base font-bold text-white">TVA et impôts pour plus de 60 pays</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Votre pays est détecté automatiquement. Prix TTC ou HT, micro-entreprise, impôt sur le chiffre d'affaires ou sur le bénéfice, régimes détaillés pour 11 pays.</p>
+        </div>
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🏷️</div>
+          <h3 class="text-base font-bold text-white">Tableau des remises et graphique</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Chaque remise de 0 à 100 % avec prix, bénéfice et marge. Le graphique montre où le bénéfice tombe à zéro. Choisissez une remise et appliquez-la comme nouveau prix.</p>
+        </div>
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">⚖️</div>
+          <h3 class="text-base font-bold text-white">Comparer les plateformes</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Nouveau dans la 3.3 : l'onglet « Plateformes » affiche côte à côte le bénéfice du même produit sur chaque plateforme. Comparaison complète dans Pro ou gratuite 24 heures après une courte vidéo.</p>
+        </div>
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📦</div>
+          <h3 class="text-base font-bold text-white">Lots, livraison et vos modèles</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Quantité, livraison et emballage par commande, avec le bénéfice du lot entier sur une ligne. Enregistrez jusqu'à 20 modèles de frais et d'impôts.</p>
+        </div>
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📑</div>
+          <h3 class="text-base font-bold text-white">Historique, 15 langues, thème sombre</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Chaque calcul est enregistré et consultable par recherche. Pro sauvegarde l'historique dans un fichier et le restaure sur un nouveau téléphone.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEB vs APP -->
+    <section class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-4">
+      <h2 class="text-2xl font-extrabold text-white">Calculateur en ligne ou appli ?</h2>
+      <div class="overflow-x-auto">
+        <table class="mp-table">
+          <thead><tr><th></th><th>Ici en ligne</th><th>Appli Margin Pro</th></tr></thead>
+          <tbody>
+            <tr><td>2 valeurs sur 5 au choix</td><td><span class="mp-free">✓</span></td><td><span class="mp-free">✓</span></td></tr>
+            <tr><td>Prix HT ou TTC</td><td><span class="mp-free">✓</span></td><td><span class="mp-free">✓</span></td></tr>
+            <tr><td>Frais Etsy, Amazon, eBay, Cdiscount</td><td>—</td><td><span class="mp-free">✓</span></td></tr>
+            <tr><td>Impôt sur le CA ou le bénéfice, 60+ pays</td><td>—</td><td><span class="mp-free">✓</span></td></tr>
+            <tr><td>Remises</td><td>4 paliers</td><td>0–100 % + graphique</td></tr>
+            <tr><td>Comparer les plateformes</td><td>—</td><td><span class="mp-pro">Pro</span> ou 24 h gratuites</td></tr>
+            <tr><td>Quantité, livraison, emballage</td><td>—</td><td><span class="mp-free">✓</span></td></tr>
+            <tr><td>Historique et modèles personnels</td><td>—</td><td><span class="mp-free">✓</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-slate-400">Margin Pro est gratuit avec publicité. Pro est un achat unique : sans publicité, comparaison complète des plateformes, sauvegarde et restauration de l'historique. Les taux de taxes et de frais sont indicatifs ; vérifiez les conditions de votre plateforme.</p>
+    </section>
+
+    <!-- SCREENSHOTS -->
+    <section class="space-y-6">
+      <div class="text-center max-w-xl mx-auto space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Margin Pro sur votre téléphone</h2>
+      </div>
+      <div class="mobile-screenshot-carousel grid grid-cols-1 sm:grid-cols-3 gap-8 pt-4 items-start">
+        <div class="space-y-3 text-center flex flex-col items-center">
+          <div class="w-full max-w-[300px] flex items-center justify-center">
+            <img width="1410" height="2968" loading="lazy" decoding="async" src="../../assets/margin-pro/screen-chart-en.webp" alt="Graphique du seuil de rentabilité" class="w-full h-auto drop-shadow-xl select-none">
+          </div>
+          <p class="text-xs font-semibold text-slate-300">Graphique du seuil de rentabilité</p>
+        </div>
+        <div class="space-y-3 text-center flex flex-col items-center">
+          <div class="w-full max-w-[300px] flex items-center justify-center">
+            <img width="1410" height="2968" loading="lazy" decoding="async" src="../../assets/margin-pro/screen-history-en.webp" alt="Historique des calculs" class="w-full h-auto drop-shadow-xl select-none">
+          </div>
+          <p class="text-xs font-semibold text-slate-300">Historique des calculs</p>
+        </div>
+        <div class="space-y-3 text-center flex flex-col items-center">
+          <div class="w-full max-w-[300px] flex items-center justify-center">
+            <img width="1410" height="2968" loading="lazy" decoding="async" src="../../assets/margin-pro/screen-settings-en.webp" alt="Réglages et sauvegarde" class="w-full h-auto drop-shadow-xl select-none">
+          </div>
+          <p class="text-xs font-semibold text-slate-300">Réglages et sauvegarde</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="space-y-6 max-w-3xl mx-auto">
+      <h2 class="text-2xl font-extrabold text-white text-center">Questions fréquentes</h2>
+      <div class="space-y-3 text-xs sm:text-sm">
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Quelle est la différence entre taux de marge et taux de marque ?</h3>
+          <p class="text-slate-300 leading-relaxed">Le <strong>taux de marque</strong> rapporte la marge au prix de vente HT : marge ÷ prix de vente. Le <strong>taux de marge</strong> rapporte la marge au coût d'achat HT : marge ÷ coût d'achat. Acheter 80 € et vendre 100 € donne un taux de marque de 20 % et un taux de marge de 25 %. Le taux de marque est toujours inférieur à 100 %.</p>
+        </div>
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Comment calculer un prix de vente à partir du coût et de la marge ?</h3>
+          <p class="text-slate-300 leading-relaxed">Avec un taux de marque visé, divisez le coût par (1 − taux de marque) : 70 ÷ 0,7 = 100 € pour 30 %. Avec un taux de marge, multipliez le coût par (1 + taux de marge) ou par le coefficient : 70 × 1,5 = 105 €. Dans le calculateur ci-dessus, saisissez le coût et l'un des taux, et le prix s'affiche aussitôt.</p>
+        </div>
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Le taux de marge se calcule-t-il en HT ou en TTC ?</h3>
+          <p class="text-slate-300 leading-relaxed">En HT. La TVA est reversée à l'État, donc les taux se calculent sur les montants hors taxes. Choisissez « Prix TTC » si votre prix inclut la TVA, ou « Prix HT » si la TVA s'ajoute à la vente.</p>
+        </div>
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Quelle est la remise maximale sans perte ?</h3>
+          <p class="text-slate-300 leading-relaxed">C'est la remise à laquelle le bénéfice tombe à zéro. Sans frais ni impôts, elle est égale au taux de marque : avec 20 % de taux de marque, vous pouvez accorder jusqu'à 20 % de remise. Avec les frais de plateforme et les impôts, elle est plus faible, et l'appli Margin Pro affiche le chiffre exact.</p>
+        </div>
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Margin Pro compte-t-il les frais Etsy, Amazon, eBay et Cdiscount ?</h3>
+          <p class="text-slate-300 leading-relaxed">Oui. L'appli contient des modèles pour Cdiscount, Amazon, eBay, Etsy et les plateformes de nombreux pays, avec les frais fixes par commande et la TVA sur les frais pour les vendeurs non assujettis. Vous pouvez aussi saisir vos propres frais.</p>
+        </div>
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Est-ce gratuit ?</h3>
+          <p class="text-slate-300 leading-relaxed">Le calculateur en ligne est gratuit et sans inscription. L'appli Margin Pro est gratuite avec publicité ; Pro est un achat unique qui retire la publicité et ajoute la comparaison des plateformes et la sauvegarde de l'historique.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <section class="rounded-2xl bg-gradient-to-b from-[#131d31] to-brand-card border border-brand-amber/40 p-8 sm:p-10 text-center space-y-5">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Calculez votre vrai bénéfice, frais compris</h2>
+      <p class="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">Installez Margin Pro et voyez ce qui reste après les frais Etsy, Amazon, eBay ou Cdiscount, la livraison et les impôts, avant de fixer le prix ou d'accorder une remise.</p>
+      <div>
+        <a href="https://play.google.com/store/apps/details?id=com.defun.checkmargins&hl=fr" target="_blank" rel="noopener noreferrer"
+           class="js-gp-link inline-flex items-center gap-2.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-sm sm:text-base px-8 py-3.5 rounded-xl shadow-lg transition active:scale-95">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+          Télécharger gratuitement sur Google Play
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-brand-border bg-[#0a0f1d] py-8 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="text-center sm:text-left space-y-1">
+        <p class="font-bold text-white">Margin Pro • Créé par Maksym Fomichov</p>
+        <p>Support: <a href="mailto:fomichov.developer@gmail.com?subject=Margin%20Pro%20Feedback" class="text-brand-amber hover:underline">fomichov.developer@gmail.com</a></p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 text-xs">
+        <a href="../../legal/privacy-policy-en.html#margin-pro" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Confidentialité</a>
+        <span>•</span>
+        <a href="../../en/" class="hover:text-brand-blue transition">Toutes les applis →</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Bottom CTA Bar (Visible on phones <640px) -->
+  <div class="mobile-sticky-cta" role="region" aria-label="Quick install bar">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <img src="../../assets/icons/margin-pro.webp" alt="Margin Pro" width="40" height="40" class="w-9 h-9 rounded-lg border border-slate-700 bg-slate-900 object-cover shrink-0">
+      <div class="truncate">
+        <div class="font-bold text-xs text-white truncate">Margin Pro</div>
+        <div class="text-[10px] text-slate-400 truncate">Calcul de marge avec frais</div>
+      </div>
+    </div>
+    <a href="https://play.google.com/store/apps/details?id=com.defun.checkmargins&hl=fr" target="_blank" rel="noopener noreferrer"
+       class="js-gp-link inline-flex items-center gap-1.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow-md shrink-0 transition active:scale-95">
+      <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+      <span>Installer</span>
+    </a>
+  </div>
+</body>
+</html>

@@ -22,8 +22,8 @@
   - Spanish Version: [Linear Cutting: optimizador de cortes lineales](https://fomichovapps.com/es/linear-cutting/)
   - Google Play: https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.linearcutting
 
-- [Margin Pro: Margin, Markup & Break-Even Calculator](https://fomichovapps.com/en/margin-pro/): Commercial profitability calculator for retail and wholesale merchants. Prevents losses caused by confusing margin with markup, builds step-by-step discount matrices (1% or 5% increments), plots an interactive break-even zero-profit chart, accounts for VAT/sales taxes, and stores deal history offline with JSON backup.
-  - Ukrainian Version: [Margin Pro: Розрахунок Маржі](https://fomichovapps.com/uk/margin-pro/)
+- [Margin Pro: Online Margin & Markup Calculator](https://fomichovapps.com/en/margin-pro/): Free online calculator (any 2 of cost, price, margin, markup, profit; VAT included or on top; max discount without loss) and an Android app for sellers that adds Etsy, Amazon, eBay and local marketplace fees, VAT and taxes for 60+ countries, a 0–100% discount table, break-even chart, marketplace comparison, batches and history. Free with ads; Pro is a one-time purchase.
+  - Other languages: [Українська](https://fomichovapps.com/uk/margin-pro/), [Español](https://fomichovapps.com/es/margin-pro/), [Português](https://fomichovapps.com/pt/margin-pro/), [Deutsch](https://fomichovapps.com/de/margin-pro/), [Français](https://fomichovapps.com/fr/margin-pro/)
   - Google Play: https://play.google.com/store/apps/details?id=com.defun.checkmargins
 
 - [Expense Sheet: Offline Daily Expense & Budget Tracker](https://fomichovapps.com/en/expense-sheet/): Minimalist 5-second personal finance tracker with a built-in numpad calculator, multi-currency accounts, period-over-period category analytics, CSV export, and offline SQLite backup. Requires zero bank account linking and zero monthly subscriptions.

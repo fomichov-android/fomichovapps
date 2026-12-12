@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Margin Pro — Калькулятор маржі, націнки та точки беззбитковості</title>
-  <meta name="description" content="Професійний калькулятор маржі, націнки та точки беззбитковості для торгівлі. Миттєва таблиця знижок, інтерактивний графік прибутку та облік податків. 100% офлайн.">
+  <title>Калькулятор маржі й націнки онлайн — ціна, ПДВ | Margin Pro</title>
+  <meta name="description" content="Безкоштовний калькулятор маржі й націнки онлайн: введіть 2 з 5 значень (собівартість, ціна, маржа, націнка, прибуток) і отримайте решту з ПДВ. Комісії Prom, Rozetka, OLX — у застосунку.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#111827">
   <meta name="author" content="Maksym Fomichov">
@@ -13,6 +13,10 @@
   <link rel="canonical" href="https://fomichovapps.com/uk/margin-pro/">
   <link rel="alternate" hreflang="en" href="https://fomichovapps.com/en/margin-pro/">
   <link rel="alternate" hreflang="uk" href="https://fomichovapps.com/uk/margin-pro/">
+  <link rel="alternate" hreflang="es" href="https://fomichovapps.com/es/margin-pro/">
+  <link rel="alternate" hreflang="pt" href="https://fomichovapps.com/pt/margin-pro/">
+  <link rel="alternate" hreflang="de" href="https://fomichovapps.com/de/margin-pro/">
+  <link rel="alternate" hreflang="fr" href="https://fomichovapps.com/fr/margin-pro/">
   <link rel="alternate" hreflang="x-default" href="https://fomichovapps.com/en/margin-pro/">
   <link rel="manifest" href="../../manifest.webmanifest">
 
@@ -25,21 +29,25 @@
   <meta property="og:site_name" content="Maksym Fomichov Apps">
   <meta property="og:locale" content="uk_UA">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:title" content="Margin Pro — Калькулятор маржі, націнки та точки беззбитковості">
-  <meta property="og:description" content="Професійний калькулятор маржі, націнки та точки беззбитковості для торгівлі. Миттєва таблиця знижок, інтерактивний графік прибутку та облік податків. 100% офлайн.">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:title" content="Калькулятор маржі й націнки онлайн — Margin Pro">
+  <meta property="og:description" content="Безкоштовний калькулятор маржі й націнки онлайн: введіть 2 з 5 значень (собівартість, ціна, маржа, націнка, прибуток) і отримайте решту з ПДВ. Комісії Prom, Rozetka, OLX — у застосунку.">
   <meta property="og:url" content="https://fomichovapps.com/uk/margin-pro/">
   <meta property="og:image" content="https://fomichovapps.com/assets/cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
-  <meta property="og:image:alt" content="Margin Pro: Розрахунок Маржі та Націнки">
+  <meta property="og:image:alt" content="Калькулятор маржі й націнки онлайн — Margin Pro">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Margin Pro — Калькулятор маржі, націнки та точки беззбитковості">
-  <meta name="twitter:description" content="Професійний калькулятор маржі, націнки та точки беззбитковості для торгівлі. Миттєва таблиця знижок, інтерактивний графік прибутку та облік податків. 100% офлайн.">
+  <meta name="twitter:title" content="Калькулятор маржі й націнки онлайн — Margin Pro">
+  <meta name="twitter:description" content="Безкоштовний калькулятор маржі й націнки онлайн: введіть 2 з 5 значень (собівартість, ціна, маржа, націнка, прибуток) і отримайте решту з ПДВ. Комісії Prom, Rozetka, OLX — у застосунку.">
   <meta name="twitter:image" content="https://fomichovapps.com/assets/cover.jpg">
 
-  <!-- Schema.org JSON-LD (@graph: SoftwareApplication, BreadcrumbList, FAQPage, Person) -->
+  <!-- Schema.org JSON-LD (@graph: Person, BreadcrumbList, WebApplication, SoftwareApplication, FAQPage) -->
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -50,7 +58,7 @@
       "name": "Maksym Fomichov",
       "jobTitle": "Android Developer & Software Engineer",
       "email": "fomichov.developer@gmail.com",
-      "url": "https://fomichovapps.com/uk/",
+      "url": "https://fomichovapps.com/en/",
       "sameAs": [
         "https://play.google.com/store/apps/dev?id=5082361350201276993"
       ]
@@ -61,26 +69,58 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Додатки Maksym Fomichov",
+          "name": "Maksym Fomichov Apps",
           "item": "https://fomichovapps.com/uk/"
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Margin Pro: Розрахунок Маржі та Націнки",
+          "name": "Margin Pro: калькулятор маржі",
           "item": "https://fomichovapps.com/uk/margin-pro/"
         }
       ]
     },
     {
+      "@type": "WebApplication",
+      "@id": "https://fomichovapps.com/uk/margin-pro/#calculator",
+      "name": "Калькулятор маржі й націнки онлайн",
+      "url": "https://fomichovapps.com/uk/margin-pro/#calculator",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (web browser)",
+      "inLanguage": "uk",
+      "isAccessibleForFree": true,
+      "description": "Введіть будь-які два значення з п'яти: собівартість, ціна продажу, маржа, націнка або прибуток. Калькулятор порахує решту з ПДВ (включено або зверху) і покаже найбільшу знижку без збитку.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://fomichovapps.com/#developer"
+      }
+    },
+    {
       "@type": "SoftwareApplication",
-      "@id": "https://fomichovapps.com/uk/margin-pro/#app",
-      "name": "Margin Pro: Розрахунок Маржі та Націнки",
+      "@id": "https://fomichovapps.com/en/margin-pro/#app",
+      "name": "Margin Pro: Margin Calculator",
       "operatingSystem": "Android",
       "applicationCategory": "BusinessApplication",
       "inLanguage": [
         "en",
-        "uk"
+        "uk",
+        "de",
+        "es",
+        "es-419",
+        "pt",
+        "fr",
+        "id",
+        "hi",
+        "ja",
+        "zh",
+        "ar",
+        "ko",
+        "fa",
+        "ru"
       ],
       "url": "https://fomichovapps.com/uk/margin-pro/",
       "installUrl": "https://play.google.com/store/apps/details?id=com.defun.checkmargins",
@@ -92,16 +132,16 @@
         "https://fomichovapps.com/assets/margin-pro/screen-history-uk.png",
         "https://fomichovapps.com/assets/margin-pro/screen-settings-uk.png"
       ],
-      "description": "Професійний калькулятор маржі, націнки та точки беззбитковості для торгівлі. Миттєва таблиця знижок, інтерактивний графік прибутку та облік податків. 100% офлайн.",
+      "description": "Margin Pro — калькулятор маржі й націнки для продавців: 2 з 5 значень, комісії Prom, Rozetka, OLX, Kasta, Etsy, Amazon, eBay, ПДВ і податки ФОП, таблиця знижок, графік беззбитковості й порівняння майданчиків.",
       "featureList": [
-        "Маржа % або Коефіцієнт (x)",
-        "Інтерактивний графік Break-Even",
-        "Покрокова таблиця акцій",
-        "Історія угод та пошук",
-        "Вбудована ергономічна клавіатура",
-        "Повна автономність та JSON-бекап"
+        "Комісії майданчиків",
+        "ПДВ і податки ФОП",
+        "Таблиця знижок і графік",
+        "Порівняння майданчиків",
+        "Партії, доставка, свої пресети",
+        "Історія, 15 мов, темна тема"
       ],
-      "softwareHelp": "https://fomichovapps.com/legal/privacy-policy.html#margin-pro",
+      "softwareVersion": "3.3.0",
       "author": {
         "@id": "https://fomichovapps.com/#developer"
       },
@@ -111,7 +151,7 @@
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "UAH",
+        "priceCurrency": "USD",
         "availability": "https://schema.org/InStock",
         "url": "https://play.google.com/store/apps/details?id=com.defun.checkmargins"
       }
@@ -122,26 +162,50 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "У чому принципова різниця між маржею та націнкою?",
+          "name": "Чим маржа відрізняється від націнки?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Націнка (Markup) показує відсоток доданої вартості до собівартості: (Прибуток / Собівартість) × 100%. Вона може бути 100%, 300% і більше. Маржа (Margin) — це частка чистого прибутку у кінцевій виручці: (Прибуток / Роздрібна ціна) × 100%. Маржа ніколи не перевищує 100%. Плутанина між ними призводить до встановлення збиткових знижок."
+            "text": "Маржа — частка прибутку в ціні продажу: прибуток ÷ ціна. Націнка — частка прибутку від собівартості: прибуток ÷ собівартість. Купили за 80, продали за 100: маржа 20 %, націнка 25 %. Маржа завжди менша за 100 %, націнка може бути будь-якою."
           }
         },
         {
           "@type": "Question",
-          "name": "Як калькулятор визначає точку беззбитковості?",
+          "name": "Як порахувати ціну продажу із собівартості й маржі?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "На основі введеної собівартості, націнки та ставки податку алгоритм вираховує мінімальну ціну з урахуванням податкового навантаження. На графіку та в таблиці автоматично виділяється максимальний відсоток безпечної знижки, за якою прибуток дорівнює нулю."
+            "text": "Поділіть собівартість на (1 − маржа). Собівартість 70 і маржа 30 %: 70 ÷ 0,7 = 100. У калькуляторі вище введіть собівартість і маржу, і ціна з'явиться одразу."
           }
         },
         {
           "@type": "Question",
-          "name": "Чи потрібен інтернет для роботи калькулятора?",
+          "name": "Маржа рахується з ПДВ чи без?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ні. Додаток не використовує серверів, функціонує на 100% локально і зберігає всі розрахунки лише у базі даних на вашому смартфоні."
+            "text": "Без ПДВ. ПДВ іде державі, тому маржа й націнка рахуються від ціни без ПДВ. Оберіть «Включено в ціну», якщо ваша ціна вже з ПДВ, або «Зверху», якщо ПДВ додається до ціни."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Яка найбільша знижка без збитку?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Це знижка, за якої прибуток падає до нуля. Без комісій і податків вона дорівнює маржі: з маржею 20 % можна дати до 20 % знижки. З комісіями майданчика й податками вона менша, і застосунок Margin Pro показує точну цифру."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Чи враховує Margin Pro комісії Prom, Rozetka й OLX?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Так. У застосунку є пресети Prom, Rozetka, OLX, Kasta, а також Etsy, Amazon, eBay і місцевих майданчиків багатьох країн, з фіксованою комісією за замовлення й ПДВ на комісію для ФОП без ПДВ. Можна ввести й свою комісію."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Це безкоштовно?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Онлайн-калькулятор безкоштовний і без реєстрації. Застосунок Margin Pro безкоштовний з рекламою; Pro — разова покупка, що прибирає рекламу й додає порівняння майданчиків і резервну копію історії."
           }
         }
       ]
@@ -156,9 +220,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
 
-  <!-- Tailwind CSS CDN -->
   <link rel="stylesheet" href="../../assets/css/comfort-theme.css">
   <script src="../../assets/js/site-core.js"></script>
+  <link rel="stylesheet" href="../../assets/css/margin-calc.css">
+  <script src="../../assets/js/margin-calc.js" defer></script>
   <link rel="stylesheet" href="/assets/css/tailwind.css">
 </head>
 <body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
@@ -166,23 +231,21 @@
   <!-- Navigation -->
   <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      
+
       <div class="flex items-center gap-3">
         <a href="../" class="text-xs font-semibold text-slate-400 hover:text-white transition flex items-center gap-1.5 mr-2">
-          ← <span class="hidden sm:inline">Всі додатки</span>
+          ← <span class="hidden sm:inline">Усі застосунки</span>
         </a>
         <div class="h-4 w-px bg-slate-800 hidden sm:block"></div>
         <a href="./" class="flex items-center gap-2.5">
-          <img width="512" height="512" src="../../assets/icons/margin-pro.webp" alt="Margin Pro Logo" 
-               class="w-8 h-8 rounded-lg border border-slate-700 bg-slate-900 object-cover"
-               onerror="this.src='https://placehold.co/64x64/0f172a/f59e0b?text=MP'">
+          <img width="512" height="512" src="../../assets/icons/margin-pro.webp" alt="Margin Pro"
+               class="w-8 h-8 rounded-lg border border-slate-700 bg-slate-900 object-cover">
           <span class="font-extrabold text-base tracking-tight text-white">Margin <span class="text-brand-amber">Pro</span></span>
         </a>
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <a href="https://play.google.com/store/apps/details?id=com.defun.checkmargins" 
-           target="_blank" rel="noopener noreferrer"
+        <a href="https://play.google.com/store/apps/details?id=com.defun.checkmargins&hl=uk" target="_blank" rel="noopener noreferrer"
            class="js-gp-link hidden sm:inline-flex items-center gap-2 bg-brand-amber hover:bg-brand-amberHover text-black text-xs font-black px-4 py-2 rounded-lg transition active:scale-95 shadow-md shrink-0">
           <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
           <span>Встановити з Google Play</span>
@@ -192,10 +255,7 @@
         <button type="button" class="theme-toggle-btn js-theme-toggle" aria-label="Toggle theme"></button>
 
         <!-- Lang Switcher -->
-        <div class="flex items-center text-xs font-bold border border-brand-border rounded-lg overflow-hidden bg-brand-card shrink-0">
-          <a href="../../en/margin-pro/" class="px-2 sm:px-2.5 py-1 text-slate-400 hover:text-white transition">EN</a>
-          <span class="px-2 sm:px-2.5 py-1 bg-brand-amber text-black">UA</span>
-        </div>
+        <details class="mp-lang"><summary aria-label="Мова">🌐 UA ▾</summary><ul><li><a href="../../en/margin-pro/" hreflang="en" lang="en">English</a></li><li><span class="is-current">Українська</span></li><li><a href="../../es/margin-pro/" hreflang="es" lang="es">Español</a></li><li><a href="../../pt/margin-pro/" hreflang="pt" lang="pt">Português</a></li><li><a href="../../de/margin-pro/" hreflang="de" lang="de">Deutsch</a></li><li><a href="../../fr/margin-pro/" hreflang="fr" lang="fr">Français</a></li></ul></details>
       </div>
 
     </div>
@@ -203,279 +263,211 @@
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20 flex-grow w-full space-y-16">
 
-    <!-- HERO SECTION -->
+    <!-- HERO -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-      
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
-          Для підприємців, рітейлу та оптової торгівлі
+          Безкоштовний калькулятор онлайн + застосунок
         </div>
-
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-          Не плутайте маржу з націнкою. <br>
-          <span class="text-brand-amber">Бачте межу свого прибутку.</span>
+          Калькулятор маржі: <br>
+          <span class="text-brand-amber">ціна, маржа й націнка з будь-яких 2 чисел.</span>
         </h1>
-
         <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-          Зробили знижку 20% і спрацювали в мінус? Введіть собівартість та націнку — Margin Pro розрахує покрокову сітку знижок, покаже графік точки беззбитковості та точний чистий дохід з урахуванням податків.
+          Знаєте собівартість і хочете 30 % маржі? Знаєте ціну й націнку? Введіть будь-які два значення й побачите решту, з ПДВ включено або зверху. Комісії Prom, Rozetka, OLX і податки ФОП рахує безкоштовний застосунок Margin Pro.
         </p>
-
-        <!-- CTA & Features Pills -->
         <div class="space-y-4 pt-2">
           <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
-            <a href="https://play.google.com/store/apps/details?id=com.defun.checkmargins" 
-               target="_blank" rel="noopener noreferrer"
-               class="js-gp-link inline-flex items-center justify-center gap-2.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-sm sm:text-base px-7 py-3.5 rounded-xl shadow-lg transition active:scale-95">
-              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
-              Завантажити безкоштовно
+            <a href="#calculator"
+               class="inline-flex items-center justify-center gap-2.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-sm sm:text-base px-7 py-3.5 rounded-xl shadow-lg transition active:scale-95">
+              Порахувати онлайн ↓
             </a>
-            <a href="#logic" 
-               class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-brand-card hover:bg-brand-border text-white text-sm font-bold border border-brand-border transition">
-              Чому це важливо ↓
+            <a href="https://play.google.com/store/apps/details?id=com.defun.checkmargins&hl=uk" target="_blank" rel="noopener noreferrer"
+               class="js-gp-link inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-brand-card hover:bg-brand-border text-white text-sm font-bold border border-brand-border transition">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+              Завантажити застосунок
             </a>
           </div>
-
           <div class="flex flex-wrap gap-3 justify-center lg:justify-start text-xs font-semibold text-slate-400">
-            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> 100% Офлайн без інтернету</span>
-            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Без реєстрації та хмар</span>
-            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Графік беззбитковості</span>
+            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Без реєстрації</span><span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> ПДВ включено або зверху</span><span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Ті самі формули, що в застосунку</span>
           </div>
         </div>
-
       </div>
-
-      <!-- Hero Phone Screenshot Container -->
       <div class="lg:col-span-5 flex justify-center">
         <div class="w-full max-w-[300px] sm:max-w-[330px] flex items-center justify-center">
-          <img width="1410" height="2968" fetchpriority="high" decoding="async" src="../../assets/margin-pro/screen-main-uk.webp" 
-               alt="Головний екран Margin Pro" 
-               class="w-full h-auto drop-shadow-2xl select-none"
-               onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-6 text-center rounded-2xl border border-slate-800 bg-brand-card space-y-2\'><div class=\'text-brand-amber font-bold text-sm\'>Головний екран Margin Pro</div><p class=\'text-xs text-slate-400\'>Очікується скріншот:<br><code class=\'text-slate-300 font-mono text-[11px]\'>assets/margin-pro/screen-main-uk.png</code></p></div>'">
+          <img width="1410" height="2968" fetchpriority="high" decoding="async" src="../../assets/margin-pro/screen-main-uk.webp"
+               alt="Застосунок Margin Pro: калькулятор прибутку, маржі й націнки" class="w-full h-auto drop-shadow-2xl select-none">
         </div>
-      </div>
-
-    </section>
-
-    <!-- BEFORE / AFTER / FINANCIAL REALITY -->
-    <section id="logic" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-8">
-      <div class="text-center max-w-2xl mx-auto space-y-2">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Головна пастка торгової математики</h2>
-        <p class="text-sm text-slate-400">Націнка 50% не означає, що ви заробляєте половину вартості товару. Маржа в такому випадку становить лише 33.3%.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        
-        <!-- Trap -->
-        <div class="rounded-xl bg-[#0a0f1d] border border-red-900/40 p-6 space-y-4">
-          <div class="flex items-center gap-2 text-red-400 font-bold text-base">
-            <span>✕</span> Як втрачають гроші на знижках:
-          </div>
-          <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
-            <li class="flex items-start gap-2">
-              <span class="text-red-400 font-bold shrink-0">•</span>
-              <span><strong>Збитковий розпродаж:</strong> поставили націнку 25%, дали клієнту знижку 20% — і пішли в чистий мінус через податки.</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-red-400 font-bold shrink-0">•</span>
-              <span><strong>Ілюзія відсотків:</strong> знижка рахується від кінцевої ціни, а націнка — від собівартості. Вони не рівнозначні.</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-red-400 font-bold shrink-0">•</span>
-              <span><strong>Рахунки «на коліні»:</strong> рахувати в умі або шукати формули в Excel під час переговорів з клієнтом занадто довго.</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Margin Pro Solution -->
-        <div class="rounded-xl bg-[#0a0f1d] border border-emerald-500/40 p-6 space-y-4">
-          <div class="flex items-center gap-2 text-brand-emerald font-bold text-base">
-            <span>✓</span> Розрахунок у Margin Pro:
-          </div>
-          <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
-            <li class="flex items-start gap-2">
-              <span class="text-brand-emerald font-bold shrink-0">•</span>
-              <span><strong>Повна таблиця знижок:</strong> розкладка цін, доходів та маржі з кроком 1% або 5% від базової ціни до зони збитку.</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-brand-emerald font-bold shrink-0">•</span>
-              <span><strong>Графік точки беззбитковості:</strong> наочна межа (0%), яка чітко показує граничний розмір безпечної знижки.</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-brand-emerald font-bold shrink-0">•</span>
-              <span><strong>Розумний податок:</strong> точний розрахунок із врахуванням податку/ПДВ (0%, 5%, 7%, 20% або власна ставка).</span>
-            </li>
-          </ul>
-        </div>
-
       </div>
     </section>
 
-    <!-- CORE FEATURES GRID -->
+    <!-- ONLINE MARGIN CALCULATOR -->
+    <section id="calculator" class="mc-calc" aria-labelledby="calculator-title">
+      <h2 id="calculator-title" class="mc-title">Калькулятор маржі й націнки</h2>
+      <p class="mc-sub">Заповніть будь-які два поля: собівартість, ціну продажу, маржу, націнку або прибуток. Три інші порахуються одразу. Маржа й націнка рахуються від ціни без ПДВ.</p>
+      <div class="mc-app" data-margin-calc>
+        <noscript><p>Увімкніть JavaScript, щоб користуватися калькулятором, або встановіть безкоштовний застосунок Margin Pro.</p></noscript>
+      </div>
+      <div class="mc-cta">
+        <p>Продаєте на Prom, Rozetka, OLX чи Etsy? Застосунок віднімає комісії майданчика, доставку й податки ФОП і показує, що лишається вам.</p>
+        <a href="https://play.google.com/store/apps/details?id=com.defun.checkmargins&hl=uk" target="_blank" rel="noopener noreferrer" class="js-gp-link mc-cta-btn">Порахувати з комісіями в застосунку</a>
+      </div>
+    </section>
+
+    <!-- MARGIN VS MARKUP -->
+    <section id="formulas" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-6">
+      <div class="max-w-3xl space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Маржа й націнка: формули та приклади</h2>
+        <p class="text-sm text-slate-400">Обидві показують прибуток у відсотках, але від різної бази. Плутати їх — найчастіша помилка в ціноутворенні.</p>
+      </div>
+      <div class="mp-prose max-w-3xl">
+        <h3>Формули</h3>
+        <code class="mp-formula">Прибуток = Ціна − Собівартість</code>
+        <code class="mp-formula">Маржа = Прибуток ÷ Ціна × 100 %</code>
+        <code class="mp-formula">Націнка = Прибуток ÷ Собівартість × 100 %</code>
+        <h3>Приклад</h3>
+        <p>Купуєте товар за <strong>80</strong> і продаєте за <strong>100</strong>. Прибуток 20. Маржа 20 ÷ 100 = <strong>20 %</strong>, націнка 20 ÷ 80 = <strong>25 %</strong>. Та сама угода, два різні відсотки.</p>
+        <h3>Ціна із собівартості й бажаної маржі</h3>
+        <code class="mp-formula">Ціна = Собівартість ÷ (1 − Маржа)</code>
+        <p>Для маржі 30 % при собівартості 70: 70 ÷ 0,7 = <strong>100</strong>. Якщо просто додати 30 % до собівартості (70 × 1,3 = 91), маржа буде лише 23 %.</p>
+        <h3>Націнка → маржа</h3>
+        <table class="mp-table"><thead><tr><th>Націнка</th><th>Маржа</th></tr></thead><tbody>
+          <tr><td>25 %</td><td>20 %</td></tr><tr><td>33,3 %</td><td>25 %</td></tr><tr><td>50 %</td><td>33,3 %</td></tr>
+          <tr><td>100 %</td><td>50 %</td></tr><tr><td>200 %</td><td>66,7 %</td></tr></tbody></table>
+        <h3>ПДВ</h3>
+        <p>Маржа й націнка рахуються від ціни без ПДВ, бо ПДВ — не ваші гроші. Якщо ціна 120 грн включає 20 % ПДВ, ваша виручка 120 ÷ 1,2 = 100 грн.</p>
+      </div>
+    </section>
+
+    <!-- WHAT THE APP ADDS -->
     <section class="space-y-10">
       <div class="border-b border-brand-border pb-4">
-        <span class="text-xs font-bold text-brand-amber uppercase tracking-wider">Функціонал калькулятора</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Точний аналіз прибутковості кожної угоди</h2>
+        <span class="text-xs font-bold text-brand-amber uppercase tracking-wider">У застосунку Margin Pro</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Що додає безкоштовний застосунок</h2>
+        <p class="text-sm text-slate-400 mt-2 max-w-3xl">Онлайн-калькулятор рахує основне. Margin Pro для Android рахує все між оплатою покупця й вашою кишенею.</p>
       </div>
-
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-        <!-- Card 1 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
-            📈
-          </div>
-          <h3 class="text-base font-bold text-white">Маржа % або Коефіцієнт (x)</h3>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Вводьте торгову надбавку так, як вам звично: у відсотках маржинальності (%) або як множник собівартості (наприклад, 1.5x або 2x).
-          </p>
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🏪</div>
+          <h3 class="text-base font-bold text-white">Комісії майданчиків</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Prom, Rozetka, OLX, Kasta, а також Etsy, Amazon, eBay і місцеві майданчики інших країн. Фіксована комісія за замовлення й ПДВ на комісію для ФОП без ПДВ враховані.</p>
         </div>
-
-        <!-- Card 2 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
-            📊
-          </div>
-          <h3 class="text-base font-bold text-white">Інтерактивний графік Break-Even</h3>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Візуальна крива прибутковості: зелена зона прибутку, червона зона збитку та виділена нульова точка, нижче якої ціну опускати не можна.
-          </p>
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🧾</div>
+          <h3 class="text-base font-bold text-white">ПДВ і податки ФОП</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">ФОП 1–3 групи, загальна система, ТОВ, ПДВ включено або зверху, податок з виручки чи з прибутку. Ставки для понад 60 країн, детальні режими для 11.</p>
         </div>
-
-        <!-- Card 3 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
-            🏷️
-          </div>
-          <h3 class="text-base font-bold text-white">Покрокова таблиця акцій</h3>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Детальна сітка зі знижками від 0% до глибокого дисконту з кроком 1% або 5%. Автоматичний скрол до критичної межі окупності.
-          </p>
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🏷️</div>
+          <h3 class="text-base font-bold text-white">Таблиця знижок і графік</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Кожна знижка від 0 до 100 % з ціною, прибутком і маржею. Графік показує, де прибуток падає до нуля. Оберіть знижку й зробіть її новою ціною.</p>
         </div>
-
-        <!-- Card 4 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
-            📑
-          </div>
-          <h3 class="text-base font-bold text-white">Історія угод та пошук</h3>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Зберігайте розрахунки у базі даних, шукайте потрібні позиції та відновлюйте їх у калькуляторі в один клік.
-          </p>
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">⚖️</div>
+          <h3 class="text-base font-bold text-white">Порівняння майданчиків</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Нове в 3.3: вкладка «Майданчики» показує прибуток того самого товару на кожному майданчику поруч. Повне порівняння в Pro або безкоштовно на 24 години після короткого відео.</p>
         </div>
-
-        <!-- Card 5 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
-            ⌨️
-          </div>
-          <h3 class="text-base font-bold text-white">Вбудована ергономічна клавіатура</h3>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Спеціальна цифрова клавіатура розроблена для швидкої роботи однією рукою: великі клавіші, швидке очищення та миттєвий підрахунок.
-          </p>
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📦</div>
+          <h3 class="text-base font-bold text-white">Партії, доставка, свої пресети</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Кількість, доставка й пакування на замовлення, прибуток з усієї партії одним рядком. До 20 власних пресетів комісій і податків.</p>
         </div>
-
-        <!-- Card 6 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
-            💾
-          </div>
-          <h3 class="text-base font-bold text-white">Повна автономність та JSON-бекап</h3>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            100% роботи офлайн без інтернету та реєстрацій. Експорт та імпорт збережених угод у відкритому форматі JSON через системне сховище.
-          </p>
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📑</div>
+          <h3 class="text-base font-bold text-white">Історія, 15 мов, темна тема</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Кожен розрахунок зберігається, є пошук. Pro зберігає історію у файл і відновлює її на новому телефоні.</p>
         </div>
-
       </div>
     </section>
 
-    <!-- SCREENSHOTS SHOWCASE -->
+    <!-- WEB vs APP -->
+    <section class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-4">
+      <h2 class="text-2xl font-extrabold text-white">Калькулятор онлайн чи застосунок?</h2>
+      <div class="overflow-x-auto">
+        <table class="mp-table">
+          <thead><tr><th></th><th>Тут онлайн</th><th>Застосунок Margin Pro</th></tr></thead>
+          <tbody>
+            <tr><td>Будь-які 2 з 5 значень</td><td><span class="mp-free">✓</span></td><td><span class="mp-free">✓</span></td></tr>
+            <tr><td>ПДВ включено або зверху</td><td><span class="mp-free">✓</span></td><td><span class="mp-free">✓</span></td></tr>
+            <tr><td>Комісії Prom, Rozetka, OLX, Etsy, Amazon, eBay</td><td>—</td><td><span class="mp-free">✓</span></td></tr>
+            <tr><td>Податки ФОП і 60+ країн</td><td>—</td><td><span class="mp-free">✓</span></td></tr>
+            <tr><td>Знижки</td><td>4 кроки</td><td>0–100 % + графік</td></tr>
+            <tr><td>Порівняння майданчиків</td><td>—</td><td><span class="mp-pro">Pro</span> або 24 год безкоштовно</td></tr>
+            <tr><td>Кількість, доставка, пакування</td><td>—</td><td><span class="mp-free">✓</span></td></tr>
+            <tr><td>Історія й свої пресети</td><td>—</td><td><span class="mp-free">✓</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-slate-400">Margin Pro безкоштовний з рекламою. Pro — разова покупка: без реклами, повне порівняння майданчиків, резервна копія й відновлення історії. Ставки податків і комісій орієнтовні, умови майданчика варто перевіряти.</p>
+    </section>
+
+    <!-- SCREENSHOTS -->
     <section class="space-y-6">
       <div class="text-center max-w-xl mx-auto space-y-2">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Зрозумілий інтерфейс для швидких рішень</h2>
-        <p class="text-xs sm:text-sm text-slate-400">Перемикання між детальною таблицею розрахунків та наочним графіком рентабельності.</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Margin Pro у телефоні</h2>
       </div>
-
-<div class="mobile-screenshot-carousel grid grid-cols-1 sm:grid-cols-3 gap-8 pt-4 items-start">
-        
-        <!-- Screen 1: Chart -->
+      <div class="mobile-screenshot-carousel grid grid-cols-1 sm:grid-cols-3 gap-8 pt-4 items-start">
         <div class="space-y-3 text-center flex flex-col items-center">
           <div class="w-full max-w-[300px] flex items-center justify-center">
-            <img width="1410" height="2968" loading="lazy" decoding="async" src="../../assets/margin-pro/screen-chart-uk.webp" 
-                 alt="Графік точки беззбитковості" 
-                 class="w-full h-auto drop-shadow-xl select-none"
-                 onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-6 text-xs text-slate-400 rounded-xl border border-slate-800 bg-brand-card\'>screen-chart-uk.png<br><span class=\'text-[10px] text-slate-500\'>Графік точки беззбитковості</span></div>'">
+            <img width="1410" height="2968" loading="lazy" decoding="async" src="../../assets/margin-pro/screen-chart-uk.webp" alt="Графік беззбитковості" class="w-full h-auto drop-shadow-xl select-none">
           </div>
-          <p class="text-xs font-semibold text-slate-300">Графік точки беззбитковості</p>
+          <p class="text-xs font-semibold text-slate-300">Графік беззбитковості</p>
         </div>
-
-        <!-- Screen 2: History -->
         <div class="space-y-3 text-center flex flex-col items-center">
           <div class="w-full max-w-[300px] flex items-center justify-center">
-            <img width="1410" height="2968" loading="lazy" decoding="async" src="../../assets/margin-pro/screen-history-uk.webp" 
-                 alt="Історія угод та розрахунків" 
-                 class="w-full h-auto drop-shadow-xl select-none"
-                 onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-6 text-xs text-slate-400 rounded-xl border border-slate-800 bg-brand-card\'>screen-history-uk.png<br><span class=\'text-[10px] text-slate-500\'>Історія угод</span></div>'">
+            <img width="1410" height="2968" loading="lazy" decoding="async" src="../../assets/margin-pro/screen-history-uk.webp" alt="Історія розрахунків" class="w-full h-auto drop-shadow-xl select-none">
           </div>
-          <p class="text-xs font-semibold text-slate-300">Історія угод</p>
+          <p class="text-xs font-semibold text-slate-300">Історія розрахунків</p>
         </div>
-
-        <!-- Screen 3: Settings -->
         <div class="space-y-3 text-center flex flex-col items-center">
           <div class="w-full max-w-[300px] flex items-center justify-center">
-            <img width="1410" height="2968" loading="lazy" decoding="async" src="../../assets/margin-pro/screen-settings-uk.webp" 
-                 alt="Налаштування та бекап" 
-                 class="w-full h-auto drop-shadow-xl select-none"
-                 onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-6 text-xs text-slate-400 rounded-xl border border-slate-800 bg-brand-card\'>screen-settings-uk.png<br><span class=\'text-[10px] text-slate-500\'>Налаштування та бекап</span></div>'">
+            <img width="1410" height="2968" loading="lazy" decoding="async" src="../../assets/margin-pro/screen-settings-uk.webp" alt="Налаштування й резервна копія" class="w-full h-auto drop-shadow-xl select-none">
           </div>
-          <p class="text-xs font-semibold text-slate-300">Налаштування та бекап</p>
+          <p class="text-xs font-semibold text-slate-300">Налаштування й резервна копія</p>
         </div>
-
       </div>
     </section>
 
-    <!-- FAQ SECTION -->
+    <!-- FAQ -->
     <section class="space-y-6 max-w-3xl mx-auto">
       <h2 class="text-2xl font-extrabold text-white text-center">Часті запитання</h2>
-
       <div class="space-y-3 text-xs sm:text-sm">
-        
         <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
-          <h3 class="font-bold text-white text-sm sm:text-base">У чому принципова різниця між маржею та націнкою?</h3>
-          <p class="text-slate-300 leading-relaxed">
-            <strong>Націнка (Markup)</strong> показує відсоток доданої вартості до собівартості: <code>(Прибуток / Собівартість) × 100%</code>. Вона може бути 100%, 300% і більше. <br>
-            <strong>Маржа (Margin)</strong> — це частка чистого прибутку у кінцевій виручці: <code>(Прибуток / Роздрібна ціна) × 100%</code>. Маржа ніколи не перевищує 100%. Плутанина між ними призводить до встановлення збиткових знижок.
-          </p>
+          <h3 class="font-bold text-white text-sm sm:text-base">Чим маржа відрізняється від націнки?</h3>
+          <p class="text-slate-300 leading-relaxed"><strong>Маржа</strong> — частка прибутку в ціні продажу: прибуток ÷ ціна. <strong>Націнка</strong> — частка прибутку від собівартості: прибуток ÷ собівартість. Купили за 80, продали за 100: маржа 20 %, націнка 25 %. Маржа завжди менша за 100 %, націнка може бути будь-якою.</p>
         </div>
-
         <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
-          <h3 class="font-bold text-white text-sm sm:text-base">Як калькулятор визначає точку беззбитковості?</h3>
-          <p class="text-slate-300 leading-relaxed">
-            На основі введеної собівартості, націнки та ставки податку алгоритм вираховує мінімальну ціну з урахуванням податкового навантаження. На графіку та в таблиці автоматично виділяється максимальний відсоток безпечної знижки, за якою прибуток дорівнює нулю.
-          </p>
+          <h3 class="font-bold text-white text-sm sm:text-base">Як порахувати ціну продажу із собівартості й маржі?</h3>
+          <p class="text-slate-300 leading-relaxed">Поділіть собівартість на (1 − маржа). Собівартість 70 і маржа 30 %: 70 ÷ 0,7 = 100. У калькуляторі вище введіть собівартість і маржу, і ціна з'явиться одразу.</p>
         </div>
-
         <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
-          <h3 class="font-bold text-white text-sm sm:text-base">Чи потрібен інтернет для роботи калькулятора?</h3>
-          <p class="text-slate-300 leading-relaxed">
-            Ні. Додаток не використовує серверів, функціонує на 100% локально і зберігає всі розрахунки лише у базі даних на вашому смартфоні.
-          </p>
+          <h3 class="font-bold text-white text-sm sm:text-base">Маржа рахується з ПДВ чи без?</h3>
+          <p class="text-slate-300 leading-relaxed">Без ПДВ. ПДВ іде державі, тому маржа й націнка рахуються від ціни без ПДВ. Оберіть «Включено в ціну», якщо ваша ціна вже з ПДВ, або «Зверху», якщо ПДВ додається до ціни.</p>
         </div>
-
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Яка найбільша знижка без збитку?</h3>
+          <p class="text-slate-300 leading-relaxed">Це знижка, за якої прибуток падає до нуля. Без комісій і податків вона дорівнює маржі: з маржею 20 % можна дати до 20 % знижки. З комісіями майданчика й податками вона менша, і застосунок Margin Pro показує точну цифру.</p>
+        </div>
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Чи враховує Margin Pro комісії Prom, Rozetka й OLX?</h3>
+          <p class="text-slate-300 leading-relaxed">Так. У застосунку є пресети Prom, Rozetka, OLX, Kasta, а також Etsy, Amazon, eBay і місцевих майданчиків багатьох країн, з фіксованою комісією за замовлення й ПДВ на комісію для ФОП без ПДВ. Можна ввести й свою комісію.</p>
+        </div>
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Це безкоштовно?</h3>
+          <p class="text-slate-300 leading-relaxed">Онлайн-калькулятор безкоштовний і без реєстрації. Застосунок Margin Pro безкоштовний з рекламою; Pro — разова покупка, що прибирає рекламу й додає порівняння майданчиків і резервну копію історії.</p>
+        </div>
       </div>
     </section>
 
-    <!-- BOTTOM CTA BANNER -->
+    <!-- BOTTOM CTA -->
     <section class="rounded-2xl bg-gradient-to-b from-[#131d31] to-brand-card border border-brand-amber/40 p-8 sm:p-10 text-center space-y-5">
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Тримайте маржинальність під контролем</h2>
-      <p class="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">
-        Встановіть Margin Pro та захистіть свій бізнес від прихованих збитків і нерозрахованих знижок.
-      </p>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Рахуйте справжній прибуток з комісіями</h2>
+      <p class="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">Встановіть Margin Pro й побачте, що лишається після комісій Prom, Rozetka, OLX чи Etsy, доставки й податків, ще до того, як ставити ціну чи давати знижку.</p>
       <div>
-        <a href="https://play.google.com/store/apps/details?id=com.defun.checkmargins" 
-           target="_blank" rel="noopener noreferrer"
+        <a href="https://play.google.com/store/apps/details?id=com.defun.checkmargins&hl=uk" target="_blank" rel="noopener noreferrer"
            class="js-gp-link inline-flex items-center gap-2.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-sm sm:text-base px-8 py-3.5 rounded-xl shadow-lg transition active:scale-95">
           <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
-          Завантажити з Google Play
+          Завантажити безкоштовно з Google Play
         </a>
       </div>
     </section>
@@ -486,29 +478,27 @@
   <footer class="border-t border-brand-border bg-[#0a0f1d] py-8 mt-auto">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
       <div class="text-center sm:text-left space-y-1">
-        <p class="font-bold text-white">Margin Pro • Продукт розробника Maksym Fomichov</p>
+        <p class="font-bold text-white">Margin Pro • Розробник Максим Фомічов</p>
         <p>Підтримка: <a href="mailto:fomichov.developer@gmail.com?subject=Margin%20Pro%20Feedback" class="text-brand-amber hover:underline">fomichov.developer@gmail.com</a></p>
       </div>
-
       <div class="flex flex-wrap items-center justify-center gap-3 text-xs">
         <a href="../../legal/privacy-policy.html#margin-pro" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Політика конфіденційності</a>
         <span>•</span>
-        <a href="../" class="hover:text-brand-blue transition">Всі додатки автора →</a>
+        <a href="../" class="hover:text-brand-blue transition">Усі застосунки →</a>
       </div>
     </div>
   </footer>
 
-  
   <!-- Sticky Mobile Bottom CTA Bar (Visible on phones <640px) -->
   <div class="mobile-sticky-cta" role="region" aria-label="Quick install bar">
     <div class="flex items-center gap-2.5 min-w-0">
       <img src="../../assets/icons/margin-pro.webp" alt="Margin Pro" width="40" height="40" class="w-9 h-9 rounded-lg border border-slate-700 bg-slate-900 object-cover shrink-0">
       <div class="truncate">
         <div class="font-bold text-xs text-white truncate">Margin Pro</div>
-        <div class="text-[10px] text-slate-400 truncate">Графік Break-Even • Знижки</div>
+        <div class="text-[10px] text-slate-400 truncate">Калькулятор маржі з комісіями</div>
       </div>
     </div>
-    <a href="https://play.google.com/store/apps/details?id=com.defun.checkmargins" target="_blank" rel="noopener noreferrer"
+    <a href="https://play.google.com/store/apps/details?id=com.defun.checkmargins&hl=uk" target="_blank" rel="noopener noreferrer"
        class="js-gp-link inline-flex items-center gap-1.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow-md shrink-0 transition active:scale-95">
       <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
       <span>Встановити</span>
