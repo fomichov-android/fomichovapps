@@ -206,11 +206,21 @@ html.theme-light .mc-table tr.is-loss td { color: #dc2626; }
 .mk-wf tr.is-total.is-loss td { color: #f87171; border-top-color: #f87171; }
 .mk-tips { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 768px) { .mk-tips { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.mk-related { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); list-style: none; margin: 0; padding: 0; }
+.mk-related { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); list-style: none; margin: 0; padding: 0; }
+.mk-related li { display: flex; min-width: 0; }
 .mk-related a {
-  display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .75rem .9rem; border-radius: .75rem;
+  position: relative; display: flex; flex-direction: column; gap: .35rem; width: 100%; min-height: 5.25rem;
+  padding: 1rem 2.75rem 1rem 1.1rem; border-radius: .9rem;
   border: 1px solid var(--border-color, #26344d); background: var(--bg-elevated, #182235); color: var(--text-heading, #f1f5f9);
-  font-weight: 700; font-size: .9rem; text-decoration: none;
+  font-weight: 700; font-size: .95rem; line-height: 1.35; text-decoration: none;
+  transition: border-color .15s ease, transform .15s ease;
 }
-.mk-related a:hover { border-color: var(--accent-amber, #eab308); }
-.mk-related a span { color: var(--text-muted, #94a3b8); font-weight: 600; font-size: .78rem; }
+.mk-related a::after {
+  content: "\2192"; position: absolute; top: 1rem; right: 1.1rem;
+  color: var(--accent-amber, #eab308); font-weight: 700; transition: transform .15s ease;
+}
+.mk-related a:hover { border-color: var(--accent-amber, #eab308); transform: translateY(-2px); }
+.mk-related a:hover::after { transform: translateX(3px); }
+.mk-related a:focus-visible { outline: 2px solid var(--accent-amber, #eab308); outline-offset: 2px; }
+.mk-related a span { color: var(--text-muted, #94a3b8); font-weight: 500; font-size: .82rem; line-height: 1.45; }
+@media (prefers-reduced-motion: reduce) { .mk-related a, .mk-related a::after { transition: none; } .mk-related a:hover { transform: none; } }
