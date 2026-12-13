@@ -177,3 +177,40 @@ html.theme-light .mc-table tr.is-loss td { color: #dc2626; }
 .mp-xcard h3 { margin-top: 0; }
 .mp-xcard .mp-formula { white-space: normal; }
 .mp-xcard .mp-table { margin-bottom: 0; }
+
+/* Marketplace preset block (marketplace calculator pages) */
+.mc-market {
+  display: grid; gap: .6rem; border: 1px solid var(--border-color, #26344d); border-radius: .85rem;
+  padding: .75rem .8rem .8rem; background: var(--bg-elevated, #182235);
+}
+.mc-market-head { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
+.mc-market-title { color: var(--text-heading, #f1f5f9); font-weight: 700; font-size: .9rem; }
+.mc-market-name { color: var(--accent-amber, #eab308); font-weight: 800; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+.mc-mfields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+@media (max-width: 479px) { .mc-mfields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .mc-mfields > .mc-mfield:first-child { grid-column: 1 / -1; } }
+.mc-mfield { display: grid; gap: .3rem; min-width: 0; align-content: end; }
+.mc-mfield-name { font-size: .75rem; font-weight: 700; color: var(--text-muted, #94a3b8); line-height: 1.25; }
+.mc-minput { font-size: .95rem; padding: .5rem 2rem .5rem .6rem; background: var(--bg-subtle, #0e1523); }
+.mc-market-note { margin: 0; font-size: .78rem; line-height: 1.45; color: var(--text-muted, #94a3b8); }
+.mc-market-note[hidden] { display: none; }
+
+/* Marketplace page sections */
+.mk-feetable td:nth-child(2) { white-space: nowrap; font-weight: 700; color: var(--text-heading, #f1f5f9); }
+.mk-src { font-size: .8rem; color: var(--text-muted, #94a3b8); margin-top: .75rem; }
+.mk-example { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .mk-example { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+.mk-wf { width: 100%; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.mk-wf td { padding: .45rem .5rem; border-top: 1px solid var(--border-color, #26344d); color: var(--text-body, #cbd5e1); }
+.mk-wf td:last-child { text-align: right; white-space: nowrap; color: var(--text-heading, #f1f5f9); font-weight: 600; }
+.mk-wf tr.is-total td { font-weight: 800; color: var(--accent-emerald, #10b981); border-top: 2px solid var(--accent-emerald, #10b981); }
+.mk-wf tr.is-total.is-loss td { color: #f87171; border-top-color: #f87171; }
+.mk-tips { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 768px) { .mk-tips { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.mk-related { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); list-style: none; margin: 0; padding: 0; }
+.mk-related a {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .75rem .9rem; border-radius: .75rem;
+  border: 1px solid var(--border-color, #26344d); background: var(--bg-elevated, #182235); color: var(--text-heading, #f1f5f9);
+  font-weight: 700; font-size: .9rem; text-decoration: none;
+}
+.mk-related a:hover { border-color: var(--accent-amber, #eab308); }
+.mk-related a span { color: var(--text-muted, #94a3b8); font-weight: 600; font-size: .78rem; }
