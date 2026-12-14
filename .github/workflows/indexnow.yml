@@ -1,0 +1,35 @@
+# Tells Bing (and other IndexNow search engines) which pages changed after each publish.
+# Runs only on pushes to main that change .html files. Free, no account needed.
+name: IndexNow ping
+on:
+  push:
+    branches: [main]
+    paths: ['**.html']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Wait for GitHub Pages to publish
+        run: sleep 120
+      - name: Send changed URLs
+        env:
+          KEY: d72004eff046fa6f28110163692e6d8c
+          HOST: fomichovapps.com
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            FILES=$(grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>https:\/\/fomichovapps.com\///')
+          else
+            FILES=$(git diff --name-only HEAD~1 HEAD -- '*.html' | grep -v -E '^(keruy/|404\.html|[a-z-]+\.html|(en|uk)/mover-erp/[a-z-]+\.html)' || true)
+          fi
+          URLS=$(for f in $FILES; do f=${f%index.html}; echo "\"https://$HOST/$f\""; done | paste -sd, -)
+          if [ -z "$URLS" ]; then echo "Nothing to send"; exit 0; fi
+          BODY="{\"host\":\"$HOST\",\"key\":\"$KEY\",\"keyLocation\":\"https://$HOST/$KEY.txt\",\"urlList\":[$URLS]}"
+          echo "$BODY"
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" --data "$BODY"

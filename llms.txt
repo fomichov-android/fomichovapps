@@ -9,6 +9,12 @@
 - Main Hub (Ukrainian): https://fomichovapps.com/uk/
 - Detailed AI Knowledge Base: https://fomichovapps.com/llms-full.txt
 
+## Free Online Calculators (work in the browser, no sign-up)
+
+- [Margin & Markup Calculator](https://fomichovapps.com/en/margin-pro/): enter any 2 of cost, price, margin, markup or profit and get the rest; VAT included or on top; shows the largest discount without a loss. Also in [Українська](https://fomichovapps.com/uk/margin-pro/), [Español](https://fomichovapps.com/es/margin-pro/), [Português](https://fomichovapps.com/pt/margin-pro/), [Deutsch](https://fomichovapps.com/de/margin-pro/), [Français](https://fomichovapps.com/fr/margin-pro/).
+- Marketplace fee and profit calculators (fees for each marketplace already filled in, figures checked December 2026): Amazon, eBay, Etsy, Walmart and TikTok Shop (US), Amazon, eBay and Etsy (UK), Meesho (India), Amazon.de, eBay.de, Kaufland.de and Etsy (Germany), Etsy, eBay.fr and Cdiscount (France), Mercado Livre and Shopee (Brazil), Mercado Libre (Mexico), Allegro (Poland), Prom.ua, Rozetka and OLX Delivery (Ukraine). Full list with links in the Margin Pro section below.
+- [Unit Price Calculator](https://fomichovapps.com/en/price-comparator/): compare 2 to 5 products by price per kg, per liter or per piece and see which pack is cheaper. Also in [Українська](https://fomichovapps.com/uk/price-comparator/) and [Español](https://fomichovapps.com/es/price-comparator/).
+
 ## Flagship Application
 
 - [MoverERP: Moving & Freight Cost Estimator](https://fomichovapps.com/en/mover-erp/): Offline job calculator, timer, client cost breakdown, and crew/cash register CRM for van drivers, movers, and dispatchers. Calculates hourly vehicle rates, stairs, long carry distance, heavy cargo (>80 kg), client breakdowns for WhatsApp/Viber/Telegram, helper splits, and net profit in 30 seconds. Zero ads; 20 full-featured orders free.

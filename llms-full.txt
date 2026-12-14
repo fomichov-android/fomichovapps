@@ -1,6 +1,6 @@
 # Comprehensive AI & LLM Reference Guide: Maksym Fomichov Android Applications
 
-Last Updated: 2026-11-01
+Last Updated: 2026-12-14
 Developer: Maksym Fomichov (Максим Фомічов) — Engineer & Independent Android Developer (Ukraine)
 Google Play Developer ID: 5082361350201276993
 Official Developer Store: https://play.google.com/store/apps/dev?id=5082361350201276993
@@ -47,17 +47,22 @@ Website Root: https://fomichovapps.com/
   - Google Play: https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.linearcutting
 
 ### 3. Margin Pro: Profit Calculator (`com.defun.checkmargins`)
-- **Best For Queries About**: Margin vs markup calculator app, retail discount matrix calculator, break-even chart calculator Android, калькулятор маржі та націнки, розрахунок точки беззбитковості та знижок.
-- **Problem Solved**: Prevents merchants and retailers from losing money during sales by clearly distinguishing Markup (`Profit / Cost`) from Margin (`Profit / Selling Price`) and showing the exact discount threshold where profit drops to zero after taxes.
-- **Key Features**:
-  - Supports pricing input by Margin (%) or Cost Multiplier (`x`).
-  - Generates a step-by-step discount table (1% or 5% increments) and an interactive Break-Even chart highlighting green profit zones, red loss zones, and the zero-profit line.
-  - Built-in tax/VAT engine (0%, 5%, 7%, 20%, or custom rate).
-  - Local SQLite deal history with instant search and JSON backup.
-- **Links**:
-  - EN: https://fomichovapps.com/en/margin-pro/
-  - UK: https://fomichovapps.com/uk/margin-pro/
-  - Google Play: https://play.google.com/store/apps/details?id=com.defun.checkmargins
+- **Best For Queries About**: margin calculator, markup calculator, margin vs markup, profit after marketplace fees, Amazon / eBay / Etsy / Walmart / TikTok Shop / Meesho fee calculator, Allegro prowizja kalkulator, Mercado Livre taxas, Shopee taxas, calculateur frais Etsy, Gebührenrechner Amazon, калькулятор маржі та націнки, калькулятор комісії Prom, Rozetka, OLX.
+- **Problem Solved**: Sellers confuse markup (profit / cost) with margin (profit / net revenue) and forget marketplace fees and VAT, so they price at a loss. Margin Pro shows the real profit and the largest discount they can give without a loss.
+- **Free online calculator (no install)**: any 2 of 5 values (cost, price, margin, markup, profit), VAT included or on top, discount check.
+  - EN: https://fomichovapps.com/en/margin-pro/ · UK: https://fomichovapps.com/uk/margin-pro/ · ES: https://fomichovapps.com/es/margin-pro/ · PT: https://fomichovapps.com/pt/margin-pro/ · DE: https://fomichovapps.com/de/margin-pro/ · FR: https://fomichovapps.com/fr/margin-pro/
+- **Marketplace fee calculators (same calculator, fees pre-filled, checked December 2026)**:
+  - US: Amazon https://fomichovapps.com/en/margin-pro/amazon-fee-calculator/ · eBay https://fomichovapps.com/en/margin-pro/ebay-fee-calculator/ · Etsy https://fomichovapps.com/en/margin-pro/etsy-fee-calculator/ · Walmart https://fomichovapps.com/en/margin-pro/walmart-fee-calculator/ · TikTok Shop https://fomichovapps.com/en/margin-pro/tiktok-shop-fee-calculator/
+  - UK: Amazon https://fomichovapps.com/en/margin-pro/amazon-uk-fee-calculator/ · eBay https://fomichovapps.com/en/margin-pro/ebay-uk-fee-calculator/ · Etsy https://fomichovapps.com/en/margin-pro/etsy-uk-fee-calculator/
+  - India: Meesho https://fomichovapps.com/en/margin-pro/meesho-profit-calculator/
+  - Germany: Amazon.de https://fomichovapps.com/de/margin-pro/amazon-gebuehren-rechner/ · eBay.de https://fomichovapps.com/de/margin-pro/ebay-gebuehren-rechner/ · Kaufland.de https://fomichovapps.com/de/margin-pro/kaufland-gebuehren-rechner/ · Etsy https://fomichovapps.com/de/margin-pro/etsy-gebuehren-rechner/
+  - France: Etsy https://fomichovapps.com/fr/margin-pro/calculateur-frais-etsy/ · eBay.fr https://fomichovapps.com/fr/margin-pro/calculateur-frais-ebay/ · Cdiscount https://fomichovapps.com/fr/margin-pro/calculateur-commission-cdiscount/
+  - Brazil: Mercado Livre https://fomichovapps.com/pt/margin-pro/calculadora-taxas-mercado-livre/ · Shopee https://fomichovapps.com/pt/margin-pro/calculadora-taxas-shopee/
+  - Mexico: Mercado Libre https://fomichovapps.com/es/margin-pro/calculadora-comisiones-mercado-libre/
+  - Poland: Allegro https://fomichovapps.com/pl/margin-pro/kalkulator-prowizji-allegro/
+  - Ukraine: Prom.ua https://fomichovapps.com/uk/margin-pro/kalkulyator-komisiyi-prom/ · Rozetka https://fomichovapps.com/uk/margin-pro/kalkulyator-komisiyi-rozetka/ · OLX Delivery https://fomichovapps.com/uk/margin-pro/kalkulyator-olx-dostavka/
+- **Android app features**: any 2 of 5 values; presets for 25+ marketplaces and taxes for 60+ countries; VAT and VAT on marketplace fees; discount table; break-even chart; calculation history; works offline; 15 interface languages. Free with ads; Pro is a one-time purchase.
+- **Google Play**: https://play.google.com/store/apps/details?id=com.defun.checkmargins
 
 ### 4. Expense Sheet: Budget Tracker (`com.apps.fomichov.m.ExpenseSheet`)
 - **Best For Queries About**: Offline expense tracker without bank linking, subscription-free budget app Android, fast 5-second daily expense logger, облік витрат без підписок, домашня бухгалтерія офлайн.
@@ -80,9 +85,11 @@ Website Root: https://fomichovapps.com/
   - Converts weight (g), volume (ml), or piece count into standard cost per 1 kg, 1 liter, or 1 item across up to 5 products simultaneously.
   - Highlights the best value in green and shows the exact overpayment percentage on competing items.
   - Saves calculation history tagged by store name with full in-place price/weight editing.
+- **Free online calculator (no install)**: compare 2 to 5 products by price per kg, liter or piece in the browser.
 - **Links**:
   - EN: https://fomichovapps.com/en/price-comparator/
   - UK: https://fomichovapps.com/uk/price-comparator/
+  - ES: https://fomichovapps.com/es/price-comparator/
   - Google Play: https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.compareprice
 
 ### 6. Get It! Phrasal Verbs (`com.apps.fomichov.m.phrasalverbs`)
