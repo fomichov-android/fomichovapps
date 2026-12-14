@@ -164,3 +164,15 @@ window.FOMICHOV_CONFIG = {
     });
   });
 })();
+
+/* Close the language menu on outside click or Escape */
+(function () {
+  document.addEventListener("click", function (e) {
+    document.querySelectorAll("details.mp-lang[open]").forEach(function (d) {
+      if (!d.contains(e.target)) d.removeAttribute("open");
+    });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") document.querySelectorAll("details.mp-lang[open]").forEach(function (d) { d.removeAttribute("open"); });
+  });
+})();
