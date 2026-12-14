@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Loto 6/52: Estadísticas y generador de números</title>
+  <meta name="description" content="Estadísticas de sorteos y generador de números para Super Loto 6/52 (Ucrania) y Süper Loto 6/60 (Turquía): historial, 4 estrategias, mapa de calor y jugadas.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#111827">
+  <meta name="author" content="Maksym Fomichov">
+
+  <!-- Canonical & Hreflang -->
+  <link rel="canonical" href="https://fomichovapps.com/es/super-loto/">
+  <link rel="alternate" hreflang="en" href="https://fomichovapps.com/en/super-loto/">
+  <link rel="alternate" hreflang="uk" href="https://fomichovapps.com/uk/super-loto/">
+  <link rel="alternate" hreflang="es" href="https://fomichovapps.com/es/super-loto/">
+  <link rel="alternate" hreflang="de" href="https://fomichovapps.com/de/super-loto/">
+  <link rel="alternate" hreflang="fr" href="https://fomichovapps.com/fr/super-loto/">
+  <link rel="alternate" hreflang="pt" href="https://fomichovapps.com/pt/super-loto/">
+  <link rel="alternate" hreflang="pl" href="https://fomichovapps.com/pl/super-loto/">
+  <link rel="alternate" hreflang="tr" href="https://fomichovapps.com/tr/super-loto/">
+  <link rel="alternate" hreflang="x-default" href="https://fomichovapps.com/en/super-loto/">
+  <link rel="manifest" href="../../manifest.webmanifest">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../../assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/super-loto.png">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maksym Fomichov Apps">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:title" content="Generador Super Loto — Estadísticas y generador de números 6/52 y 6/60">
+  <meta property="og:description" content="Generador de números y estadísticas para dos loterías: Super Loto 6/52 (Ucrania) y Süper Loto 6/60 (Turquía). Historial, 4 estrategias, mapa de calor y jugadas guardadas. No se garantizan premios.">
+  <meta property="og:url" content="https://fomichovapps.com/es/super-loto/">
+  <meta property="og:image" content="https://fomichovapps.com/assets/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Generador Super Loto — Estadísticas de sorteos 6/52 y 6/60">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Generador Super Loto — Estadísticas y generador de números 6/52 y 6/60">
+  <meta name="twitter:description" content="Generador de números y estadísticas para dos loterías: Super Loto 6/52 (Ucrania) y Süper Loto 6/60 (Turquía). Historial, 4 estrategias, mapa de calor y jugadas guardadas. No se garantizan premios.">
+  <meta name="twitter:image" content="https://fomichovapps.com/assets/cover.jpg">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://fomichovapps.com/#developer",
+      "name": "Maksym Fomichov",
+      "jobTitle": "Desarrollador Android e Ingeniero de Software",
+      "email": "fomichov.developer@gmail.com",
+      "url": "https://fomichovapps.com/es/",
+      "sameAs": [
+        "https://play.google.com/store/apps/dev?id=5082361350201276993"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Maksym Fomichov Apps",
+          "item": "https://fomichovapps.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Generador Super Loto — estadísticas 6/52 y 6/60",
+          "item": "https://fomichovapps.com/es/super-loto/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://fomichovapps.com/en/super-loto/#app",
+      "name": "Generador Super Loto — estadísticas 6/52 y 6/60",
+      "operatingSystem": "Android",
+      "applicationCategory": "UtilitiesApplication",
+      "inLanguage": [
+        "uk",
+        "en",
+        "tr"
+      ],
+      "url": "https://fomichovapps.com/es/super-loto/",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.superlotogenerator",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.superlotogenerator",
+      "image": "https://fomichovapps.com/assets/icons/super-loto.png",
+      "screenshot": [
+        "https://fomichovapps.com/assets/super-loto/screen-main-en.png",
+        "https://fomichovapps.com/assets/super-loto/screen-lotteries-en.png",
+        "https://fomichovapps.com/assets/super-loto/screen-stats-en.png",
+        "https://fomichovapps.com/assets/super-loto/screen-results-en.png",
+        "https://fomichovapps.com/assets/super-loto/screen-saved-en.png"
+      ],
+      "description": "Generador de números y estadísticas para dos loterías: Super Loto 6/52 (Ucrania) y Süper Loto 6/60 (Turquía). Historial, 4 estrategias, mapa de calor y jugadas guardadas. No se garantizan premios.",
+      "featureList": [
+        "Dos loterías",
+        "Elección inteligente: 4 estrategias",
+        "Estadísticas: Mapa de calor, Ranking, Top",
+        "Historial de resultados sin internet",
+        "Notificaciones de nuevos sorteos",
+        "Jugadas guardadas y temas"
+      ],
+      "softwareHelp": "https://fomichovapps.com/legal/privacy-policy-en.html#super-loto",
+      "author": {
+        "@id": "https://fomichovapps.com/#developer"
+      },
+      "publisher": {
+        "@id": "https://fomichovapps.com/#developer"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.superlotogenerator"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fomichovapps.com/en/super-loto/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿La app garantiza algún premio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Cada sorteo es un evento aleatorio y ninguna app puede predecir los números ganadores. Las estadísticas solo muestran con qué frecuencia salieron los números en el pasado y no aumentan tus probabilidades."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué loterías son compatibles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Super Loto de la Lotería Nacional de Ucrania (6 de 52) y Süper Loto de Turquía (6 de 60, Milli Piyango / Sisal Şans). La app no es un producto oficial de ninguno de los organizadores."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo comprar un boleto en la app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. La app no vende boletos, no acepta apuestas ni realiza juegos de azar. Solo puedes guardar una combinación generada en tu teléfono."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Necesita conexión a internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. El historial de sorteos de ambas loterías viene integrado, por lo que el generador, las estadísticas y los resultados anteriores funcionan sin internet. La conexión se usa para descargar sorteos nuevos, mostrar anuncios y verificar tu compra Premium en Google Play."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuál es la edad mínima?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La app está dirigida a adultos: las loterías son exclusivas para mayores de 18 años. Juega con responsabilidad y nunca gastes más de lo que puedes permitirte."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+
+  <link rel="stylesheet" href="../../assets/css/comfort-theme.css">
+  <script src="../../assets/js/site-core.js"></script>
+  <link rel="stylesheet" href="../../assets/css/tailwind.css">
+</head>
+<body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
+
+  <!-- Navigation -->
+  <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="../" class="text-xs font-semibold text-slate-400 hover:text-white transition flex items-center gap-1.5 mr-2">
+          ← <span class="hidden sm:inline">Todas las apps</span>
+        </a>
+        <div class="h-4 w-px bg-slate-800 hidden sm:block"></div>
+        <a href="./" class="flex items-center gap-2.5 min-w-0">
+          <img width="512" height="512" src="../../assets/icons/super-loto.webp" alt="Logo de Super Loto"
+               class="w-8 h-8 rounded-lg border border-slate-700 bg-slate-900 object-cover shrink-0">
+          <span class="font-extrabold text-base tracking-tight text-white truncate">Super Loto <span class="text-brand-amber">Generador</span></span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.superlotogenerator"
+           target="_blank" rel="noopener noreferrer"
+           class="js-gp-link hidden sm:inline-flex items-center gap-2 bg-brand-amber hover:bg-brand-amberHover text-black text-xs font-black px-4 py-2 rounded-lg transition active:scale-95 shadow-md shrink-0">
+          <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+          <span>Disponible en Google Play</span>
+        </a>
+
+        <!-- Eye-Comfort Theme Switcher -->
+        <button type="button" class="theme-toggle-btn js-theme-toggle" aria-label="Cambiar tema"></button>
+
+        <!-- Lang Switcher -->
+        <div class="flex items-center text-xs font-bold border border-brand-border rounded-lg overflow-hidden bg-brand-card shrink-0">
+          <span class="px-2 sm:px-2.5 py-1 bg-brand-amber text-black">ES</span>
+          <a href="../../en/super-loto/" hreflang="en" class="px-2 sm:px-2.5 py-1 text-slate-400 hover:text-white transition">EN</a>
+          <a href="../../uk/super-loto/" hreflang="uk" class="px-2 sm:px-2.5 py-1 text-slate-400 hover:text-white transition">UA</a>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20 flex-grow w-full space-y-16">
+
+    <!-- HERO SECTION -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
+          Dos loterías: Ucrania 6/52 y Turquía 6/60
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Generador de números y estadísticas de sorteos. <br>
+          <span class="text-brand-amber">Para Super Loto 6/52 y Süper Loto 6/60.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+          Elige una lotería y la app adapta la cuadrícula de números, el archivo de sorteos y las estadísticas: Super Loto (Ucrania, 6 de 52, más de 2,670 sorteos desde 2001) o Süper Loto (Turquía, 6 de 60, más de 990 sorteos desde el 2 de agosto de 2020). Genera combinaciones al azar, elige números con una de 4 estrategias estadísticas o ingresa los tuyos y mira con qué frecuencia salió cada número.
+        </p>
+
+        <div class="space-y-4 pt-2">
+          <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+            <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.superlotogenerator"
+               target="_blank" rel="noopener noreferrer"
+               class="js-gp-link inline-flex items-center justify-center gap-2.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-sm sm:text-base px-7 py-3.5 rounded-xl shadow-lg transition active:scale-95">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+              Descargar gratis
+            </a>
+            <a href="#how"
+               class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-brand-card hover:bg-brand-border text-white text-sm font-bold border border-brand-border transition">
+              Cómo funciona ↓
+            </a>
+          </div>
+
+          <div class="flex flex-wrap gap-3 justify-center lg:justify-start text-xs font-semibold text-slate-400">
+            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Dos loterías en una sola app</span>
+            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> El historial de sorteos funciona sin internet</span>
+            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Notificaciones de nuevos sorteos</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="w-full max-w-[300px] sm:max-w-[330px] flex items-center justify-center">
+          <img width="1410" height="2987" fetchpriority="high" decoding="async" src="../../assets/super-loto/screen-main-en.webp"
+               alt="Generador Super Loto — pantalla del generador"
+               class="w-full h-auto drop-shadow-2xl select-none">
+        </div>
+      </div>
+
+    </section>
+
+    <!-- DISCLAIMER -->
+    <section class="rounded-xl bg-brand-card border border-amber-500/40 p-4 sm:p-5 flex items-start gap-4">
+      <div class="text-brand-amber text-xl shrink-0 pt-0.5">⚠️</div>
+      <div class="space-y-1 text-xs text-slate-300 leading-relaxed">
+        <strong class="text-white block text-sm">Importante (aviso legal):</strong>
+        <p>El generador Super Loto es una herramienta independiente de información y estadísticas. <strong>No es un producto oficial</strong> ni está afiliado a la Lotería Nacional de Ucrania (UNL) ni a Milli Piyango / Sisal Şans (Turquía). Las estadísticas se basan en resultados de sorteos públicos y se ofrecen «tal cual». La app <strong>no acepta apuestas, no vende boletos, no predice números ganadores ni garantiza premios</strong>: cada sorteo es aleatorio y las estadísticas solo describen resultados pasados. Las loterías son solo para mayores de 18 años. Juega con responsabilidad.</p>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-8 scroll-mt-24">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Cómo funciona</h2>
+        <p class="text-sm text-slate-400">Tres pasos desde elegir la lotería hasta guardar tu combinación.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-xl bg-[#0a0f1d] border border-brand-border p-6 space-y-3">
+          <div class="w-9 h-9 rounded-full bg-amber-500/10 border border-amber-500/40 text-brand-amber font-extrabold flex items-center justify-center">1</div>
+          <h3 class="text-base font-bold text-white">Elige una lotería</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Super Loto (Ucrania, 6 de 52, sorteos miércoles y sábado) o Süper Loto (Turquía, 6 de 60, sorteos martes, jueves y domingo). Cambia en cualquier momento desde la barra superior o en Ajustes.</p>
+        </div>
+
+        <div class="rounded-xl bg-[#0a0f1d] border border-brand-border p-6 space-y-3">
+          <div class="w-9 h-9 rounded-full bg-amber-500/10 border border-amber-500/40 text-brand-amber font-extrabold flex items-center justify-center">2</div>
+          <h3 class="text-base font-bold text-white">Genera una combinación</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Al azar, con una de las 4 estrategias (Más calientes, Más fríos, Equilibrio 3+3, Atrasados) sobre todo el historial o los últimos 100 o 50 sorteos, o ingresa tus propios números.</p>
+        </div>
+
+        <div class="rounded-xl bg-[#0a0f1d] border border-brand-border p-6 space-y-3">
+          <div class="w-9 h-9 rounded-full bg-amber-500/10 border border-amber-500/40 text-brand-amber font-extrabold flex items-center justify-center">3</div>
+          <h3 class="text-base font-bold text-white">Revisa las estadísticas</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Cada combinación incluye un gráfico de frecuencia y una lista de sorteos anteriores donde coincidieron de 2 a 6 números. ¿Te gustó? Guárdala.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="space-y-10">
+      <div class="border-b border-brand-border pb-4">
+        <span class="text-xs font-bold text-brand-amber uppercase tracking-wider">Funciones</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Generador, estadísticas, historial y jugadas guardadas</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🎲</div>
+          <h3 class="text-base font-bold text-white">Dos loterías</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Super Loto 6/52 de Ucrania y Süper Loto 6/60 de Turquía, cada una con su propia cuadrícula, archivo de sorteos, estadísticas y jugadas guardadas.</p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🔥</div>
+          <h3 class="text-base font-bold text-white">Elección inteligente: 4 estrategias</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Más calientes, Más fríos, Equilibrio (3 calientes + 3 fríos) o Atrasados, sobre todo el historial o los últimos 100 o 50 sorteos. Una forma de elegir números según estadísticas, no una predicción.</p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📊</div>
+          <h3 class="text-base font-bold text-white">Estadísticas: Mapa de calor, Ranking, Top</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Un mapa de calor de todos los números, un ranking de frecuencia y el Top 10 de números calientes y fríos. Para la lotería de Ucrania, también filtra por tómbola (A/B) y juego de bolillas (1–4).</p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🗂️</div>
+          <h3 class="text-base font-bold text-white">Historial de resultados sin internet</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Más de 2,670 sorteos de Super Loto desde 2001 y más de 990 sorteos de Süper Loto desde el 2 de agosto de 2020 vienen incluidos en la app. Los resultados nuevos se descargan automáticamente.</p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🔔</div>
+          <h3 class="text-base font-bold text-white">Notificaciones de nuevos sorteos</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Recibe notificaciones opcionales apenas estén disponibles los resultados de un nuevo sorteo de tu lotería. Desactiva las alertas cuando quieras en Ajustes.</p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📝</div>
+          <h3 class="text-base font-bold text-white">Jugadas guardadas y temas</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Guarda combinaciones con fecha y notas. Tema claro, oscuro o del sistema, 4 paletas de colores; puedes quitar los anuncios con una compra Premium única.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREENSHOTS -->
+    <section class="space-y-6">
+      <div class="text-center max-w-xl mx-auto space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Interfaz Material Design 3</h2>
+        <p class="text-xs sm:text-sm text-slate-400">Selector rápido de lotería, mapa de calor, archivo de sorteos y jugadas guardadas.</p>
+      </div>
+
+      <div class="mobile-screenshot-carousel grid grid-cols-1 sm:grid-cols-2 shots-4 gap-8 pt-4 items-start">
+        <div class="space-y-3 text-center flex flex-col items-center">
+          <div class="w-full max-w-[300px] flex items-center justify-center">
+            <img width="1410" height="2987" loading="lazy" decoding="async" src="../../assets/super-loto/screen-lotteries-en.webp"
+                 alt="Elige una lotería: Ucrania 6/52 o Turquía 6/60" class="w-full h-auto drop-shadow-xl select-none">
+          </div>
+          <p class="text-xs font-semibold text-slate-300">Elige una lotería: Ucrania 6/52 o Turquía 6/60</p>
+        </div>
+
+        <div class="space-y-3 text-center flex flex-col items-center">
+          <div class="w-full max-w-[300px] flex items-center justify-center">
+            <img width="1410" height="2987" loading="lazy" decoding="async" src="../../assets/super-loto/screen-stats-en.webp"
+                 alt="Mapa de calor y ranking de números" class="w-full h-auto drop-shadow-xl select-none">
+          </div>
+          <p class="text-xs font-semibold text-slate-300">Mapa de calor y ranking de números</p>
+        </div>
+
+        <div class="space-y-3 text-center flex flex-col items-center">
+          <div class="w-full max-w-[300px] flex items-center justify-center">
+            <img width="1410" height="2987" loading="lazy" decoding="async" src="../../assets/super-loto/screen-results-en.webp"
+                 alt="Historial de resultados de sorteos" class="w-full h-auto drop-shadow-xl select-none">
+          </div>
+          <p class="text-xs font-semibold text-slate-300">Historial de resultados de sorteos</p>
+        </div>
+
+        <div class="space-y-3 text-center flex flex-col items-center">
+          <div class="w-full max-w-[300px] flex items-center justify-center">
+            <img width="1410" height="2987" loading="lazy" decoding="async" src="../../assets/super-loto/screen-saved-en.webp"
+                 alt="Jugadas guardadas" class="w-full h-auto drop-shadow-xl select-none">
+          </div>
+          <p class="text-xs font-semibold text-slate-300">Jugadas guardadas</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="space-y-6 max-w-3xl mx-auto">
+      <h2 class="text-2xl font-extrabold text-white text-center">Preguntas frecuentes</h2>
+
+      <div class="space-y-3 text-xs sm:text-sm">
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">¿La app garantiza algún premio?</h3>
+          <p class="text-slate-300 leading-relaxed">No. Cada sorteo es un evento aleatorio y ninguna app puede predecir los números ganadores. Las estadísticas solo muestran con qué frecuencia salieron los números en el pasado y no aumentan tus probabilidades.</p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">¿Qué loterías son compatibles?</h3>
+          <p class="text-slate-300 leading-relaxed">Super Loto de la Lotería Nacional de Ucrania (6 de 52) y Süper Loto de Turquía (6 de 60, Milli Piyango / Sisal Şans). La app no es un producto oficial de ninguno de los organizadores.</p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">¿Puedo comprar un boleto en la app?</h3>
+          <p class="text-slate-300 leading-relaxed">No. La app no vende boletos, no acepta apuestas ni realiza juegos de azar. Solo puedes guardar una combinación generada en tu teléfono.</p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">¿Necesita conexión a internet?</h3>
+          <p class="text-slate-300 leading-relaxed">No. El historial de sorteos de ambas loterías viene integrado, por lo que el generador, las estadísticas y los resultados anteriores funcionan sin internet. La conexión se usa para descargar sorteos nuevos, mostrar anuncios y verificar tu compra Premium en Google Play.</p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">¿Cuál es la edad mínima?</h3>
+          <p class="text-slate-300 leading-relaxed">La app está dirigida a adultos: las loterías son exclusivas para mayores de 18 años. Juega con responsabilidad y nunca gastes más de lo que puedes permitirte.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <section class="rounded-2xl bg-gradient-to-b from-[#131d31] to-brand-card border border-brand-amber/40 p-8 sm:p-10 text-center space-y-5">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Consulta las estadísticas de tus números</h2>
+      <p class="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">Descarga gratis el generador Super Loto en Google Play — para Super Loto 6/52 y Süper Loto 6/60.</p>
+      <div>
+        <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.superlotogenerator"
+           target="_blank" rel="noopener noreferrer"
+           class="js-gp-link inline-flex items-center gap-2.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-sm sm:text-base px-8 py-3.5 rounded-xl shadow-lg transition active:scale-95">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+          Disponible en Google Play
+        </a>
+      </div>
+      <p class="text-[11px] text-slate-500">18+</p>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-brand-border bg-[#0a0f1d] py-8 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="text-center sm:text-left space-y-1">
+        <p class="font-bold text-white">Generador Super Loto • Un producto de Maksym Fomichov</p>
+        <p>Soporte: <a href="mailto:fomichov.developer@gmail.com?subject=Super%20Loto%20Generator" class="text-brand-amber hover:underline">fomichov.developer@gmail.com</a></p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 text-xs">
+        <a href="../../legal/privacy-policy-en.html#super-loto" class="hover:text-white transition">Política de privacidad</a>
+        <span>•</span>
+        <a href="../" class="hover:text-brand-blue transition">Todas las apps del desarrollador →</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Bottom CTA Bar (phones <640px) -->
+  <div class="mobile-sticky-cta" role="region" aria-label="Barra de instalación rápida">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <img src="../../assets/icons/super-loto.webp" alt="Super Loto" width="40" height="40" class="w-9 h-9 rounded-lg border border-slate-700 bg-slate-900 object-cover shrink-0">
+      <div class="truncate">
+        <div class="font-bold text-xs text-white truncate">Generador Super Loto</div>
+        <div class="text-[10px] text-slate-400 truncate">6/52 y 6/60 • estadísticas</div>
+      </div>
+    </div>
+    <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.superlotogenerator" target="_blank" rel="noopener noreferrer"
+       class="js-gp-link inline-flex items-center gap-1.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow-md shrink-0 transition active:scale-95">
+      <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+      <span>Instalar</span>
+    </a>
+  </div>
+</body>
+</html>

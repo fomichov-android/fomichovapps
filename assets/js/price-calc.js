@@ -100,8 +100,266 @@
       shareHead: "Comparación de precios (%u):",
       shareOpen: "Abrir esta comparación:",
       shareApp: "App gratuita Price Comparator para Android:"
+    },
+    de: {
+      "weight": "Gewicht, g",
+      "volume": "Volumen, ml",
+      "pieces": "Menge, Stk.",
+      "name": "Produkt %d",
+      "price": "Preis",
+      "amount": {
+            "weight": "Gewicht (g)",
+            "volume": "Volumen (ml)",
+            "pieces": "Menge (Stk.)"
+      },
+      "per": {
+            "weight": "/ kg",
+            "volume": "/ L",
+            "pieces": "/ Stk."
+      },
+      "perLong": {
+            "weight": "pro 1 kg",
+            "volume": "pro 1 L",
+            "pieces": "pro 1 Stk."
+      },
+      "best": "Bester Preis",
+      "add": "+ Produkt hinzufügen",
+      "remove": "Produkt entfernen",
+      "clear": "Leeren",
+      "hintTitle": "Smarter Preisvergleich",
+      "hintDesc": "Geben Sie Preis und Gewicht/Volumen von zwei Artikeln ein, um die Ersparnis zu berechnen",
+      "bestChoice": "%s ist die beste Wahl",
+      "saving": "%p günstiger als %c (Ersparnis: %d %u)",
+      "equalTitle": "Preise sind identisch",
+      "equalDesc": "Der Grundpreis %u ist bei diesen Artikeln gleich",
+      "kgNote": "Werte unter 15 werden als kg oder L gelesen, z. B. 0.87 = 870 ml.",
+      "pdf": "PDF speichern",
+      "share": "Teilen",
+      "copied": "Link kopiert",
+      "preparing": "Wird vorbereitet…",
+      "needTwo": "Mindestens zwei Produkte eingeben",
+      "pdfError": "PDF konnte nicht erstellt werden. Bitte erneut versuchen.",
+      "docTitle": "Preisvergleich",
+      "colProduct": "Produkt",
+      "colPrice": "Preis",
+      "colUnit": "Preis %u",
+      "colDiff": "Unterschied",
+      "modeLine": {
+            "weight": "Nach Gewicht, Preis pro 1 kg",
+            "volume": "Nach Volumen, Preis pro 1 L",
+            "pieces": "Nach Stückzahl, Preis pro 1 Stk."
+      },
+      "units": {
+            "g": "g",
+            "kg": "kg",
+            "ml": "ml",
+            "l": "L",
+            "pcs": "Stk."
+      },
+      "adTitle": "Preise direkt im Supermarkt vergleichen",
+      "adText": "Die kostenlose Price Comparator App für Android erledigt dasselbe offline, speichert jeden Vergleich und merkt sich Preise nach Geschäft.",
+      "adLink": "Kostenlos bei Google Play holen",
+      "qrCaption": "Zum Installieren scannen",
+      "madeAt": "Berechnet auf fomichovapps.com",
+      "shareHead": "Preisvergleich (%u):",
+      "shareOpen": "Diesen Vergleich öffnen:",
+      "shareApp": "Kostenlose Price Comparator App für Android:"
+    },
+    fr: {
+      "weight": "Poids, g",
+      "volume": "Volume, ml",
+      "pieces": "Qté, pce",
+      "name": "Produit %d",
+      "price": "Prix",
+      "amount": {
+            "weight": "Poids (g)",
+            "volume": "Volume (ml)",
+            "pieces": "Qté (pce)"
+      },
+      "per": {
+            "weight": "/ kg",
+            "volume": "/ L",
+            "pieces": "/ pce"
+      },
+      "perLong": {
+            "weight": "pour 1 kg",
+            "volume": "pour 1 L",
+            "pieces": "pour 1 pce"
+      },
+      "best": "Meilleur prix",
+      "add": "+ Ajouter un produit",
+      "remove": "Supprimer le produit",
+      "clear": "Effacer",
+      "hintTitle": "Comparaison intelligente",
+      "hintDesc": "Saisissez le prix et le poids/volume de deux articles pour calculer l'économie nette",
+      "bestChoice": "%s est le meilleur choix",
+      "saving": "%p plus avantageux que %c (économie de %d %u)",
+      "equalTitle": "Prix identiques",
+      "equalDesc": "Le coût %u est identique pour ces articles",
+      "kgNote": "Les valeurs inférieures à 15 sont lues en kg ou L, ex. 0.87 = 870 ml.",
+      "pdf": "Enregistrer en PDF",
+      "share": "Partager",
+      "copied": "Lien copié",
+      "preparing": "Préparation…",
+      "needTwo": "Saisissez au moins deux produits",
+      "pdfError": "Impossible de créer le PDF. Veuillez réessayer.",
+      "docTitle": "Comparaison de prix",
+      "colProduct": "Produit",
+      "colPrice": "Prix",
+      "colUnit": "Prix %u",
+      "colDiff": "Écart",
+      "modeLine": {
+            "weight": "Au poids, prix pour 1 kg",
+            "volume": "Au volume, prix pour 1 L",
+            "pieces": "À la quantité, prix pour 1 pce"
+      },
+      "units": {
+            "g": "g",
+            "kg": "kg",
+            "ml": "ml",
+            "l": "L",
+            "pcs": "pce"
+      },
+      "adTitle": "Comparez les prix directement en rayon",
+      "adText": "L'application gratuite Price Comparator pour Android fait la même chose hors ligne, enregistre chaque comparaison et mémorise les prix par magasin.",
+      "adLink": "Télécharger gratuitement sur Google Play",
+      "qrCaption": "Scanner pour installer",
+      "madeAt": "Calculé sur fomichovapps.com",
+      "shareHead": "Comparaison de prix (%u) :",
+      "shareOpen": "Ouvrir cette comparaison :",
+      "shareApp": "Application gratuite Price Comparator pour Android :"
+    },
+    pt: {
+      "weight": "Peso, g",
+      "volume": "Volume, ml",
+      "pieces": "Qtd., un.",
+      "name": "Produto %d",
+      "price": "Preço",
+      "amount": {
+            "weight": "Peso (g)",
+            "volume": "Volume (ml)",
+            "pieces": "Qtd. (un.)"
+      },
+      "per": {
+            "weight": "/ kg",
+            "volume": "/ L",
+            "pieces": "/ un."
+      },
+      "perLong": {
+            "weight": "por 1 kg",
+            "volume": "por 1 L",
+            "pieces": "por 1 un."
+      },
+      "best": "Melhor preço",
+      "add": "+ Adicionar produto",
+      "remove": "Remover produto",
+      "clear": "Limpar",
+      "hintTitle": "Comparação inteligente",
+      "hintDesc": "Informe o preço e o peso/volume de dois itens para calcular a economia líquida",
+      "bestChoice": "%s é a melhor escolha",
+      "saving": "%p mais barato que %c (economia de %d %u)",
+      "equalTitle": "Os preços são iguais",
+      "equalDesc": "O custo %u é o mesmo para estes itens",
+      "kgNote": "Valores abaixo de 15 são lidos como kg ou L, ex.: 0.87 = 870 ml.",
+      "pdf": "Salvar PDF",
+      "share": "Compartilhar",
+      "copied": "Link copiado",
+      "preparing": "Preparando…",
+      "needTwo": "Informe pelo menos dois produtos",
+      "pdfError": "Não foi possível gerar o PDF. Tente novamente.",
+      "docTitle": "Comparação de preços",
+      "colProduct": "Produto",
+      "colPrice": "Preço",
+      "colUnit": "Preço %u",
+      "colDiff": "Diferença",
+      "modeLine": {
+            "weight": "Por peso, preço por 1 kg",
+            "volume": "Por volume, preço por 1 L",
+            "pieces": "Por quantidade, preço por 1 un."
+      },
+      "units": {
+            "g": "g",
+            "kg": "kg",
+            "ml": "ml",
+            "l": "L",
+            "pcs": "un."
+      },
+      "adTitle": "Compare preços direto no mercado",
+      "adText": "O app gratuito Price Comparator para Android faz o mesmo offline, salva cada comparação e guarda os preços por loja.",
+      "adLink": "Baixar grátis no Google Play",
+      "qrCaption": "Escaneie para instalar",
+      "madeAt": "Calculado em fomichovapps.com",
+      "shareHead": "Comparação de preços (%u):",
+      "shareOpen": "Abrir esta comparação:",
+      "shareApp": "App gratuito Price Comparator para Android:"
+    },
+    pl: {
+      "weight": "Waga, g",
+      "volume": "Objętość, ml",
+      "pieces": "Ilość, szt.",
+      "name": "Produkt %d",
+      "price": "Cena",
+      "amount": {
+            "weight": "Waga (g)",
+            "volume": "Objętość (ml)",
+            "pieces": "Ilość (szt.)"
+      },
+      "per": {
+            "weight": "/ kg",
+            "volume": "/ l",
+            "pieces": "/ szt."
+      },
+      "perLong": {
+            "weight": "za 1 kg",
+            "volume": "za 1 l",
+            "pieces": "za 1 szt."
+      },
+      "best": "Najlepsza cena",
+      "add": "+ Dodaj produkt",
+      "remove": "Usuń produkt",
+      "clear": "Wyczyść",
+      "hintTitle": "Inteligentne porównanie",
+      "hintDesc": "Wpisz cenę oraz wagę/objętość dwóch produktów, aby obliczyć oszczędność",
+      "bestChoice": "%s to najlepszy wybór",
+      "saving": "%p taniej niż %c (oszczędzasz %d %u)",
+      "equalTitle": "Ceny są równe",
+      "equalDesc": "Koszt %u jest taki sam dla tych produktów",
+      "kgNote": "Wartości poniżej 15 są traktowane jako kg lub l, np. 0.87 = 870 ml.",
+      "pdf": "Zapisz PDF",
+      "share": "Udostępnij",
+      "copied": "Skopiowano link",
+      "preparing": "Przygotowywanie…",
+      "needTwo": "Wpisz co najmniej dwa produkty",
+      "pdfError": "Nie udało się utworzyć pliku PDF. Spróbuj ponownie.",
+      "docTitle": "Porównanie cen",
+      "colProduct": "Produkt",
+      "colPrice": "Cena",
+      "colUnit": "Cena %u",
+      "colDiff": "Różnica",
+      "modeLine": {
+            "weight": "Według wagi, cena za 1 kg",
+            "volume": "Według objętości, cena za 1 l",
+            "pieces": "Według liczby sztuk, cena za 1 szt."
+      },
+      "units": {
+            "g": "g",
+            "kg": "kg",
+            "ml": "ml",
+            "l": "l",
+            "pcs": "szt."
+      },
+      "adTitle": "Porównuj ceny prosto w sklepie",
+      "adText": "Darmowa aplikacja Price Comparator na Android działa tak samo offline, zapisuje każde porównanie i zapamiętuje ceny według sklepów.",
+      "adLink": "Pobierz za darmo z Google Play",
+      "qrCaption": "Zeskanuj, aby zainstalować",
+      "madeAt": "Obliczono na fomichovapps.com",
+      "shareHead": "Porównanie cen (%u):",
+      "shareOpen": "Otwórz to porównanie:",
+      "shareApp": "Darmowa aplikacja Price Comparator na Android:"
     }
   };
+
+  var LOCALES = { uk: "uk-UA", es: "es-ES", de: "de-DE", fr: "fr-FR", pt: "pt-BR", pl: "pl-PL" };
 
   var MAX_ITEMS = 5, MIN_ITEMS = 2;
   var PLAY_URL = "https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.compareprice";
@@ -216,12 +474,12 @@
   function init(root) {
     var lang = (document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase();
     var t = I18N[lang] || I18N.en;
-    var nf = new Intl.NumberFormat(lang === "uk" ? "uk-UA" : lang === "es" ? "es-ES" : "en-US",
+    var nf = new Intl.NumberFormat(LOCALES[lang] || "en-US",
       { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     var state = { mode: "weight", items: [], nextId: 1 };
     var tracked = false;
 
-    var nf3 = new Intl.NumberFormat(lang === "uk" ? "uk-UA" : lang === "es" ? "es-ES" : "en-US",
+    var nf3 = new Intl.NumberFormat(LOCALES[lang] || "en-US",
       { maximumFractionDigits: 3 });
     var campaign = "price_calc_" + lang;
     var last = null; // results of the latest recalc()
@@ -575,7 +833,7 @@
       font("bold", 22, INK);
       doc.text(t.docTitle, M, 22);
       font("normal", 10.5, MUTED);
-      var dateStr = new Intl.DateTimeFormat(lang === "uk" ? "uk-UA" : lang === "es" ? "es-ES" : "en-US",
+      var dateStr = new Intl.DateTimeFormat(LOCALES[lang] || "en-US",
         { year: "numeric", month: "long", day: "numeric" }).format(new Date());
       doc.text(t.modeLine[state.mode] + "  ·  " + dateStr, M, 29);
 

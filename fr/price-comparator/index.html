@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calcul Prix Unitaire — Prix au Kilo, Litre et Pièce</title>
+  <meta name="description" content="Calculateur gratuit de prix unitaire en ligne : comparez 2 à 5 produits au kilo, au litre ou à la pièce. Repérez le moins cher et gardez l&#x27;historique sur Android.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#111827">
+  <meta name="author" content="Maksym Fomichov">
+
+  <!-- Canonical & Bidirectional Hreflang -->
+  <link rel="canonical" href="https://fomichovapps.com/fr/price-comparator/">
+  <link rel="alternate" hreflang="en" href="https://fomichovapps.com/en/price-comparator/">
+  <link rel="alternate" hreflang="uk" href="https://fomichovapps.com/uk/price-comparator/">
+  <link rel="alternate" hreflang="es" href="https://fomichovapps.com/es/price-comparator/">
+  <link rel="alternate" hreflang="de" href="https://fomichovapps.com/de/price-comparator/">
+  <link rel="alternate" hreflang="fr" href="https://fomichovapps.com/fr/price-comparator/">
+  <link rel="alternate" hreflang="pt" href="https://fomichovapps.com/pt/price-comparator/">
+  <link rel="alternate" hreflang="pl" href="https://fomichovapps.com/pl/price-comparator/">
+  <link rel="alternate" hreflang="x-default" href="https://fomichovapps.com/en/price-comparator/">
+  <link rel="manifest" href="../../manifest.webmanifest">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../../assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/price-comparator.png">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maksym Fomichov Apps">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:title" content="Calcul Prix Unitaire — Prix au Kilo, Litre et Pièce">
+  <meta property="og:description" content="Calculateur gratuit de prix unitaire en ligne : comparez 2 à 5 produits au kilo, au litre ou à la pièce. Repérez le moins cher et gardez l&#x27;historique sur Android.">
+  <meta property="og:url" content="https://fomichovapps.com/fr/price-comparator/">
+  <meta property="og:image" content="https://fomichovapps.com/assets/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Calculateur de prix unitaire : prix au kilo, au litre et à la pièce">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calcul Prix Unitaire — Prix au Kilo, Litre et Pièce">
+  <meta name="twitter:description" content="Calculateur gratuit de prix unitaire en ligne : comparez 2 à 5 produits au kilo, au litre ou à la pièce. Repérez le moins cher et gardez l&#x27;historique sur Android.">
+  <meta name="twitter:image" content="https://fomichovapps.com/assets/cover.jpg">
+
+  <!-- Schema.org JSON-LD (@graph: SoftwareApplication, BreadcrumbList, FAQPage, Person) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://fomichovapps.com/#developer",
+      "name": "Maksym Fomichov",
+      "jobTitle": "Développeur Android & Ingénieur logiciel",
+      "email": "fomichov.developer@gmail.com",
+      "url": "https://fomichovapps.com/fr/",
+      "sameAs": [
+        "https://play.google.com/store/apps/dev?id=5082361350201276993"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Maksym Fomichov Apps",
+          "item": "https://fomichovapps.com/fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculateur de prix unitaire",
+          "item": "https://fomichovapps.com/fr/price-comparator/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://fomichovapps.com/en/price-comparator/#app",
+      "name": "Calculateur de prix au kilo",
+      "alternateName": [
+        "Comparateur et calculateur de prix",
+        "Calculateur prix au kilo"
+      ],
+      "operatingSystem": "Android",
+      "applicationCategory": "ShoppingApplication",
+      "inLanguage": [
+        "en",
+        "uk"
+      ],
+      "url": "https://fomichovapps.com/fr/price-comparator/",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.compareprice",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.compareprice",
+      "image": "https://fomichovapps.com/assets/icons/price-comparator.png",
+      "screenshot": [
+        "https://fomichovapps.com/assets/price-comparator/screen-main-en.png",
+        "https://fomichovapps.com/assets/price-comparator/screen-compare-en.png",
+        "https://fomichovapps.com/assets/price-comparator/screen-history-en.png",
+        "https://fomichovapps.com/assets/price-comparator/screen-settings-en.png"
+      ],
+      "description": "App Android gratuite : comparez 2 à 5 produits au kilo, au litre ou à la pièce en une seconde. Déjouez la shrinkflation et gardez un historique des prix.",
+      "featureList": [
+        "Le juste prix pour 1 kg, 1 L ou 1 pce",
+        "Comparez jusqu'à 5 articles",
+        "Historique des calculs et modification",
+        "Fonctionnement 100 % hors ligne",
+        "Historique des prix avec recherche et tri",
+        "Thème clair et sombre, 16 langues",
+        "Aucune inscription",
+        "Achat unique PRO : sans pub, sauvegarde et restauration"
+      ],
+      "softwareHelp": "https://fomichovapps.com/legal/privacy-policy-en.html#price-comparator",
+      "author": {
+        "@id": "https://fomichovapps.com/#developer"
+      },
+      "publisher": {
+        "@id": "https://fomichovapps.com/#developer"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "description": "Gratuit avec publicités. PRO est un achat intégré unique (sans abonnement).",
+        "url": "https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.compareprice"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fomichovapps.com/en/price-comparator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Comment calculer le prix au kilo ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divisez le prix par le poids en grammes et multipliez par 1000. Par exemple, $3.80 pour 870 g : 3.80 ÷ 870 × 1000 = $4.37 par kg. Pour les liquides, prix ÷ millilitres × 1000 donne le prix au litre."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi ne pas utiliser simplement la calculatrice du téléphone ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Une calculatrice classique vous oblige à diviser les prix par des grammages complexes, multiplier par 1 000, retenir des résultats intermédiaires et calculer manuellement les écarts en pourcentage. Dans ce calculateur de prix unitaire, le clavier est prêt dès l'ouverture : entrez le prix et la quantité en grammes ou millilitres, et l'application convertit tout en coût pour 1 kg ou 1 litre en surlignant le gagnant."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Faut-il une connexion Internet mobile en magasin ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. L'application ne télécharge aucune base distante et fonctionne 100 % hors ligne. Vous pouvez comparer sereinement les prix en hypermarché ou en magasin en sous-sol sans aucun réseau mobile."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment l'application aide-t-elle à mémoriser les prix selon les supermarchés ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chaque comparaison peut être enregistrée avec le nom du magasin et une courte description. Vous retrouvez instantanément vos anciens relevés grâce à la recherche et au tri, et si un tarif évolue en rayon, vous modifiez directement la fiche existante sans tout recréer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "L'application est-elle gratuite ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Tous les calculs, la comparaison jusqu'à 5 produits et l'historique des prix sont gratuits ; la version gratuite affiche des publicités. La version PRO est un achat unique sans abonnement : elle supprime les publicités et ajoute la sauvegarde ainsi que la restauration de votre historique dans un fichier."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=optional" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=optional" rel="stylesheet"></noscript>
+
+  <!-- Tailwind CSS CDN -->
+  <link rel="stylesheet" href="../../assets/css/comfort-theme.css">
+  <script src="../../assets/js/site-core.js"></script>
+  <link rel="stylesheet" href="../../assets/css/price-calc.css">
+  <script src="../../assets/js/price-calc.js" defer></script>
+  <link rel="stylesheet" href="../../assets/css/tailwind.css">
+</head>
+<body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
+
+  <!-- Navigation -->
+  <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      
+      <div class="flex items-center gap-3">
+        <a href="../" class="text-xs font-semibold text-slate-400 hover:text-white transition flex items-center gap-1.5 mr-2">
+          ← <span class="hidden sm:inline">Toutes les applis</span>
+        </a>
+        <div class="h-4 w-px bg-slate-800 hidden sm:block"></div>
+<a href="./" class="flex items-center gap-2.5">
+          <img width="512" height="512" src="../../assets/icons/price-comparator.webp" alt="Logo du calculateur de prix unitaire" 
+               class="w-8 h-8 rounded-lg border border-slate-700 bg-slate-900 object-cover"
+               onerror="this.src='https://placehold.co/64x64/0f172a/f59e0b?text=PC'">
+          <span class="font-extrabold text-base tracking-tight text-white">Prix unitaire <span class="text-brand-amber">Calculateur</span></span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.compareprice" 
+           target="_blank" rel="noopener noreferrer"
+           class="js-gp-link hidden sm:inline-flex items-center gap-2 bg-brand-amber hover:bg-brand-amberHover text-black text-xs font-black px-4 py-2 rounded-lg transition active:scale-95 shadow-md shrink-0">
+          <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+          <span>Installer sur Google Play</span>
+        </a>
+
+        <!-- Eye-Comfort Theme Switcher -->
+        <button type="button" class="theme-toggle-btn js-theme-toggle" aria-label="Changer de thème"></button>
+
+        <!-- Lang Switcher -->
+        <div class="flex items-center text-xs font-bold border border-brand-border rounded-lg overflow-hidden bg-brand-card shrink-0">
+          <span class="px-2 sm:px-2.5 py-1 bg-brand-amber text-black">FR</span>
+          <a href="../../en/price-comparator/" hreflang="en" class="px-2 sm:px-2.5 py-1 text-slate-400 hover:text-white transition">EN</a>
+          <a href="../../uk/price-comparator/" hreflang="uk" class="px-2 sm:px-2.5 py-1 text-slate-400 hover:text-white transition">UA</a>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20 flex-grow w-full space-y-16">
+
+    <!-- HERO SECTION -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
+          Protégez-vous contre la shrinkflation et les faux bons plans
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Prix au kilo, au litre ou à la pièce. <br>
+          <span class="text-brand-amber">Voyez quel format est vraiment le plus économique.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+          Bouteille de 870 ml ou de 1 litre ? Plaquette de beurre de 180 g ou 200 g ? Saisissez le prix et la quantité en grammes, millilitres ou pièces : le calculateur affiche instantanément le vrai prix unitaire au kilo ou au litre, met en avant l'offre la plus avantageuse et révèle l'écart exact en pourcentage sans calcul mental.
+        </p>
+
+        <!-- CTA & Features Pills -->
+        <div class="space-y-4 pt-2">
+          <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+            <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.compareprice" 
+               target="_blank" rel="noopener noreferrer"
+               class="js-gp-link inline-flex items-center justify-center gap-2.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-sm sm:text-base px-7 py-3.5 rounded-xl shadow-lg transition active:scale-95">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+              Télécharger gratuitement
+            </a>
+            <a href="#calculator" 
+               class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-brand-card hover:bg-brand-border text-white text-sm font-bold border border-brand-border transition">
+              Calculer en ligne ↓
+            </a>
+          </div>
+
+          <div class="flex flex-wrap gap-3 justify-center lg:justify-start text-xs font-semibold text-slate-400">
+            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> 100% fonctionnel hors ligne</span>
+            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Sans inscription ni compte</span>
+            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Comparez jusqu'à 5 articles</span>
+          </div>
+        </div>
+
+      </div>
+
+<!-- Hero Phone Screenshot Container -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="w-full max-w-[300px] sm:max-w-[330px] flex items-center justify-center">
+          <img width="1410" height="2968" fetchpriority="high" decoding="async" src="../../assets/price-comparator/screen-main-en.webp"
+               alt="Écran principal du calculateur : comparaison du prix au kilo" 
+               class="w-full h-auto drop-shadow-2xl select-none"
+               onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-6 text-center rounded-2xl border border-slate-800 bg-brand-card space-y-2\'><div class=\'text-brand-amber font-bold text-sm\'>Calculator Main Screen</div><p class=\'text-xs text-slate-400\'>Screenshot placeholder:<br><code class=\'text-slate-300 font-mono text-[11px]\'>assets/price-comparator/screen-main-en.png</code></p></div>'">
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ONLINE UNIT PRICE CALCULATOR -->
+    <section id="calculator" class="pc-calc" aria-labelledby="calculator-title">
+      <h2 id="calculator-title" class="pc-title">Calculateur de prix unitaire : prix au kilo, au litre ou à la pièce</h2>
+      <p class="pc-sub">Entrez le prix et la contenance de 2 à 5 produits. Le calculateur indique le prix pour 1 kg, 1 L ou 1 pce, signale le moins cher et précise le surcoût des autres.</p>
+      <div class="pc-app" data-price-calc>
+        <noscript><p>Turn on JavaScript to use the calculator, or install the free app.</p></noscript>
+      </div>
+      <div class="pc-cta">
+        <p>En rayon, l'application gratuite fait exactement la même chose hors ligne, enregistre chaque comparaison et mémorise les prix par magasin.</p>
+        <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.compareprice" target="_blank" rel="noopener noreferrer" class="js-gp-link pc-cta-btn">Télécharger l'app gratuite</a>
+      </div>
+    </section>
+
+    <!-- HOW TO CALCULATE (formula) -->
+    <section id="how-to-calculate" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10">
+      <div class="max-w-3xl mx-auto space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Comment calculer le prix au kilo : formule et exemple</h2>
+        <p class="text-sm text-slate-300 leading-relaxed">Divisez le prix par le poids en grammes puis multipliez par 1000. Pour les liquides, le principe est identique : prix ÷ millilitres × 1000 donne le prix au litre.</p>
+        <div class="rounded-xl bg-[#0a0f1d] border border-brand-border p-6">
+          <p class="font-mono font-bold text-white text-sm sm:text-base">Prix au kilo = prix ÷ grammes × 1000</p>
+        </div>
+        <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>Paquet de 870 g à $3.80 :</strong> 3.80 ÷ 870 × 1000 = $4.37 par kg. Un paquet de 1 kg à $4.10 revient $0.27 moins cher au kilo.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>Bouteille de 750 ml à $2.90 :</strong> 2.90 ÷ 750 × 1000 = $3.87 par litre.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>Lot de 10 pièces à $8.50 :</strong> 8.50 ÷ 10 = $0.85 par pièce.</span></li>
+        </ul>
+        <p class="text-sm text-slate-400">Le calculateur ci-dessus effectue ce calcul pour 2 à 5 produits simultanément et met en évidence la meilleure affaire.</p>
+      </div>
+    </section>
+
+    <!-- BEFORE / AFTER / REAL LIFE PAIN -->
+    <section id="logic" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Comment les astuces marketing vous font payer plus cher</h2>
+        <p class="text-sm text-slate-400">Les fabricants augmentent rarement leurs tarifs frontalement : ils réduisent discrètement le poids ou le volume de l'emballage (shrinkflation).</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Trap -->
+        <div class="rounded-xl bg-[#0a0f1d] border border-red-900/40 p-6 space-y-4">
+          <div class="flex items-center gap-2 text-red-400 font-bold text-base">
+            <span>✕</span> Les pièges courants dans les rayons :
+          </div>
+          <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+            <li class="flex items-start gap-2">
+              <span class="text-red-400 font-bold shrink-0">•</span>
+              <span><strong>Contenances trompeuses :</strong> une bouteille de 870 ml affichée légèrement moins chère paraît plus avantageuse qu'une bouteille de 1000 ml, alors que son prix au litre est nettement supérieur.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-red-400 font-bold shrink-0">•</span>
+              <span><strong>L'illusion du format familial :</strong> les « formats maxi » ou lots promotionnels coûtent souvent plus cher à l'unité que les conditionnements standards.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-red-400 font-bold shrink-0">•</span>
+              <span><strong>Des calculs fastidieux :</strong> diviser des prix par des poids impairs comme 730 grammes sur une calculatrice classique est lent, peu pratique et source d'erreurs.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- App Solution -->
+        <div class="rounded-xl bg-[#0a0f1d] border border-emerald-500/40 p-6 space-y-4">
+          <div class="flex items-center gap-2 text-brand-emerald font-bold text-base">
+            <span>✓</span> La solution apportée par l'application :
+          </div>
+          <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+            <li class="flex items-start gap-2">
+              <span class="text-brand-emerald font-bold shrink-0">•</span>
+              <span><strong>Dénominateur commun :</strong> convertit instantanément n'importe quel poids, volume ou quantité en véritable prix unitaire pour 1 kg, 1 litre ou 1 pièce.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-brand-emerald font-bold shrink-0">•</span>
+              <span><strong>Verdict immédiat :</strong> l'option la plus économique s'affiche aussitôt en vert, tandis que les autres produits indiquent le % exact payé en trop.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-brand-emerald font-bold shrink-0">•</span>
+              <span><strong>Historique et mise à jour des prix :</strong> enregistrez vos comparaisons par enseigne et modifiez les prix ou quantités sauvegardés à tout moment.</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CORE FEATURES GRID -->
+    <section class="space-y-10">
+      <div class="border-b border-brand-border pb-4">
+        <span class="text-xs font-bold text-brand-amber uppercase tracking-wider">Fonctionnalités et usages</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Un calcul de prix unitaire précis pour toutes vos courses</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Card 1 -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+            ⚖️
+          </div>
+          <h3 class="text-base font-bold text-white">Le juste prix pour 1 kg, 1 L ou 1 pce</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Modes pratiques pour le poids (g), le volume (ml) et le nombre d'unités (pce). Saisissez vos chiffres du quotidien sans virgules complexes : l'application gère automatiquement les unités et calcule le tarif unitaire standard.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+            📊
+          </div>
+          <h3 class="text-base font-bold text-white">Comparez jusqu'à 5 articles</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Ajoutez des colonnes de comparaison d'un simple geste. Comparez facilement 3, 4 ou 5 marques concurrentes côte à côte sans effacer votre écran.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+            📝
+          </div>
+          <h3 class="text-base font-bold text-white">Historique des calculs et modification</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Sauvegardez vos comparaisons avec le nom du magasin et des notes. Si une étiquette change, modifiez directement l'article existant sur un écran dédié sans tout ressaisir.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+            📴
+          </div>
+          <h3 class="text-base font-bold text-white">Fonctionnement 100 % hors ligne</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Les supermarchés se trouvent souvent en sous-sol ou dans des bâtiments où le réseau passe mal. Tous les calculs s'exécutent localement sur votre téléphone.
+          </p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+            💾
+          </div>
+          <h3 class="text-base font-bold text-white">Sauvegarde et restauration (PRO)</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Avec la version PRO, exportez tout votre historique de prix dans un fichier et restaurez-le sur un nouveau téléphone. PRO est un achat unique sans abonnement qui supprime également la publicité.
+          </p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+            🔒
+          </div>
+          <h3 class="text-base font-bold text-white">Aucune inscription</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Pas de compte, pas de numéro de téléphone, pas de scan de ticket de caisse ni d'autorisations superflues. Ouvrez l'app et comparez immédiatement. Disponible en 16 langues avec thèmes clair et sombre.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SCREENSHOTS SHOWCASE -->
+    <section class="space-y-6">
+      <div class="text-center max-w-xl mx-auto space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Clair et intuitif directement dans les rayons</h2>
+        <p class="text-xs sm:text-sm text-slate-400">Grands chiffres, pavé numérique réactif et mise en évidence immédiate de la meilleure offre.</p>
+      </div>
+
+      <div class="mobile-screenshot-carousel grid grid-cols-1 sm:grid-cols-3 gap-8 pt-4 items-start">
+        
+        <!-- Screen 1 -->
+        <div class="space-y-3 text-center flex flex-col items-center">
+          <div class="w-full max-w-[300px] flex items-center justify-center">
+            <img width="1410" height="2968" loading="lazy" decoding="async" src="../../assets/price-comparator/screen-compare-en.webp" 
+                 alt="Écran de comparaison de produits" 
+                 class="w-full h-auto drop-shadow-xl select-none"
+                 onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-6 text-xs text-slate-400 rounded-xl border border-slate-800 bg-brand-card\'>screen-compare-en.png<br><span class=\'text-[10px] text-slate-500\'>Compare up to 5 items</span></div>'">
+          </div>
+          <p class="text-xs font-semibold text-slate-300">Comparez les articles directement en rayon</p>
+        </div>
+
+        <!-- Screen 2 -->
+        <div class="space-y-3 text-center flex flex-col items-center">
+          <div class="w-full max-w-[300px] flex items-center justify-center">
+            <img width="1410" height="2968" loading="lazy" decoding="async" src="../../assets/price-comparator/screen-history-en.webp" 
+                 alt="Historique des calculs avec recherche" 
+                 class="w-full h-auto drop-shadow-xl select-none"
+                 onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-6 text-xs text-slate-400 rounded-xl border border-slate-800 bg-brand-card\'>screen-history-en.png<br><span class=\'text-[10px] text-slate-500\'>Calculation history</span></div>'">
+          </div>
+          <p class="text-xs font-semibold text-slate-300">Historique et fiches modifiables</p>
+        </div>
+
+        <!-- Screen 3 -->
+        <div class="space-y-3 text-center flex flex-col items-center">
+          <div class="w-full max-w-[300px] flex items-center justify-center">
+            <img width="1410" height="2968" loading="lazy" decoding="async" src="../../assets/price-comparator/screen-settings-en.webp" 
+                 alt="Écran des paramètres et de sauvegarde" 
+                 class="w-full h-auto drop-shadow-xl select-none"
+                 onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-6 text-xs text-slate-400 rounded-xl border border-slate-800 bg-brand-card\'>screen-settings-en.png<br><span class=\'text-[10px] text-slate-500\'>Settings and themes</span></div>'">
+          </div>
+          <p class="text-xs font-semibold text-slate-300">Thème sombre et sauvegarde des données</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="space-y-6 max-w-3xl mx-auto">
+      <h2 class="text-2xl font-extrabold text-white text-center">Questions fréquentes</h2>
+
+      <div class="space-y-3 text-xs sm:text-sm">
+        
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Comment calculer le prix au kilo ?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Divisez le prix par le poids en grammes et multipliez par 1000. Par exemple, $3.80 pour 870 g : 3.80 ÷ 870 × 1000 = $4.37 par kg. Pour les liquides, prix ÷ millilitres × 1000 donne le prix au litre.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Pourquoi ne pas utiliser simplement la calculatrice du téléphone ?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Une calculatrice classique vous oblige à diviser les prix par des grammages complexes, multiplier par 1 000, retenir des résultats intermédiaires et calculer manuellement les écarts en pourcentage. Dans ce calculateur de prix unitaire, le clavier est prêt dès l'ouverture : entrez le prix et la quantité en grammes ou millilitres, et l'application convertit tout en coût pour 1 kg ou 1 litre en surlignant le gagnant.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Faut-il une connexion Internet mobile en magasin ?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Non. L'application ne télécharge aucune base distante et fonctionne 100 % hors ligne. Vous pouvez comparer sereinement les prix en hypermarché ou en magasin en sous-sol sans aucun réseau mobile.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Comment l'application aide-t-elle à mémoriser les prix selon les supermarchés ?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Chaque comparaison peut être enregistrée avec le nom du magasin et une courte description. Vous retrouvez instantanément vos anciens relevés grâce à la recherche et au tri, et si un tarif évolue en rayon, vous modifiez directement la fiche existante sans tout recréer.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">L'application est-elle gratuite ?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Oui. Tous les calculs, la comparaison jusqu'à 5 produits et l'historique des prix sont gratuits ; la version gratuite affiche des publicités. La version PRO est un achat unique sans abonnement : elle supprime les publicités et ajoute la sauvegarde ainsi que la restauration de votre historique dans un fichier.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA BANNER -->
+    <section class="rounded-2xl bg-gradient-to-b from-[#131d31] to-brand-card border border-brand-amber/40 p-8 sm:p-10 text-center space-y-5">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Faites vos courses malin sans surpayer</h2>
+      <p class="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">
+        Installez le calculateur de prix unitaire et économisez sur vos achats du quotidien dès votre prochain passage en caisse.
+      </p>
+      <div>
+        <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.compareprice" 
+           target="_blank" rel="noopener noreferrer"
+           class="js-gp-link inline-flex items-center gap-2.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-sm sm:text-base px-8 py-3.5 rounded-xl shadow-lg transition active:scale-95">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+          Télécharger sur Google Play
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-brand-border bg-[#0a0f1d] py-8 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="text-center sm:text-left space-y-1">
+        <p class="font-bold text-white">Calculateur de prix unitaire • Créé par Maksym Fomichov</p>
+        <p>Assistance : <a href="mailto:fomichov.developer@gmail.com?subject=Question%20about%20Price%20Comparator" class="text-brand-amber hover:underline">fomichov.developer@gmail.com</a></p>
+      </div>
+
+<div class="flex flex-wrap items-center justify-center gap-3 text-xs">
+        <a href="../../legal/privacy-policy-en.html#price-comparator" class="hover:text-white transition">Politique de confidentialité</a>
+        <span>•</span>
+        <a href="../" class="hover:text-brand-blue transition">Toutes les applis →</a>
+      </div>
+    </div>
+  </footer>
+
+  
+  <!-- Sticky Mobile Bottom CTA Bar (Visible on phones <640px) -->
+  <div class="mobile-sticky-cta" role="region" aria-label="Barre d&#x27;installation rapide">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <img src="../../assets/icons/price-comparator.webp" alt="Calculateur de prix unitaire" width="40" height="40" class="w-9 h-9 rounded-lg border border-slate-700 bg-slate-900 object-cover shrink-0">
+      <div class="truncate">
+        <div class="font-bold text-xs text-white truncate">Calculateur de prix unitaire</div>
+        <div class="text-[10px] text-slate-400 truncate">Prix pour 1 kg / 1 L • Hors ligne</div>
+      </div>
+    </div>
+    <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.compareprice" target="_blank" rel="noopener noreferrer"
+       class="js-gp-link inline-flex items-center gap-1.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow-md shrink-0 transition active:scale-95">
+      <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+      <span>Installer gratuitement</span>
+    </a>
+  </div>
+</body>
+</html>

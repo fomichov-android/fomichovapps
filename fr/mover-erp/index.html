@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appli devis déménagement pour déménageurs | MoverERP Android</title>
+  <meta name="description" content="Chiffrez un déménagement en 30 s : chrono horaire, étages, portage, km, devis client et marge. Pour déménageurs et utilitaires. Hors ligne, 20 devis offerts.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#111827">
+  <meta name="author" content="Maksym Fomichov">
+
+  <!-- Canonical & Bidirectional Hreflang -->
+  <link rel="canonical" href="https://fomichovapps.com/fr/mover-erp/">
+  <link rel="alternate" hreflang="en" href="https://fomichovapps.com/en/mover-erp/">
+  <link rel="alternate" hreflang="uk" href="https://fomichovapps.com/uk/mover-erp/">
+  <link rel="alternate" hreflang="es" href="https://fomichovapps.com/es/mover-erp/">
+  <link rel="alternate" hreflang="de" href="https://fomichovapps.com/de/mover-erp/">
+  <link rel="alternate" hreflang="fr" href="https://fomichovapps.com/fr/mover-erp/">
+  <link rel="alternate" hreflang="pt" href="https://fomichovapps.com/pt/mover-erp/">
+  <link rel="alternate" hreflang="pl" href="https://fomichovapps.com/pl/mover-erp/">
+  <link rel="alternate" hreflang="x-default" href="https://fomichovapps.com/en/mover-erp/">
+  <link rel="manifest" href="../../manifest.webmanifest">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../../assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/movererp.png">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maksym Fomichov Apps">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:title" content="MoverERP — Appli de devis et chiffrage pour déménageurs et sociétés de déménagement">
+  <meta property="og:description" content="Appli de chiffrage pour déménageurs, transporteurs et petites sociétés. Devis en 30 s : heures, étages, portage, km, détail client et marge. 100% hors ligne, 20 offerts.">
+  <meta property="og:url" content="https://fomichovapps.com/fr/mover-erp/">
+  <meta property="og:image" content="https://fomichovapps.com/assets/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="MoverERP : Calculateur de prix déménagement &amp; transport">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MoverERP — Appli de devis et chiffrage pour déménageurs et sociétés de déménagement">
+  <meta name="twitter:description" content="Appli de chiffrage pour déménageurs, transporteurs et petites sociétés. Devis en 30 s : heures, étages, portage, km, détail client et marge. 100% hors ligne, 20 offerts.">
+  <meta name="twitter:image" content="https://fomichovapps.com/assets/cover.jpg">
+
+  <!-- Schema.org JSON-LD (@graph: SoftwareApplication, BreadcrumbList, FAQPage, Person) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://fomichovapps.com/#developer",
+      "name": "Maksym Fomichov",
+      "jobTitle": "Développeur Android & Ingénieur logiciel",
+      "email": "fomichov.developer@gmail.com",
+      "url": "https://fomichovapps.com/fr/",
+      "sameAs": [
+        "https://play.google.com/store/apps/dev?id=5082361350201276993"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Maksym Fomichov Apps",
+          "item": "https://fomichovapps.com/fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MoverERP : Calculateur de prix déménagement & transport",
+          "item": "https://fomichovapps.com/fr/mover-erp/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://fomichovapps.com/en/mover-erp/#app",
+      "name": "MoverERP : Calculateur de prix déménagement & transport",
+      "operatingSystem": "Android",
+      "applicationCategory": "BusinessApplication",
+      "inLanguage": [
+        "en",
+        "uk"
+      ],
+      "url": "https://fomichovapps.com/fr/mover-erp/",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.apps.fomichov.m.movererp",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.apps.fomichov.m.movererp",
+      "image": "https://fomichovapps.com/assets/icons/movererp.png",
+      "screenshot": [
+        "https://fomichovapps.com/assets/movererp/screen-main-en.png",
+        "https://fomichovapps.com/assets/movererp/screen-loaders-en.png",
+        "https://fomichovapps.com/assets/movererp/screen-breakdown-en.png",
+        "https://fomichovapps.com/assets/movererp/screen-finance-en.png"
+      ],
+      "description": "Appli de chiffrage pour déménageurs, transporteurs et petites sociétés. Devis en 30 s : heures, étages, portage, km, détail client et marge. 100% hors ligne, 20 offerts.",
+      "featureList": [
+        "Chrono et tarifs véhicules flexibles",
+        "Étages, portage et charges lourdes",
+        "Détail client en un clic",
+        "Partage d'équipe et commissions",
+        "Caisse, impayés et revenu net",
+        "Fiabilité 100% hors ligne"
+      ],
+      "softwareHelp": "https://fomichovapps.com/legal/privacy-policy-en.html#mover-erp",
+      "author": {
+        "@id": "https://fomichovapps.com/#developer"
+      },
+      "publisher": {
+        "@id": "https://fomichovapps.com/#developer"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://play.google.com/store/apps/details?id=com.apps.fomichov.m.movererp"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fomichovapps.com/en/mover-erp/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "MoverERP fonctionne-t-il en miles et en livres pour les déménageurs aux États-Unis ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. MoverERP prend en charge les unités américaines : distance en miles et poids en livres (lbs), pour chiffrer dans les unités de vos clients. L'heure et la date suivent les réglages de votre téléphone, y compris le format 12 heures et le format de date local."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "MoverERP est-il un logiciel de devis déménagement pour une petite société ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. MoverERP est une appli légère de devis déménagement qui tourne sur smartphone Android plutôt qu'une lourde suite logiciel sur PC. Elle chiffre les déménagements et transports à l'heure plus étages, portage, objets lourds et kilomètres, envoie un détail complet au client et suit la paie de l'équipe ainsi que le bénéfice net. Idéal pour les artisans transporteurs et petites équipes qui veulent chiffrer vite sur place sans abonnement CRM mensuel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Faut-il une connexion internet pendant la prestation ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. L'appli a été conçue pour un usage autonome hors connexion sur le terrain. Vous pouvez chiffrer vos prestations en sous-sol, dans des immeubles en béton ou sur autoroute sans réseau. Internet sert uniquement à envoyer le détail au client par messagerie."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Les clients peuvent-ils voir mes frais internes ou la paie des déménageurs ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jamais. Le récapitulatif client est généré à part : il affiche uniquement le tarif du camion, les heures travaillées, les étages, les kilomètres et le montant final. Vos caisses, bénéfices et pourcentages de commission restent strictement confidentiels sur votre téléphone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Que se passe-t-il une fois les 20 prestations offertes utilisées ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Toutes les prestations enregistrées, fiches clients et tarifs restent consultables. Pour ajouter de nouvelles missions, l'appli vous proposera d'activer l'abonnement mensuel PRO à tarif abordable via Google Play."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment transférer ma base de données vers un nouveau téléphone ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L'écran Paramètres dispose d'une fonction Sauvegarde. Exportez votre fichier de sauvegarde dans la mémoire de l'appareil ou envoyez-le-vous, puis appuyez sur « Restaurer depuis un fichier » sur votre nouveau téléphone."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+
+  <!-- Tailwind CSS CDN -->
+  <link rel="stylesheet" href="../../assets/css/comfort-theme.css">
+  <script src="../../assets/js/site-core.js"></script>
+  <link rel="stylesheet" href="../../assets/css/tailwind.css">
+</head>
+<body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
+
+  <!-- Navigation -->
+  <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      
+      <div class="flex items-center gap-3">
+        <a href="../" class="text-xs font-semibold text-slate-400 hover:text-white transition flex items-center gap-1.5 mr-2">
+          ← <span class="hidden sm:inline">Toutes les applis</span>
+        </a>
+        <div class="h-4 w-px bg-slate-800 hidden sm:block"></div>
+        <a href="./" class="flex items-center gap-2.5">
+          <img width="512" height="512" src="../../assets/icons/movererp.webp" alt="Logo MoverERP" 
+               class="w-8 h-8 rounded-lg border border-slate-700 bg-slate-900 object-cover"
+               onerror="this.src='https://placehold.co/64x64/0f172a/f59e0b?text=M'">
+          <span class="font-extrabold text-base tracking-tight text-white">Mover<span class="text-brand-amber">ERP</span></span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="https://play.google.com/store/apps/details?id=com.apps.fomichov.m.movererp" 
+           target="_blank" rel="noopener noreferrer"
+           class="js-gp-link hidden sm:inline-flex items-center gap-2 bg-brand-amber hover:bg-brand-amberHover text-black text-xs font-black px-4 py-2 rounded-lg transition active:scale-95 shadow-md shrink-0">
+          <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+          <span>Installer sur Google Play</span>
+        </a>
+
+        <!-- Eye-Comfort Theme Switcher -->
+        <button type="button" class="theme-toggle-btn js-theme-toggle" aria-label="Changer de thème"></button>
+
+        <!-- Lang Switcher -->
+        <div class="flex items-center text-xs font-bold border border-brand-border rounded-lg overflow-hidden bg-brand-card shrink-0">
+          <span class="px-2 sm:px-2.5 py-1 bg-brand-amber text-black">FR</span>
+          <a href="../../en/mover-erp/" hreflang="en" class="px-2 sm:px-2.5 py-1 text-slate-400 hover:text-white transition">EN</a>
+          <a href="../../uk/mover-erp/" hreflang="uk" class="px-2 sm:px-2.5 py-1 text-slate-400 hover:text-white transition">UA</a>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20 flex-grow w-full space-y-20">
+
+    <!-- HERO SECTION -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
+          Appli de devis déménagement pour chauffeurs-livreurs, déménageurs et petites sociétés
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Un chiffrage juste en 30 secondes. <br>
+          <span class="text-brand-amber">Zéro litige avec les clients.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+          Oubliez les carnets papier et les calculatrices basiques. Lancez le chrono en un geste, ajoutez les étages avec les boutons [+] et [-], envoyez un détail clair par messagerie et suivez votre bénéfice net réel.
+        </p>
+
+        <!-- CTA & Features Pills -->
+        <div class="space-y-4 pt-2">
+          <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+            <a href="https://play.google.com/store/apps/details?id=com.apps.fomichov.m.movererp" 
+               target="_blank" rel="noopener noreferrer"
+               class="js-gp-link inline-flex items-center justify-center gap-2.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-sm sm:text-base px-7 py-3.5 rounded-xl shadow-lg transition active:scale-95">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+              Tester 20 prestations offertes
+            </a>
+            <a href="#features" 
+               class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-brand-card hover:bg-brand-border text-white text-sm font-bold border border-brand-border transition">
+              Comment ça marche ↓
+            </a>
+          </div>
+
+          <div class="flex flex-wrap gap-3 justify-center lg:justify-start text-xs font-semibold text-slate-400">
+            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> 100% fonctionnel hors ligne</span>
+            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Zéro pub</span>
+            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Vos données restent sur votre téléphone</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Hero Phone Screenshot Container -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="w-full max-w-[300px] sm:max-w-[330px] flex items-center justify-center">
+          <img width="1410" height="2968" fetchpriority="high" decoding="async" src="../../assets/movererp/screen-main-en.webp" 
+               alt="Écran principal de chiffrage MoverERP" 
+               class="w-full h-auto drop-shadow-2xl select-none"
+               onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-6 text-center rounded-2xl border border-slate-800 bg-brand-card space-y-2\'><div class=\'text-brand-amber font-bold text-sm\'>MoverERP Main Screen</div><p class=\'text-xs text-slate-400\'>Screenshot placeholder:<br><code class=\'text-slate-300 font-mono text-[11px]\'>assets/movererp/screen-main-en.png</code></p></div>'">
+        </div>
+      </div>
+
+    </section>
+
+    <!-- BEFORE / AFTER COMPARISON -->
+    <section class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Pourquoi les carnets papier et calculatrices classiques ne suffisent plus</h2>
+        <p class="text-sm text-slate-400">Chiffrer un déménagement sur place est stressant, surtout lorsqu'il faut surveiller le chargement et le temps écoulé en même temps.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Old Way -->
+        <div class="rounded-xl bg-[#0a0f1d] border border-red-900/40 p-6 space-y-4">
+          <div class="flex items-center gap-2 text-red-400 font-bold text-base">
+            <span>✕</span> L'ancienne méthode manuelle :
+          </div>
+          <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+            <li class="flex items-start gap-2">
+              <span class="text-red-400 font-bold shrink-0">•</span>
+              <span><strong>Discussions sur le prix :</strong> les clients contestent le total et demandent pourquoi le temps a été arrondi.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-red-400 font-bold shrink-0">•</span>
+              <span><strong>Manque à gagner :</strong> oublier de facturer 2 étages sans ascenseur, 50 mètres de portage ou un détour par le garde-meubles.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-red-400 font-bold shrink-0">•</span>
+              <span><strong>Flou dans l'équipe :</strong> oublier qui a été payé combien, les commissions d'apporteur d'affaires et les soldes clients impayés.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- MoverERP Way -->
+        <div class="rounded-xl bg-[#0a0f1d] border border-amber-500/40 p-6 space-y-4">
+          <div class="flex items-center gap-2 text-brand-amber font-bold text-base">
+            <span>✓</span> Avec l'appli MoverERP :
+          </div>
+          <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+            <li class="flex items-start gap-2">
+              <span class="text-brand-amber font-bold shrink-0">•</span>
+              <span><strong>Transparence irréprochable :</strong> envoyez le détail chiffré au client en texte ou en image d'un simple geste.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-brand-amber font-bold shrink-0">•</span>
+              <span><strong>Comptage précis au mètre près :</strong> boutons rapides [-] et [+] pour les étages, charges lourdes (&gt;80 kg / 175 lbs) et distance en kilomètres ou en miles.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-brand-amber font-bold shrink-0">•</span>
+              <span><strong>Clarté de caisse :</strong> séparez espèces et carte bancaire, gérez la liste des impayés et suivez votre vrai bénéfice net automatiquement.</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CORE FEATURES GRID -->
+    <section id="features" class="space-y-10">
+      <div class="border-b border-brand-border pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold text-brand-amber uppercase tracking-wider">Des fonctions pensées pour le terrain</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Tout ce qu'il faut sur la route dans une seule main</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Card 1 -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+            ⏱️
+          </div>
+          <h3 class="text-base font-bold text-white">Chrono et tarifs véhicules flexibles</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Calcul automatique du forfait minimum, des frais de déplacement et du tarif horaire. Définissez vos propres règles d'arrondi à la minute (ex. 15 ou 30 minutes).
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+            🪜
+          </div>
+          <h3 class="text-base font-bold text-white">Étages, portage et charges lourdes</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Boutons rapides [-] et [+] pour chaque poste. Facturez les étages sans ascenseur, la distance de portage depuis l'entrée, les objets lourds (&gt;80 kg / 175 lbs), transpalettes, hayon ou forfaits horaires.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+            🧾
+          </div>
+          <h3 class="text-base font-bold text-white">Détail client en un clic</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Fini les calculs sur un coin de table. Appuyez sur un bouton et générez un récapitulatif propre avec heures, kilomètres et étages prêt à envoyer sur WhatsApp, Viber ou Telegram.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+            🤝
+          </div>
+          <h3 class="text-base font-bold text-white">Partage d'équipe et commissions</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Notez qui a travaillé dans l'équipe, combien payer les déménageurs et quelle commission revient au répartiteur. Transférez des chantiers à des confrères contre un montant fixe ou un pourcentage.
+          </p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+            💵
+          </div>
+          <h3 class="text-base font-bold text-white">Caisse, impayés et revenu net</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Comptabilité séparée espèces et carte. Suivez les créances clients, enregistrez les frais de carburant et d'entretien et calculez votre vrai bénéfice net.
+          </p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+            📴
+          </div>
+          <h3 class="text-base font-bold text-white">Fiabilité 100% hors ligne</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Fonctionne dans les parkings souterrains, ascenseurs, chantiers neufs et zones blanches sans réseau mobile. Les données de vos clients restent strictement sur votre appareil.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SCREENSHOTS SHOWCASE -->
+    <section class="space-y-6">
+      <div class="text-center max-w-xl mx-auto space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Interface épurée conçue pour aller vite sur place</h2>
+        <p class="text-xs sm:text-sm text-slate-400">Grands boutons tactiles, thème sombre à fort contraste et chiffres lisibles à bout de bras.</p>
+      </div>
+
+      <div class="mobile-screenshot-carousel grid grid-cols-1 sm:grid-cols-3 gap-8 pt-4 items-start">
+        
+        <!-- Screen 1 -->
+        <div class="space-y-3 text-center flex flex-col items-center">
+          <div class="w-full max-w-[300px] flex items-center justify-center">
+            <img width="1410" height="2968" loading="lazy" decoding="async" src="../../assets/movererp/screen-loaders-en.webp" 
+                 alt="Écran étages, distance de portage et charges lourdes" 
+                 class="w-full h-auto drop-shadow-xl select-none"
+                 onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-6 text-xs text-slate-400 rounded-xl border border-slate-800 bg-brand-card\'>screen-loaders-en.png<br><span class=\'text-[10px] text-slate-500\'>Stairs &amp; Long Carry</span></div>'">
+          </div>
+          <p class="text-xs font-semibold text-slate-300">Étages, charges &amp; portage</p>
+        </div>
+
+        <!-- Screen 2 -->
+        <div class="space-y-3 text-center flex flex-col items-center">
+          <div class="w-full max-w-[300px] flex items-center justify-center">
+            <img width="1410" height="2968" loading="lazy" decoding="async" src="../../assets/movererp/screen-breakdown-en.webp" 
+                 alt="Écran du détail des coûts pour le client" 
+                 class="w-full h-auto drop-shadow-xl select-none"
+                 onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-6 text-xs text-slate-400 rounded-xl border border-slate-800 bg-brand-card\'>screen-breakdown-en.png<br><span class=\'text-[10px] text-slate-500\'>Client Breakdown</span></div>'">
+          </div>
+          <p class="text-xs font-semibold text-slate-300">Détail client en un clic</p>
+        </div>
+
+        <!-- Screen 3 -->
+        <div class="space-y-3 text-center flex flex-col items-center">
+          <div class="w-full max-w-[300px] flex items-center justify-center">
+            <img width="1410" height="2968" loading="lazy" decoding="async" src="../../assets/movererp/screen-finance-en.webp" 
+                 alt="Caisse, équipe et suivi des impayés" 
+                 class="w-full h-auto drop-shadow-xl select-none"
+                 onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-6 text-xs text-slate-400 rounded-xl border border-slate-800 bg-brand-card\'>screen-finance-en.png<br><span class=\'text-[10px] text-slate-500\'>Register &amp; Crew Splits</span></div>'">
+          </div>
+          <p class="text-xs font-semibold text-slate-300">Caisse, équipe &amp; impayés</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PRICING & HONEST TERMS -->
+    <section class="rounded-2xl bg-gradient-to-b from-[#131d31] to-brand-card border-2 border-brand-amber/50 p-6 sm:p-10 space-y-6">
+      <div class="text-center max-w-xl mx-auto space-y-2">
+        <span class="text-xs font-black uppercase tracking-wider text-brand-amber">Des conditions claires, zéro mauvaise surprise</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Testez d'abord sur de vrais chantiers</h2>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Toutes les fonctionnalités sont débloquées dès le premier jour. Configurez vos tarifs en entier et testez MoverERP sur de vraies prestations clients tout à fait gratuitement.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto pt-2">
+        
+        <!-- Free Tier -->
+        <div class="bg-[#0a0f1d] border border-brand-border rounded-xl p-6 space-y-4 flex flex-col justify-between">
+          <div class="space-y-2">
+            <span class="text-xs font-bold text-slate-400 uppercase">Pack découverte</span>
+            <div class="text-2xl font-black text-white">20 prestations</div>
+            <p class="text-xs text-slate-300">Accès complet à tous les calculateurs, au chrono, à la gestion clients et au partage des devis par messagerie.</p>
+          </div>
+          <div class="text-xs font-bold text-brand-emerald bg-emerald-950/40 border border-emerald-800/40 px-3 py-2 rounded-lg text-center">
+            0 $ • Gratuit à vie
+          </div>
+        </div>
+
+        <!-- PRO Tier -->
+        <div class="bg-[#0a0f1d] border border-amber-500/60 rounded-xl p-6 space-y-4 flex flex-col justify-between relative">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-brand-amber uppercase">Abonnement PRO</span>
+              <span class="text-[10px] font-black uppercase bg-brand-amber text-black px-2 py-0.5 rounded">Illimité</span>
+            </div>
+            <div class="text-2xl font-black text-white">Illimité</div>
+            <p class="text-xs text-slate-300">Supprime la limite du nombre de prestations et active la sauvegarde complète et l'export de la base de données vers un fichier.</p>
+          </div>
+          <div class="text-xs text-slate-400 border-t border-slate-800 pt-3">
+            Facturation sécurisée via Google Play Billing. Résiliation à tout moment en un geste.
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center pt-2">
+        <a href="https://play.google.com/store/apps/details?id=com.apps.fomichov.m.movererp" 
+           target="_blank" rel="noopener noreferrer"
+           class="js-gp-link inline-flex items-center gap-2 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-sm px-8 py-3.5 rounded-xl shadow-lg transition active:scale-95">
+          Installer MoverERP sur Google Play →
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="space-y-6 max-w-3xl mx-auto">
+      <h2 class="text-2xl font-extrabold text-white text-center">Questions fréquentes</h2>
+
+      <div class="space-y-3 text-xs sm:text-sm">
+        
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">MoverERP est-il un logiciel de devis déménagement pour une petite société ?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Oui. MoverERP est une appli légère de devis déménagement qui tourne sur smartphone Android plutôt qu'une lourde suite logiciel sur PC. Elle chiffre les déménagements et transports à l'heure plus étages, portage, objets lourds et kilomètres, envoie un détail complet au client et suit la paie de l'équipe ainsi que le bénéfice net. Idéal pour les artisans transporteurs et petites équipes qui veulent chiffrer vite sur place sans abonnement CRM mensuel.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">MoverERP fonctionne-t-il en miles et en livres pour les déménageurs aux États-Unis ?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Oui. MoverERP prend en charge les unités américaines : distance en miles et poids en livres (lbs), pour chiffrer dans les unités de vos clients. L'heure et la date suivent les réglages de votre téléphone, y compris le format 12 heures et le format de date local.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Faut-il une connexion internet pendant la prestation ?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Non. L'appli a été conçue pour un usage autonome hors connexion sur le terrain. Vous pouvez chiffrer vos prestations en sous-sol, dans des immeubles en béton ou sur autoroute sans réseau. Internet sert uniquement à envoyer le détail au client par messagerie.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Les clients peuvent-ils voir mes frais internes ou la paie des déménageurs ?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Jamais. Le récapitulatif client est généré à part : il affiche uniquement le tarif du camion, les heures travaillées, les étages, les kilomètres et le montant final. Vos caisses, bénéfices et pourcentages de commission restent strictement confidentiels sur votre téléphone.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Que se passe-t-il une fois les 20 prestations offertes utilisées ?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Toutes les prestations enregistrées, fiches clients et tarifs restent consultables. Pour ajouter de nouvelles missions, l'appli vous proposera d'activer l'abonnement mensuel PRO à tarif abordable via Google Play.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Comment transférer ma base de données vers un nouveau téléphone ?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            L'écran Paramètres dispose d'une fonction Sauvegarde. Exportez votre fichier de sauvegarde dans la mémoire de l'appareil ou envoyez-le-vous, puis appuyez sur « Restaurer depuis un fichier » sur votre nouveau téléphone.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-brand-border bg-[#0a0f1d] py-8 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="text-center sm:text-left space-y-1">
+        <p class="font-bold text-white">MoverERP • Créé par Maksym Fomichov</p>
+        <p>Assistance : <a href="mailto:fomichov.developer@gmail.com?subject=Question%20about%20MoverERP" class="text-brand-amber hover:underline">fomichov.developer@gmail.com</a></p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 text-xs">
+        <a href="../../en/mover-erp/terms.html" class="hover:text-white transition">Conditions d'utilisation</a>
+        <span>•</span>
+        <a href="../../en/mover-erp/privacy-policy.html" class="hover:text-white transition">Politique de confidentialité</a>
+        <span>•</span>
+        <a href="../" class="hover:text-brand-blue transition">Toutes les applis →</a>
+      </div>
+    </div>
+  </footer>
+
+  
+  <!-- Sticky Mobile Bottom CTA Bar (Visible on phones <640px) -->
+  <div class="mobile-sticky-cta" role="region" aria-label="Barre d&#x27;installation rapide">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <img src="../../assets/icons/movererp.webp" alt="MoverERP" width="40" height="40" class="w-9 h-9 rounded-lg border border-slate-700 bg-slate-900 object-cover shrink-0">
+      <div class="truncate">
+        <div class="font-bold text-xs text-white truncate">MoverERP</div>
+        <div class="text-[10px] text-slate-400 truncate">20 prestations offertes • 100% hors ligne</div>
+      </div>
+    </div>
+    <a href="https://play.google.com/store/apps/details?id=com.apps.fomichov.m.movererp" target="_blank" rel="noopener noreferrer"
+       class="js-gp-link inline-flex items-center gap-1.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow-md shrink-0 transition active:scale-95">
+      <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+      <span>Installer gratuitement</span>
+    </a>
+  </div>
+</body>
+</html>

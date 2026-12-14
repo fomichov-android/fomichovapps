@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linear Cutting: App de Plano de Corte 1D para Android</title>
+  <meta name="description" content="Otimização de corte 1D para tubos, perfis, madeira e vergalhões: espessura de serra, meia-esquadria 45°/90°, retalhos, PDF e Excel. Funciona offline.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#111827">
+  <meta name="author" content="Maksym Fomichov">
+
+  <!-- Canonical & Bidirectional Hreflang -->
+  <link rel="canonical" href="https://fomichovapps.com/pt/linear-cutting/">
+  <link rel="alternate" hreflang="en" href="https://fomichovapps.com/en/linear-cutting/">
+  <link rel="alternate" hreflang="uk" href="https://fomichovapps.com/uk/linear-cutting/">
+  <link rel="alternate" hreflang="es" href="https://fomichovapps.com/es/linear-cutting/">
+  <link rel="alternate" hreflang="de" href="https://fomichovapps.com/de/linear-cutting/">
+  <link rel="alternate" hreflang="fr" href="https://fomichovapps.com/fr/linear-cutting/">
+  <link rel="alternate" hreflang="pt" href="https://fomichovapps.com/pt/linear-cutting/">
+  <link rel="alternate" hreflang="pl" href="https://fomichovapps.com/pl/linear-cutting/">
+  <link rel="alternate" hreflang="x-default" href="https://fomichovapps.com/en/linear-cutting/">
+  <link rel="manifest" href="../../manifest.webmanifest">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../../assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/linear-cutting.png">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maksym Fomichov Apps">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:title" content="Linear Cutting: Otimização — Plano de Corte 1D e Estoque">
+  <meta property="og:description" content="Otimizador profissional de corte linear 1D e controle de estoque: algoritmos Padrão e Ideal lado a lado, cortes 45°/90°, serra, retalhos e PDF/Excel.">
+  <meta property="og:url" content="https://fomichovapps.com/pt/linear-cutting/">
+  <meta property="og:image" content="https://fomichovapps.com/assets/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Linear Cutting: Plano de Corte 1D e Estoque">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Linear Cutting: Otimização — Plano de Corte 1D e Estoque">
+  <meta name="twitter:description" content="Otimizador profissional de corte linear 1D e controle de estoque: algoritmos Padrão e Ideal lado a lado, cortes 45°/90°, serra, retalhos e PDF/Excel.">
+  <meta name="twitter:image" content="https://fomichovapps.com/assets/cover.jpg">
+
+  <!-- Schema.org JSON-LD (@graph: SoftwareApplication, BreadcrumbList, FAQPage, Person) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://fomichovapps.com/#developer",
+      "name": "Maksym Fomichov",
+      "jobTitle": "Desenvolvedor Android e Engenheiro de Software",
+      "email": "fomichov.developer@gmail.com",
+      "url": "https://fomichovapps.com/pt/",
+      "sameAs": [
+        "https://play.google.com/store/apps/dev?id=5082361350201276993"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Maksym Fomichov Apps",
+          "item": "https://fomichovapps.com/pt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Linear Cutting: Plano de Corte 1D e Estoque",
+          "item": "https://fomichovapps.com/pt/linear-cutting/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://fomichovapps.com/en/linear-cutting/#app",
+      "name": "Linear Cutting: Plano de Corte 1D e Estoque",
+      "operatingSystem": "Android",
+      "applicationCategory": "UtilitiesApplication",
+      "inLanguage": [
+        "en",
+        "uk"
+      ],
+      "url": "https://fomichovapps.com/pt/linear-cutting/",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.linearcutting",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.linearcutting",
+      "image": "https://fomichovapps.com/assets/icons/linear-cutting.png",
+      "screenshot": [
+        "https://fomichovapps.com/assets/linear-cutting/screen-main-en.png",
+        "https://fomichovapps.com/assets/linear-cutting/screen-input-en.png",
+        "https://fomichovapps.com/assets/linear-cutting/screen-layout-en.png",
+        "https://fomichovapps.com/assets/linear-cutting/screen-stats-en.png"
+      ],
+      "description": "Otimizador profissional de corte linear 1D e controle de estoque: algoritmos Padrão e Ideal lado a lado, cortes 45°/90°, serra, retalhos e PDF/Excel.",
+      "featureList": [
+        "Meia-esquadria 45°/90°, Serra e 4 Tipos de Perfil",
+        "Estoque de Barras, Retalhos e Histórico",
+        "Mapas de Corte em PDF e Exportação Excel",
+        "Algoritmos Padrão e Ideal com Comparação",
+        "100% Offline e Importação de Listas Excel",
+        "Privacidade Local e 12 Idiomas"
+      ],
+      "softwareHelp": "https://fomichovapps.com/legal/privacy-policy-en.html#linear-cutting",
+      "author": {
+        "@id": "https://fomichovapps.com/#developer"
+      },
+      "publisher": {
+        "@id": "https://fomichovapps.com/#developer"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.linearcutting"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fomichovapps.com/en/linear-cutting/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quais tipos de perfil e cortes angulares o Linear Cutting suporta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O app suporta 4 geometrias de perfil: Redondo (vergalhão, tubo redondo), Simétrico (tubo quadrado), Assimétrico (perfis de janela em PVC, fachadas de alumínio, cantoneiras de aço) e Tubo retangular com orientação de corte selecionável (deitado ou em pé). Cada peça pode ter cortes a 90° ou 45° à esquerda/direita, e o otimizador encaixa automaticamente meias-esquadrias complementares com avisos visuais para girar (🔄) e inverter (↔️)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como funcionam o controle de estoque, o modo \"Simulação\" e o reaproveitamento de retalhos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Duas chaves controlam o uso do material: \"Usar retalhos\" (preenche primeiro as sobras disponíveis) e \"Salvar retalhos reaproveitáveis\". O modo \"Simulação\" calcula a necessidade de material sem alterar o saldo do estoque. Ao tocar em \"Baixar do Estoque\", o app desconta automaticamente as barras e retalhos usados, adiciona as novas sobras úteis (acima do tamanho mínimo definido) ao inventário e registra a operação com opção de desfazer em um toque."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual a diferença entre os algoritmos e como a serra é calculada?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A espessura do disco de serra é somada automaticamente a cada corte, e o refilo inicial opcional é descontado do início de cada barra. O algoritmo gratuito Padrão (Greedy, First Fit Descending) monta o plano na hora; o algoritmo Ideal (Premium) usa heurística randomizada com busca local iterativa para testar centenas de combinações e reduzir perdas em pedidos complexos. A janela \"Comparar algoritmos\" mostra ambos os resultados antes de cortar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso importar listas de corte do Excel e imprimir os planos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. Você pode importar listas de peças direto de arquivos Excel (.xlsx ou .csv), exportar planos de corte prontos em PDF com diagramas das barras e taxa de desperdício e exportar seu estoque para Excel (.csv) — tudo 100% offline."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+
+  <!-- Tailwind CSS CDN -->
+  <link rel="stylesheet" href="../../assets/css/comfort-theme.css">
+  <script src="../../assets/js/site-core.js"></script>
+  <link rel="stylesheet" href="../../assets/css/tailwind.css">
+</head>
+<body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
+
+  <!-- Navigation -->
+  <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      
+      <div class="flex items-center gap-3">
+        <a href="../" class="text-xs font-semibold text-slate-400 hover:text-white transition flex items-center gap-1.5 mr-2">
+          ← <span class="hidden sm:inline">Todos os apps</span>
+        </a>
+        <div class="h-4 w-px bg-slate-800 hidden sm:block"></div>
+        <a href="./" class="flex items-center gap-2.5">
+          <img width="512" height="512" src="../../assets/icons/linear-cutting.webp" alt="Logo do Linear Cutting" 
+               class="w-8 h-8 rounded-lg border border-slate-700 bg-slate-900 object-cover"
+               onerror="this.src='https://placehold.co/64x64/0f172a/f59e0b?text=LC'">
+          <span class="font-extrabold text-base tracking-tight text-white">Linear <span class="text-brand-amber">Cutting</span></span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.linearcutting" 
+           target="_blank" rel="noopener noreferrer"
+           class="js-gp-link hidden sm:inline-flex items-center gap-2 bg-brand-amber hover:bg-brand-amberHover text-black text-xs font-black px-4 py-2 rounded-lg transition active:scale-95 shadow-md shrink-0">
+          <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+          <span>Instalar no Google Play</span>
+        </a>
+
+        <!-- Eye-Comfort Theme Switcher -->
+        <button type="button" class="theme-toggle-btn js-theme-toggle" aria-label="Alternar tema"></button>
+
+        <!-- Lang Switcher -->
+        <div class="flex items-center text-xs font-bold border border-brand-border rounded-lg overflow-hidden bg-brand-card shrink-0">
+          <span class="px-2 sm:px-2.5 py-1 bg-brand-amber text-black">PT</span>
+          <a href="../../en/linear-cutting/" hreflang="en" class="px-2 sm:px-2.5 py-1 text-slate-400 hover:text-white transition">EN</a>
+          <a href="../../uk/linear-cutting/" hreflang="uk" class="px-2 sm:px-2.5 py-1 text-slate-400 hover:text-white transition">UA</a>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20 flex-grow w-full space-y-16">
+
+    <!-- HERO SECTION -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
+          Para Serralheiros, Fabricantes de Esquadrias, Soldadores e Marceneiros
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Reduza as perdas de material — <br>
+          <span class="text-brand-amber">maximize o aproveitamento das barras.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+          Otimização profissional de corte linear 1D para tubos quadrados e retangulares, perfis de alumínio e PVC, tubos redondos, vergalhões e madeira. Configure cortes em meia-esquadria a 45° e 90°, espessura do disco de serra e refilo inicial, gerencie barras em estoque e retalhos reaproveitáveis e exporte planos de corte em PDF prontos para a oficina e planilhas Excel em segundos.
+        </p>
+
+        <!-- CTA & Features Pills -->
+        <div class="space-y-4 pt-2">
+          <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+            <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.linearcutting" 
+               target="_blank" rel="noopener noreferrer"
+               class="js-gp-link inline-flex items-center justify-center gap-2.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-sm sm:text-base px-7 py-3.5 rounded-xl shadow-lg transition active:scale-95">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+              Baixar grátis
+            </a>
+            <a href="#logic" 
+               class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-brand-card hover:bg-brand-border text-white text-sm font-bold border border-brand-border transition">
+              Como funciona a otimização ↓
+            </a>
+          </div>
+
+          <div class="flex flex-wrap gap-3 justify-center lg:justify-start text-xs font-semibold text-slate-400">
+            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Algoritmos Padrão e Ideal</span>
+            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Meia-esquadria 45°/90°, serra e refilo</span>
+            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Estoque, retalhos e PDF/Excel</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Hero Phone Screenshot Container -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="w-full max-w-[300px] sm:max-w-[330px] flex items-center justify-center">
+          <img width="1410" height="2968" fetchpriority="high" decoding="async" src="../../assets/linear-cutting/screen-main-en.webp" 
+               alt="Tela principal do Linear Cutting" 
+               class="w-full h-auto drop-shadow-2xl select-none"
+               onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-6 text-center rounded-2xl border border-slate-800 bg-brand-card space-y-2\'><div class=\'text-brand-amber font-bold text-sm\'>Linear Cutting Main Screen</div><p class=\'text-xs text-slate-400\'>Screenshot placeholder:<br><code class=\'text-slate-300 font-mono text-[11px]\'>assets/linear-cutting/screen-main-en.png</code></p></div>'">
+        </div>
+      </div>
+
+    </section>
+
+    <!-- BEFORE / AFTER / WORKSHOP REALITY -->
+    <section id="logic" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Por que cortar no olhômetro gera prejuízo</h2>
+        <p class="text-sm text-slate-400">Os preços de tubos de aço, perfis de alumínio e PVC sobem sem parar. Cada corte a 45° não compensado ou sobra esquecida no galpão reduz diretamente a sua margem de lucro.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Trap -->
+        <div class="rounded-xl bg-[#0a0f1d] border border-red-900/40 p-6 space-y-4">
+          <div class="flex items-center gap-2 text-red-400 font-bold text-base">
+            <span>✕</span> Corte sem otimização por algoritmo:
+          </div>
+          <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+            <li class="flex items-start gap-2">
+              <span class="text-red-400 font-bold shrink-0">•</span>
+              <span><strong>Serra e refilo ignorados:</strong> esquecer os 3–4 mm da lâmina e o esquadrejamento inicial da barra faz a última peça sair menor que a medida.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-red-400 font-bold shrink-0">•</span>
+              <span><strong>Perda de comprimento em cortes de 45°:</strong> cortar perfis quadrados, retangulares ou assimétricos a 45° sem encaixar os cortes adjacentes desperdiça dezenas de centímetros por barra.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-red-400 font-bold shrink-0">•</span>
+              <span><strong>Estoque descontrolado e sobras paradas:</strong> retalhos aproveitáveis de 80 a 200 cm se acumulam nos cantos enquanto a equipe pega barras novas de 6 metros na prateleira.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Linear Cutting Solution -->
+        <div class="rounded-xl bg-[#0a0f1d] border border-emerald-500/40 p-6 space-y-4">
+          <div class="flex items-center gap-2 text-brand-emerald font-bold text-base">
+            <span>✓</span> A solução Linear Cutting:
+          </div>
+          <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+            <li class="flex items-start gap-2">
+              <span class="text-brand-emerald font-bold shrink-0">•</span>
+              <span><strong>Dois algoritmos com comparação lado a lado:</strong> o Padrão instantâneo (Greedy FFD) e o Ideal (Premium), que testa centenas de combinações para encontrar o plano com o menor desperdício.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-brand-emerald font-bold shrink-0">•</span>
+              <span><strong>Encaixe inteligente a 45° e 4 tipos de perfil:</strong> considera perfis redondos, simétricos, assimétricos e retangulares (deitados ou em pé) com avisos automáticos para girar (🔄) e inverter (↔️) a barra.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-brand-emerald font-bold shrink-0">•</span>
+              <span><strong>Controle de estoque em ciclo fechado:</strong> prioriza primeiro os retalhos disponíveis, dá baixa nas barras usadas, devolve novas sobras úteis ao estoque e registra cada movimentação.</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CORE FEATURES GRID -->
+    <section class="space-y-10">
+      <div class="border-b border-brand-border pb-4">
+        <span class="text-xs font-bold text-brand-amber uppercase tracking-wider">Recursos de Produção</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Otimizador de Engenharia e Controle de Estoque no Chão de Fábrica</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Card 1 -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+            📐
+          </div>
+          <h3 class="text-base font-bold text-white">Meia-esquadria 45°/90°, Serra e 4 Tipos de Perfil</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Calcule com a espessura da serra, o refilo na ponta da barra e a geometria da seção: redondo, tubo quadrado simétrico, perfil assimétrico de esquadrias/fachada e tubo retangular (cortado deitado ou em pé).
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+            📦
+          </div>
+          <h3 class="text-base font-bold text-white">Estoque de Barras, Retalhos e Histórico</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Acompanhe barras inteiras e sobras úteis com alertas de estoque mínimo. Faça "Simulações" sem alterar o saldo para orçamentos ou confirme pedidos para dar baixa automática, salvar novos retalhos e desfazer lançamentos quando precisar.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+            📊
+          </div>
+          <h3 class="text-base font-bold text-white">Mapas de Corte em PDF e Exportação Excel</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Diagramas visuais de corte para cada barra com geometria de ângulos e percentual de perda; planos idênticos são agrupados. Exporte relatórios PDF prontos para a produção e seu estoque para Excel (.csv).
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+            ⚡
+          </div>
+          <h3 class="text-base font-bold text-white">Compare Algoritmos com Um Toque</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Compare os algoritmos Padrão e Ideal lado a lado na tela do pedido para ver barras necessárias, novas sobras e percentual de perda antes de fazer o primeiro corte.
+          </p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+            📴
+          </div>
+          <h3 class="text-base font-bold text-white">100% Offline e Importação de Listas Excel</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Funciona sem falhas dentro de serralherias, galpões e obras sem sinal de internet. Importe listas de peças direto do Excel (.xlsx, .csv) e faça backup completo do banco de dados em JSON.
+          </p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+            🔒
+          </div>
+          <h3 class="text-base font-bold text-white">Privacidade Local e 12 Idiomas</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Sem cadastro obrigatório nem envio para a nuvem: seu estoque, preços e planos de corte ficam exclusivamente no seu aparelho. Traduzido em 12 idiomas com temas industriais escuro e claro de alto contraste.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SCREENSHOTS SHOWCASE -->
+    <section class="space-y-6">
+      <div class="text-center max-w-xl mx-auto space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Interface Feita para a Oficina</h2>
+        <p class="text-xs sm:text-sm text-slate-400">Tema industrial de alto contraste, indicadores visuais claros de meia-esquadria e alternância rápida entre estoque e lotes de corte.</p>
+      </div>
+
+      <div class="mobile-screenshot-carousel grid grid-cols-1 sm:grid-cols-3 gap-8 pt-4 items-start">
+        
+        <!-- Screen 1 -->
+        <div class="space-y-3 text-center flex flex-col items-center">
+          <div class="w-full max-w-[300px] flex items-center justify-center">
+            <img width="1410" height="2968" loading="lazy" decoding="async" src="../../assets/linear-cutting/screen-input-en.webp" 
+                 alt="Tela de parâmetros do pedido, ângulos de 45° e seleção de algoritmo" 
+                 class="w-full h-auto drop-shadow-xl select-none"
+                 onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-6 text-xs text-slate-400 rounded-xl border border-slate-800 bg-brand-card\'>screen-input-en.png<br><span class=\'text-[10px] text-slate-500\'>Order setup &amp; 45° angles</span></div>'">
+          </div>
+          <p class="text-xs font-semibold text-slate-300">Configuração do Pedido, Ângulos 45° e Algoritmos</p>
+        </div>
+
+        <!-- Screen 2 -->
+        <div class="space-y-3 text-center flex flex-col items-center">
+          <div class="w-full max-w-[300px] flex items-center justify-center">
+            <img width="1410" height="2968" loading="lazy" decoding="async" src="../../assets/linear-cutting/screen-layout-en.webp" 
+                 alt="Tela do mapa visual de corte e exportação em PDF/Excel" 
+                 class="w-full h-auto drop-shadow-xl select-none"
+                 onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-6 text-xs text-slate-400 rounded-xl border border-slate-800 bg-brand-card\'>screen-layout-en.png<br><span class=\'text-[10px] text-slate-500\'>Visual cut layout</span></div>'">
+          </div>
+          <p class="text-xs font-semibold text-slate-300">Mapa Visual de Corte e Exportação PDF/Excel</p>
+        </div>
+
+        <!-- Screen 3 -->
+        <div class="space-y-3 text-center flex flex-col items-center">
+          <div class="w-full max-w-[300px] flex items-center justify-center">
+            <img width="1410" height="2968" loading="lazy" decoding="async" src="../../assets/linear-cutting/screen-stats-en.webp" 
+                 alt="Inventário de estoque, retalhos reaproveitáveis e histórico de movimentações" 
+                 class="w-full h-auto drop-shadow-xl select-none"
+                 onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-6 text-xs text-slate-400 rounded-xl border border-slate-800 bg-brand-card\'>screen-stats-en.png<br><span class=\'text-[10px] text-slate-500\'>Warehouse &amp; remnants</span></div>'">
+          </div>
+          <p class="text-xs font-semibold text-slate-300">Estoque de Barras, Retalhos e Histórico</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VIDEO TUTORIALS -->
+    <section class="space-y-6">
+      <div class="text-center max-w-xl mx-auto space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Tutoriais em Vídeo</h2>
+        <p class="text-xs sm:text-sm text-slate-400">Cinco aulas curtas: do seu primeiro pedido até o plano de corte em PDF.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="aspect-video w-full rounded-xl overflow-hidden border border-brand-border bg-black">
+          <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/VLrHH3u5Abs" title="Linear Cutting: seu primeiro plano de corte" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="aspect-video w-full rounded-xl overflow-hidden border border-brand-border bg-black">
+          <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/9N7jEMb00bs" title="Linear Cutting: lista de corte do Excel" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>
+      <p class="text-center text-xs sm:text-sm"><a href="https://www.youtube.com/@LinearCutting" target="_blank" rel="noopener noreferrer" class="text-brand-amber hover:underline">Ver todas as aulas no YouTube →</a></p>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="space-y-6 max-w-3xl mx-auto">
+      <h2 class="text-2xl font-extrabold text-white text-center">Perguntas frequentes</h2>
+
+      <div class="space-y-3 text-xs sm:text-sm">
+        
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Quais tipos de perfil e cortes angulares o Linear Cutting suporta?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            O app suporta 4 geometrias de perfil: Redondo (vergalhão, tubo redondo), Simétrico (tubo quadrado), Assimétrico (perfis de janela em PVC, fachadas de alumínio, cantoneiras de aço) e Tubo retangular com orientação de corte selecionável (deitado ou em pé). Cada peça pode ter cortes a 90° ou 45° à esquerda/direita, e o otimizador encaixa automaticamente meias-esquadrias complementares com avisos visuais para girar (🔄) e inverter (↔️).
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Como funcionam o controle de estoque, o modo "Simulação" e o reaproveitamento de retalhos?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Duas chaves controlam o uso do material: "Usar retalhos" (preenche primeiro as sobras disponíveis) e "Salvar retalhos reaproveitáveis". O modo "Simulação" calcula a necessidade de material sem alterar o saldo do estoque. Ao tocar em "Baixar do Estoque", o app desconta automaticamente as barras e retalhos usados, adiciona as novas sobras úteis (acima do tamanho mínimo definido) ao inventário e registra a operação com opção de desfazer em um toque.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Qual a diferença entre os algoritmos e como a serra é calculada?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            A espessura do disco de serra é somada automaticamente a cada corte, e o refilo inicial opcional é descontado do início de cada barra. O algoritmo gratuito Padrão (Greedy, First Fit Descending) monta o plano na hora; o algoritmo Ideal (Premium) usa heurística randomizada com busca local iterativa para testar centenas de combinações e reduzir perdas em pedidos complexos. A janela "Comparar algoritmos" mostra ambos os resultados antes de cortar.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Posso importar listas de corte do Excel e imprimir os planos?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Sim. Você pode importar listas de peças direto de arquivos Excel (.xlsx ou .csv), exportar planos de corte prontos em PDF com diagramas das barras e taxa de desperdício e exportar seu estoque para Excel (.csv) — tudo 100% offline.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA BANNER -->
+    <section class="rounded-2xl bg-gradient-to-b from-[#131d31] to-brand-card border border-brand-amber/40 p-8 sm:p-10 text-center space-y-5">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Leve Precisão ao Seu Plano de Corte e Estoque</h2>
+      <p class="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">
+        Instale o Linear Cutting grátis e comece a economizar aço, perfis e tempo de oficina já no próximo lote de produção.
+      </p>
+      <div>
+        <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.linearcutting" 
+           target="_blank" rel="noopener noreferrer"
+           class="js-gp-link inline-flex items-center gap-2.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-sm sm:text-base px-8 py-3.5 rounded-xl shadow-lg transition active:scale-95">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+          Baixar no Google Play
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-brand-border bg-[#0a0f1d] py-8 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="text-center sm:text-left space-y-1">
+        <p class="font-bold text-white">Linear Cutting • Desenvolvido por Maksym Fomichov</p>
+        <p>Suporte: <a href="mailto:fomichov.developer@gmail.com?subject=Question%20about%20Linear%20Cutting" class="text-brand-amber hover:underline">fomichov.developer@gmail.com</a></p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 text-xs">
+        <a href="../../legal/privacy-policy-en.html#linear-cutting" class="hover:text-white transition">Política de Privacidade</a>
+        <span>•</span>
+        <a href="../" class="hover:text-brand-blue transition">Todos os apps →</a>
+      </div>
+    </div>
+  </footer>
+
+  
+  <!-- Sticky Mobile Bottom CTA Bar (Visible on phones <640px) -->
+  <div class="mobile-sticky-cta" role="region" aria-label="Barra de instalação rápida">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <img src="../../assets/icons/linear-cutting.webp" alt="Linear Cutting" width="40" height="40" class="w-9 h-9 rounded-lg border border-slate-700 bg-slate-900 object-cover shrink-0">
+      <div class="truncate">
+        <div class="font-bold text-xs text-white truncate">Linear Cutting</div>
+        <div class="text-[10px] text-slate-400 truncate">Otimizador 1D • PDF e Excel</div>
+      </div>
+    </div>
+    <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.linearcutting" target="_blank" rel="noopener noreferrer"
+       class="js-gp-link inline-flex items-center gap-1.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow-md shrink-0 transition active:scale-95">
+      <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+      <span>Instalar grátis</span>
+    </a>
+  </div>
+</body>
+</html>
