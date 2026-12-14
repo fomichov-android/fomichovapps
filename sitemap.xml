@@ -8,6 +8,11 @@
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://fomichovapps.com/en/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://fomichovapps.com/uk/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://fomichovapps.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://fomichovapps.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fomichovapps.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://fomichovapps.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fomichovapps.com/pl/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fomichovapps.com/en/"/>
   </url>
   <url>
@@ -17,6 +22,81 @@
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://fomichovapps.com/en/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://fomichovapps.com/uk/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://fomichovapps.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://fomichovapps.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fomichovapps.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://fomichovapps.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fomichovapps.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fomichovapps.com/en/"/>
+  </url>
+  <url>
+    <loc>https://fomichovapps.com/es/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fomichovapps.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://fomichovapps.com/uk/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://fomichovapps.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://fomichovapps.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fomichovapps.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://fomichovapps.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fomichovapps.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fomichovapps.com/en/"/>
+  </url>
+  <url>
+    <loc>https://fomichovapps.com/de/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fomichovapps.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://fomichovapps.com/uk/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://fomichovapps.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://fomichovapps.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fomichovapps.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://fomichovapps.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fomichovapps.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fomichovapps.com/en/"/>
+  </url>
+  <url>
+    <loc>https://fomichovapps.com/fr/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fomichovapps.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://fomichovapps.com/uk/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://fomichovapps.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://fomichovapps.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fomichovapps.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://fomichovapps.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fomichovapps.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fomichovapps.com/en/"/>
+  </url>
+  <url>
+    <loc>https://fomichovapps.com/pt/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fomichovapps.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://fomichovapps.com/uk/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://fomichovapps.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://fomichovapps.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fomichovapps.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://fomichovapps.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fomichovapps.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fomichovapps.com/en/"/>
+  </url>
+  <url>
+    <loc>https://fomichovapps.com/pl/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fomichovapps.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://fomichovapps.com/uk/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://fomichovapps.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://fomichovapps.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fomichovapps.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://fomichovapps.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fomichovapps.com/pl/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fomichovapps.com/en/"/>
   </url>
   <url>
