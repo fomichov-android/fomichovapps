@@ -1,0 +1,562 @@
+{
+ "s001": {
+  "kind": "text",
+  "en": "Free Online Calculators & Android Apps | Maksym Fomichov"
+ },
+ "s002": {
+  "kind": "meta:description",
+  "en": "Free online margin, marketplace fee and unit price calculators, plus offline Android apps for movers, linear cutting, budgets and English. By Maksym Fomichov."
+ },
+ "s003": {
+  "kind": "meta:og:title",
+  "en": "Maksym Fomichov — Android Developer Portfolio"
+ },
+ "s004": {
+  "kind": "meta:og:description",
+  "en": "Precision digital tools for logistics, manufacturing, retail business, and everyday life. 100% offline-first, fast algorithms, and strict local privacy."
+ },
+ "s005": {
+  "kind": "meta:twitter:description",
+  "en": "Precision digital tools for work, business, and everyday life. 100% offline-first, fast algorithms, and strict local privacy."
+ },
+ "s006": {
+  "kind": "text",
+  "en": "MF"
+ },
+ "s007": {
+  "kind": "text",
+  "en": "Maksym Fomichov"
+ },
+ "s008": {
+  "kind": "text",
+  "en": "Android Developer"
+ },
+ "s009": {
+  "kind": "text",
+  "en": "Google Play"
+ },
+ "s010": {
+  "kind": "button@aria-label",
+  "en": "Toggle theme"
+ },
+ "s011": {
+  "kind": "text",
+  "en": "EN"
+ },
+ "s012": {
+  "kind": "text",
+  "en": "UA"
+ },
+ "s013": {
+  "kind": "text",
+  "en": "Precision Calculators & Offline Android Utilities"
+ },
+ "s014": {
+  "kind": "text",
+  "en": "Digital tools built for field work, business & everyday accuracy"
+ },
+ "s015": {
+  "kind": "text",
+  "en": "Specialized Android applications for moving & freight estimation, 1D linear cutting optimization, retail margin control, personal budgeting, unit price comparison, and language training. Engineered to run fast, reliably, and 100% offline without cloud dependency."
+ },
+ "s016": {
+  "kind": "text",
+  "en": "⚡ Fast Engineering Algorithms"
+ },
+ "s017": {
+  "kind": "text",
+  "en": "🎯 Mathematical Precision"
+ },
+ "s018": {
+  "kind": "text",
+  "en": "📴 100% Local-First Offline DB"
+ },
+ "s019": {
+  "kind": "text",
+  "en": "🔒 Zero Cloud Data Harvesting"
+ },
+ "s020": {
+  "kind": "img@alt",
+  "en": "MoverERP: Moving & Freight Cost Estimator Icon"
+ },
+ "s021": {
+  "kind": "text",
+  "en": "Flagship Application"
+ },
+ "s022": {
+  "kind": "text",
+  "en": "Zero Ads"
+ },
+ "s023": {
+  "kind": "text",
+  "en": "20 Orders Free"
+ },
+ "s024": {
+  "kind": "text",
+  "en": "MoverERP: Moving & Freight Cost Estimator"
+ },
+ "s025": {
+  "kind": "text",
+  "en": "Pocket job calculator and CRM for van drivers, movers, and dispatchers. Estimate any moving job in 30 seconds: live timer, floor carry, walking distance, instant itemized cost breakdown for WhatsApp/Viber/Telegram, crew splits, dispatcher commissions, and net profit tracking."
+ },
+ "s026": {
+  "kind": "text",
+  "en": "Explore App"
+ },
+ "s027": {
+  "kind": "text",
+  "en": "Free Online Calculators"
+ },
+ "s028": {
+  "kind": "text",
+  "en": "No sign-up, works in the browser"
+ },
+ "s029": {
+  "kind": "text",
+  "en": "Sellers & retail"
+ },
+ "s030": {
+  "kind": "text",
+  "en": "Margin & Markup Calculator"
+ },
+ "s031": {
+  "kind": "text",
+  "en": "Enter any 2 of cost, price, margin, markup or profit and get the rest, with VAT included or on top. Shows the largest discount you can give without a loss."
+ },
+ "s032": {
+  "kind": "text",
+  "en": "Marketplaces"
+ },
+ "s033": {
+  "kind": "text",
+  "en": "Marketplace Fee Calculators"
+ },
+ "s034": {
+  "kind": "text",
+  "en": "Profit after Amazon, eBay, Etsy, Walmart, TikTok Shop and Meesho fees, with each marketplace's fees already filled in."
+ },
+ "s035": {
+  "kind": "text",
+  "en": "Smart shopping"
+ },
+ "s036": {
+  "kind": "text",
+  "en": "Unit Price Calculator"
+ },
+ "s037": {
+  "kind": "text",
+  "en": "Compare 2 to 5 products by price per kg, per liter or per piece and see which pack is really cheaper."
+ },
+ "s038": {
+  "kind": "text",
+  "en": "Fee calculators by marketplace:"
+ },
+ "s039": {
+  "kind": "text",
+  "en": "Amazon US"
+ },
+ "s040": {
+  "kind": "text",
+  "en": "eBay US"
+ },
+ "s041": {
+  "kind": "text",
+  "en": "Etsy US"
+ },
+ "s042": {
+  "kind": "text",
+  "en": "Walmart"
+ },
+ "s043": {
+  "kind": "text",
+  "en": "TikTok Shop"
+ },
+ "s044": {
+  "kind": "text",
+  "en": "Amazon UK"
+ },
+ "s045": {
+  "kind": "text",
+  "en": "eBay UK"
+ },
+ "s046": {
+  "kind": "text",
+  "en": "Etsy UK"
+ },
+ "s047": {
+  "kind": "text",
+  "en": "Meesho India"
+ },
+ "s048": {
+  "kind": "text",
+  "en": "Amazon.de"
+ },
+ "s049": {
+  "kind": "text",
+  "en": "Etsy France"
+ },
+ "s050": {
+  "kind": "text",
+  "en": "Allegro"
+ },
+ "s051": {
+  "kind": "text",
+  "en": "Mercado Livre"
+ },
+ "s052": {
+  "kind": "text",
+  "en": "Mercado Libre MX"
+ },
+ "s053": {
+  "kind": "text",
+  "en": "Application Catalog"
+ },
+ "s054": {
+  "kind": "text",
+  "en": "6 Specialized Products"
+ },
+ "s055": {
+  "kind": "img@alt",
+  "en": "Linear Cutting Optimization App Icon"
+ },
+ "s056": {
+  "kind": "text",
+  "en": "Fabrication & Workshop"
+ },
+ "s057": {
+  "kind": "text",
+  "en": "Linear Cutting: Optimization"
+ },
+ "s058": {
+  "kind": "text",
+  "en": "Standard and Optimal 1D cutting algorithms to minimize scrap on pipes, extrusions, timber, and rebar. Supports 45°/90° miters, blade kerf, offcut stock, PDF cutting maps and stock export to Excel."
+ },
+ "s059": {
+  "kind": "text",
+  "en": "Overview"
+ },
+ "s060": {
+  "kind": "img@alt",
+  "en": "Margin Pro Profit Calculator Icon"
+ },
+ "s061": {
+  "kind": "text",
+  "en": "Retail & Commerce"
+ },
+ "s062": {
+  "kind": "text",
+  "en": "Margin Pro: Profit Calculator"
+ },
+ "s063": {
+  "kind": "text",
+  "en": "Stop confusing margin with markup. Features an interactive break-even chart, step-by-step safe discount matrix, custom tax/VAT deduction, and offline deal history."
+ },
+ "s064": {
+  "kind": "img@alt",
+  "en": "Expense Sheet Budget Tracker Icon"
+ },
+ "s065": {
+  "kind": "text",
+  "en": "Personal Finance"
+ },
+ "s066": {
+  "kind": "text",
+  "en": "Expense Sheet: Budget Tracker"
+ },
+ "s067": {
+  "kind": "text",
+  "en": "5-second daily income and expense logger with a built-in keypad calculator. Multi-currency accounts, period comparisons, CSV/DB backup, zero bank linking, and no subscriptions."
+ },
+ "s068": {
+  "kind": "img@alt",
+  "en": "Unit Price Calculator icon"
+ },
+ "s069": {
+  "kind": "text",
+  "en": "Smart Shopping"
+ },
+ "s070": {
+  "kind": "text",
+  "en": "Beat supermarket shrinkflation at the shelf. Instantly converts odd package weights and volumes into true cost per 1 kg, 1 liter, or 1 piece across up to 5 items and saves store price history."
+ },
+ "s071": {
+  "kind": "img@alt",
+  "en": "Get It! Phrasal Verbs Trainer Icon"
+ },
+ "s072": {
+  "kind": "text",
+  "en": "Language Learning"
+ },
+ "s073": {
+  "kind": "text",
+  "en": "Get It! Phrasal Verbs"
+ },
+ "s074": {
+  "kind": "text",
+  "en": "Gamified English phrasal verb trainer (470 verbs, A1 to C2). Practice via Meaning, TTS Audio, and Context card-matching modes, fix mistakes in FOCUS mode, and sync streaks across devices."
+ },
+ "s075": {
+  "kind": "img@alt",
+  "en": "Super Loto Smart Generator Icon"
+ },
+ "s076": {
+  "kind": "text",
+  "en": "Analytics & Statistics"
+ },
+ "s077": {
+  "kind": "text",
+  "en": "Super Loto: Smart Generator"
+ },
+ "s078": {
+  "kind": "text",
+  "en": "Generator and statistics for two lotteries: Super Loto 6/52 (Ukraine) and Süper Loto 6/60 (Türkiye). Offline draw archives, 4 strategies, frequency heatmap, saved tickets and new-draw notifications. 18+, no winnings guaranteed."
+ },
+ "s079": {
+  "kind": "text",
+  "en": "Quick Comparison of All Applications"
+ },
+ "s080": {
+  "kind": "text",
+  "en": "Summary of core use cases, offline capabilities, and data storage models across the entire suite."
+ },
+ "s081": {
+  "kind": "text",
+  "en": "Application"
+ },
+ "s082": {
+  "kind": "text",
+  "en": "Category & Target Audience"
+ },
+ "s083": {
+  "kind": "text",
+  "en": "Key Engineering Feature"
+ },
+ "s084": {
+  "kind": "text",
+  "en": "Offline & Data Storage"
+ },
+ "s085": {
+  "kind": "text",
+  "en": "Pricing Model"
+ },
+ "s086": {
+  "kind": "text",
+  "en": "MoverERP"
+ },
+ "s087": {
+  "kind": "text",
+  "en": "Moving, Van Drivers & Dispatchers"
+ },
+ "s088": {
+  "kind": "text",
+  "en": "30-sec job timer, stairs/carry math, instant client cost breakdown & crew split"
+ },
+ "s089": {
+  "kind": "text",
+  "en": "100% Offline SQLite + File Backup"
+ },
+ "s090": {
+  "kind": "text",
+  "en": "20 Orders Free (Zero Ads) / PRO"
+ },
+ "s091": {
+  "kind": "text",
+  "en": "Linear Cutting"
+ },
+ "s092": {
+  "kind": "text",
+  "en": "Metalwork, Windows, Carpentry"
+ },
+ "s093": {
+  "kind": "text",
+  "en": "Standard and Optimal 1D algorithms, 45° miters, offcut stock"
+ },
+ "s094": {
+  "kind": "text",
+  "en": "100% Offline + PDF cutting map / stock to Excel"
+ },
+ "s095": {
+  "kind": "text",
+  "en": "Free + Optional PRO"
+ },
+ "s096": {
+  "kind": "text",
+  "en": "Margin Pro"
+ },
+ "s097": {
+  "kind": "text",
+  "en": "Retailers, Merchants & Wholesale"
+ },
+ "s098": {
+  "kind": "text",
+  "en": "Margin vs. Markup engine, discount schedule & break-even zero line"
+ },
+ "s099": {
+  "kind": "text",
+  "en": "100% Offline SQLite + JSON Backup"
+ },
+ "s100": {
+  "kind": "text",
+  "en": "Free + Ad-Free Option"
+ },
+ "s101": {
+  "kind": "text",
+  "en": "Expense Sheet"
+ },
+ "s102": {
+  "kind": "text",
+  "en": "Personal Finance & Budgeting"
+ },
+ "s103": {
+  "kind": "text",
+  "en": "5-sec logging with numpad calculator, multi-currency & period delta"
+ },
+ "s104": {
+  "kind": "text",
+  "en": "100% Offline (No Bank Sync) + CSV/DB"
+ },
+ "s105": {
+  "kind": "text",
+  "en": "Free + One-Time Lifetime Premium"
+ },
+ "s106": {
+  "kind": "text",
+  "en": "Grocery & Wholesale Shoppers"
+ },
+ "s107": {
+  "kind": "text",
+  "en": "Unit price per 1 kg / 1 L / 1 pc across up to 5 products + store history"
+ },
+ "s108": {
+  "kind": "text",
+  "en": "Get It! Verbs"
+ },
+ "s109": {
+  "kind": "text",
+  "en": "English Learners (CEFR A1–C2)"
+ },
+ "s110": {
+  "kind": "text",
+  "en": "470 phrasal verbs, 3 card modes (Text, TTS Audio, Context) + FOCUS"
+ },
+ "s111": {
+  "kind": "text",
+  "en": "100% Offline Deck + Optional Cloud Sync"
+ },
+ "s112": {
+  "kind": "text",
+  "en": "Free + Optional Premium"
+ },
+ "s113": {
+  "kind": "text",
+  "en": "Super Loto 6/52 & 6/60"
+ },
+ "s114": {
+  "kind": "text",
+  "en": "Statistical & Draw History Analysis"
+ },
+ "s115": {
+  "kind": "text",
+  "en": "Two lotteries (Ukraine 6/52, Türkiye 6/60), draw archives, 4 strategies, heatmap"
+ },
+ "s116": {
+  "kind": "text",
+  "en": "Offline Archive + Auto Draw Sync"
+ },
+ "s117": {
+  "kind": "text",
+  "en": "Free + One-Time Remove Ads"
+ },
+ "s118": {
+  "kind": "text",
+  "en": "Engineering Approach: Practical Tools Built from First-Hand Experience"
+ },
+ "s119": {
+  "kind": "text",
+  "en": "Hi, I’m Maksym Fomichov — a trained engineer with hands-on experience in both manufacturing and freight logistics. I build Android applications not for abstract metrics, but to solve concrete real-world problems I have personally faced: optimizing linear bar cuts without wasted offcuts, calculating moving jobs transparently on-site, and protecting retail profit margins from discount traps."
+ },
+ "s120": {
+  "kind": "text",
+  "en": "My core principles across every product are mathematical accuracy, high execution speed, 100% offline reliability, and respect for user privacy without hidden cloud data harvesting."
+ },
+ "s121": {
+  "kind": "text",
+  "en": "Frequently Asked Questions"
+ },
+ "s122": {
+  "kind": "text",
+  "en": "Do these apps work without internet?"
+ },
+ "s123": {
+  "kind": "text",
+  "en": "Yes. Every app is designed with a Local-First architecture so you can work in workshops, basements, highways, or supermarkets without cellular reception."
+ },
+ "s124": {
+  "kind": "text",
+  "en": "Where is my business & financial data stored?"
+ },
+ "s125": {
+  "kind": "text",
+  "en": "Your records stay strictly inside your phone's local database. You have full control to export backups (JSON, CSV, PDF, Excel, or DB) directly to your device storage."
+ },
+ "s126": {
+  "kind": "text",
+  "en": "How can I request a feature or report a bug?"
+ },
+ "s127": {
+  "kind": "text",
+  "en": "Every update is shaped by real user feedback. Email me directly at"
+ },
+ "s128": {
+  "kind": "text",
+  "en": "fomichov.developer@gmail.com"
+ },
+ "s129": {
+  "kind": "text",
+  "en": "— I read and reply to every message personally."
+ },
+ "s130": {
+  "kind": "text",
+  "en": "Have a feature idea or question about an app?"
+ },
+ "s131": {
+  "kind": "text",
+  "en": "All applications evolve based on practitioner feedback. Send me a direct message — every email is reviewed personally."
+ },
+ "s132": {
+  "kind": "text",
+  "en": "Contact Developer"
+ },
+ "s133": {
+  "kind": "text",
+  "en": "Developer: Maksym Fomichov • Ukraine"
+ },
+ "s134": {
+  "kind": "text",
+  "en": "Google Play Developer ID:"
+ },
+ "s135": {
+  "kind": "text",
+  "en": "Contact:"
+ },
+ "s136": {
+  "kind": "text",
+  "en": "Privacy Policy"
+ },
+ "s137": {
+  "kind": "text",
+  "en": "Terms of Use"
+ },
+ "s138": {
+  "kind": "text",
+  "en": "Data Deletion"
+ },
+ "s139": {
+  "kind": "text",
+  "en": "llms.txt"
+ },
+ "s140": {
+  "kind": "text",
+  "en": "app-ads.txt"
+ }
+}
