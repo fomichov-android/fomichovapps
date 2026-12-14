@@ -80,7 +80,7 @@ window.FOMICHOV_CONFIG = {
 
     // Save language preference when user visits a language branch
     try {
-      var langMatch = window.location.pathname.match(/^\/(en|uk|es|de|fr|pt|pl)\/$/);
+      var langMatch = window.location.pathname.match(/^\/(en|uk|es|de|fr|pt|pl|tr)\/$/);
       if (window.location.pathname.indexOf("/en/") !== -1) {
         localStorage.setItem("fomichov_lang", "en");
       } else if (window.location.pathname.indexOf("/uk/") !== -1) {

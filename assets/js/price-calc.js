@@ -356,10 +356,74 @@
       "shareHead": "Porównanie cen (%u):",
       "shareOpen": "Otwórz to porównanie:",
       "shareApp": "Darmowa aplikacja Price Comparator na Android:"
+    },
+    tr: {
+      "weight": "Ağırlık, g",
+      "volume": "Hacim, ml",
+      "pieces": "Miktar, adet",
+      "name": "Ürün %d",
+      "price": "Fiyat",
+      "amount": {
+        "weight": "Ağırlık (g)",
+        "volume": "Hacim (ml)",
+        "pieces": "Miktar (adet)"
+      },
+      "per": {
+        "weight": "/ kg",
+        "volume": "/ L",
+        "pieces": "/ adet"
+      },
+      "perLong": {
+        "weight": "1 kg başına",
+        "volume": "1 L başına",
+        "pieces": "1 adet başına"
+      },
+      "best": "En iyi fiyat",
+      "add": "+ Ürün ekle",
+      "remove": "Ürünü kaldır",
+      "clear": "Temizle",
+      "hintTitle": "Akıllı karşılaştırma",
+      "hintDesc": "Net tasarrufu hesaplamak için iki ürünün fiyatını ve ağırlık/hacmini girin",
+      "bestChoice": "%s en iyi seçim",
+      "saving": "%c ürününe göre %p daha avantajlı (%d %u tasarruf)",
+      "equalTitle": "Fiyatlar eşit",
+      "equalDesc": "Bu ürünler için %u fiyatı aynı",
+      "kgNote": "15'in altındaki değerler kg veya L olarak okunur, ör. 0.87 = 870 ml.",
+      "pdf": "PDF Kaydet",
+      "share": "Paylaş",
+      "copied": "Bağlantı kopyalandı",
+      "preparing": "Hazırlanıyor…",
+      "needTwo": "En az iki ürün girin",
+      "pdfError": "PDF oluşturulamadı. Lütfen tekrar deneyin.",
+      "docTitle": "Fiyat karşılaştırması",
+      "colProduct": "Ürün",
+      "colPrice": "Fiyat",
+      "colUnit": "Fiyat %u",
+      "colDiff": "Fark",
+      "modeLine": {
+        "weight": "Ağırlığa göre, 1 kg fiyatı",
+        "volume": "Hacme göre, 1 L fiyatı",
+        "pieces": "Adede göre, 1 adet fiyatı"
+      },
+      "units": {
+        "g": "g",
+        "kg": "kg",
+        "ml": "ml",
+        "l": "L",
+        "pcs": "adet"
+      },
+      "adTitle": "Fiyatları doğrudan markette karşılaştırın",
+      "adText": "Android için ücretsiz Price Comparator uygulaması aynı işlemi çevrimdışı yapar, her karşılaştırmayı kaydeder ve mağazaya göre fiyatları hatırlar.",
+      "adLink": "Google Play'den ücretsiz edinin",
+      "qrCaption": "Yüklemek için okutun",
+      "madeAt": "fomichovapps.com üzerinde hesaplandı",
+      "shareHead": "Fiyat karşılaştırması (%u):",
+      "shareOpen": "Bu karşılaştırmayı aç:",
+      "shareApp": "Android için ücretsiz Price Comparator uygulaması:"
     }
   };
 
-  var LOCALES = { uk: "uk-UA", es: "es-ES", de: "de-DE", fr: "fr-FR", pt: "pt-BR", pl: "pl-PL" };
+  var LOCALES = { uk: "uk-UA", es: "es-ES", de: "de-DE", fr: "fr-FR", pt: "pt-BR", pl: "pl-PL", tr: "tr-TR" };
 
   var MAX_ITEMS = 5, MIN_ITEMS = 2;
   var PLAY_URL = "https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.compareprice";

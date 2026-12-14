@@ -17,6 +17,7 @@
   <link rel="alternate" hreflang="fr" href="https://fomichovapps.com/fr/">
   <link rel="alternate" hreflang="pt" href="https://fomichovapps.com/pt/">
   <link rel="alternate" hreflang="pl" href="https://fomichovapps.com/pl/">
+  <link rel="alternate" hreflang="tr" href="https://fomichovapps.com/tr/">
   <link rel="alternate" hreflang="x-default" href="https://fomichovapps.com/en/">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./assets/icons/favicon.png">
@@ -43,7 +44,7 @@
       try {
         var search = window.location.search || "";
         var saved = localStorage.getItem("fomichov_lang");
-        if (["uk", "en", "es", "de", "fr", "pt", "pl"].indexOf(saved) !== -1) {
+        if (["uk", "en", "es", "de", "fr", "pt", "pl", "tr"].indexOf(saved) !== -1) {
           window.location.replace("./" + saved + "/" + search);
           return;
         }
@@ -52,7 +53,7 @@
         for (var i = 0; i < langs.length; i++) {
           var code = String(langs[i]).toLowerCase().slice(0, 2);
           if (code === "uk" || code === "ua" || code === "ru") { target = "uk"; break; }
-          if (["en", "es", "de", "fr", "pt", "pl"].indexOf(code) !== -1) { target = code; break; }
+          if (["en", "es", "de", "fr", "pt", "pl", "tr"].indexOf(code) !== -1) { target = code; break; }
         }
         window.location.replace("./" + target + "/" + search);
       } catch (e) {}

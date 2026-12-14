@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Sheet — Sade Günlük Gider Takibi &amp; Bütçe Yönetimi</title>
+  <meta name="description" content="Hızlı, dikkat dağıtmayan gider takibi ve bütçe yönetimi uygulaması. Abonelik yok, banka hesabı bağlantısı yok, %100 çevrimdışı ve tam kişisel gizlilik.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#111827">
+  <meta name="author" content="Maksym Fomichov">
+
+  <!-- Canonical & Bidirectional Hreflang -->
+  <link rel="canonical" href="https://fomichovapps.com/tr/expense-sheet/">
+  <link rel="alternate" hreflang="en" href="https://fomichovapps.com/en/expense-sheet/">
+  <link rel="alternate" hreflang="uk" href="https://fomichovapps.com/uk/expense-sheet/">
+  <link rel="alternate" hreflang="es" href="https://fomichovapps.com/es/expense-sheet/">
+  <link rel="alternate" hreflang="de" href="https://fomichovapps.com/de/expense-sheet/">
+  <link rel="alternate" hreflang="fr" href="https://fomichovapps.com/fr/expense-sheet/">
+  <link rel="alternate" hreflang="pt" href="https://fomichovapps.com/pt/expense-sheet/">
+  <link rel="alternate" hreflang="pl" href="https://fomichovapps.com/pl/expense-sheet/">
+  <link rel="alternate" hreflang="tr" href="https://fomichovapps.com/tr/expense-sheet/">
+  <link rel="alternate" hreflang="x-default" href="https://fomichovapps.com/en/expense-sheet/">
+  <link rel="manifest" href="../../manifest.webmanifest">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../../assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/expense-sheet.png">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maksym Fomichov Apps">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:title" content="Expense Sheet — Sade Günlük Gider Takibi &amp; Bütçe Yönetimi">
+  <meta property="og:description" content="Hızlı, dikkat dağıtmayan gider takibi ve bütçe yönetimi uygulaması. Abonelik yok, banka hesabı bağlantısı yok, %100 çevrimdışı ve tam kişisel gizlilik.">
+  <meta property="og:url" content="https://fomichovapps.com/tr/expense-sheet/">
+  <meta property="og:image" content="https://fomichovapps.com/assets/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Expense Sheet: Çevrimdışı Günlük Bütçe ve Gider Takibi">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Expense Sheet — Sade Günlük Gider Takibi &amp; Bütçe Yönetimi">
+  <meta name="twitter:description" content="Hızlı, dikkat dağıtmayan gider takibi ve bütçe yönetimi uygulaması. Abonelik yok, banka hesabı bağlantısı yok, %100 çevrimdışı ve tam kişisel gizlilik.">
+  <meta name="twitter:image" content="https://fomichovapps.com/assets/cover.jpg">
+
+  <!-- Schema.org JSON-LD (@graph: SoftwareApplication, BreadcrumbList, FAQPage, Person) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://fomichovapps.com/#developer",
+      "name": "Maksym Fomichov",
+      "jobTitle": "Android Geliştirici ve Yazılım Mühendisi",
+      "email": "fomichov.developer@gmail.com",
+      "url": "https://fomichovapps.com/tr/",
+      "sameAs": [
+        "https://play.google.com/store/apps/dev?id=5082361350201276993"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Maksym Fomichov Apps",
+          "item": "https://fomichovapps.com/tr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Expense Sheet: Çevrimdışı Günlük Bütçe ve Gider Takibi",
+          "item": "https://fomichovapps.com/tr/expense-sheet/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://fomichovapps.com/tr/expense-sheet/#app",
+      "name": "Expense Sheet: Çevrimdışı Günlük Bütçe ve Gider Takibi",
+      "operatingSystem": "Android",
+      "applicationCategory": "FinanceApplication",
+      "inLanguage": [
+        "en",
+        "uk"
+      ],
+      "url": "https://fomichovapps.com/tr/expense-sheet/",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.apps.fomichov.m.ExpenseSheet",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.apps.fomichov.m.ExpenseSheet",
+      "image": "https://fomichovapps.com/assets/icons/expense-sheet.png",
+      "screenshot": [
+        "https://fomichovapps.com/assets/expense-sheet/screen-main-en.png",
+        "https://fomichovapps.com/assets/expense-sheet/screen-analytics-en.png",
+        "https://fomichovapps.com/assets/expense-sheet/screen-export-en.png"
+      ],
+      "description": "Hızlı, dikkat dağıtmayan gider takibi ve bütçe yönetimi uygulaması. Abonelik yok, banka hesabı bağlantısı yok, %100 çevrimdışı ve tam kişisel gizlilik.",
+      "featureList": [
+        "Hızlı Kayıt ve Dahili Hesap Makinesi",
+        "Dönem Karşılaştırmaları ve Analizler",
+        "Çoklu Hesaplar ve Para Birimleri",
+        "%100 Çevrimdışı Çalışma",
+        "CSV Dışa Aktarma ve Tam Veritabanı Yedekleme",
+        "Kaydırma Hareketleri ve %100 Gizlilik"
+      ],
+      "softwareHelp": "https://fomichovapps.com/legal/privacy-policy-en.html#expense-sheet",
+      "author": {
+        "@id": "https://fomichovapps.com/#developer"
+      },
+      "publisher": {
+        "@id": "https://fomichovapps.com/#developer"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://play.google.com/store/apps/details?id=com.apps.fomichov.m.ExpenseSheet"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fomichovapps.com/tr/expense-sheet/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Uygulama neden bankalarla otomatik bağlantı kurmuyor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Banka senkronizasyonu, hassas hesap bilgilerinin veya banka API'lerinin üçüncü taraf aracı kurumlarla paylaşılmasını gerektirir ve bu da doğal güvenlik açıkları yaratır. Ayrıca otomatik takip, kişileri harcama farkındalığından uzaklaştırır. 5 saniyelik manuel kayıt, banka bilgilerinizi riske atmadan bilinçli bütçe yönetimi sağlar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Expense Sheet internet bağlantısı gerektirir mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Expense Sheet katı bir Yerel Öncelikli (Local-First) mimariyle geliştirilmiştir. Tüm kayıtlar cihaz içi veritabanında saklanır; seyahat ederken veya şebekenin çekmediği alanlarda sorunsuz takip yapmanızı sağlar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kayıtlarımı yeni bir telefona nasıl aktarabilirim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ayarlar ekranında Yedekleme ve CSV Dışa Aktarma işlevleri bulunur. Tam veritabanı yedeğini (.db) telefonunuzun depolama alanına aktarabilir ve yeni cihazınızda “Veritabanını geri yükle” seçeneğine dokunabilirsiniz; ayrıca Excel analizi için CSV tablosu dışa aktarabilirsiniz."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Abonelik ücreti var mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Abonelik yoktur. Temel gider takip uygulaması ücretsizdir. İsteğe bağlı tek seferlik ömür boyu satın alma (ExpenseSheet Premium) reklamları kaldırır ve sınırsız hesap, kategori ve yedekleme özelliklerini sonsuza dek açar."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+
+  <!-- Tailwind CSS CDN -->
+  <link rel="stylesheet" href="../../assets/css/comfort-theme.css">
+  <script src="../../assets/js/site-core.js"></script>
+  <link rel="stylesheet" href="../../assets/css/tailwind.css">
+</head>
+<body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
+
+  <!-- Navigation -->
+  <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      
+      <div class="flex items-center gap-3">
+        <a href="../" class="text-xs font-semibold text-slate-400 hover:text-white transition flex items-center gap-1.5 mr-2">
+          ← <span class="hidden sm:inline">Tüm Uygulamalar</span>
+        </a>
+        <div class="h-4 w-px bg-slate-800 hidden sm:block"></div>
+        <a href="./" class="flex items-center gap-2.5">
+          <img width="512" height="512" src="../../assets/icons/expense-sheet.webp" alt="Expense Sheet Logosu" 
+               class="w-8 h-8 rounded-lg border border-slate-700 bg-slate-900 object-cover"
+               onerror="this.src='https://placehold.co/64x64/0f172a/f59e0b?text=ES'">
+          <span class="font-extrabold text-base tracking-tight text-white">Expense <span class="text-brand-amber">Sheet</span></span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="https://play.google.com/store/apps/details?id=com.apps.fomichov.m.ExpenseSheet" 
+           target="_blank" rel="noopener noreferrer"
+           class="js-gp-link hidden sm:inline-flex items-center gap-2 bg-brand-amber hover:bg-brand-amberHover text-black text-xs font-black px-4 py-2 rounded-lg transition active:scale-95 shadow-md shrink-0">
+          <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+          <span>Google Play'den Yükle</span>
+        </a>
+
+        <!-- Eye-Comfort Theme Switcher -->
+        <button type="button" class="theme-toggle-btn js-theme-toggle" aria-label="Temayı değiştir"></button>
+
+        <!-- Lang Switcher -->
+        <details class="mp-lang shrink-0"><summary aria-label="Dil">🌐 TR ▾</summary><ul><li><a href="../../en/expense-sheet/" hreflang="en" lang="en">English</a></li><li><a href="../../uk/expense-sheet/" hreflang="uk" lang="uk">Українська</a></li><li><a href="../../es/expense-sheet/" hreflang="es" lang="es">Español</a></li><li><a href="../../pt/expense-sheet/" hreflang="pt" lang="pt">Português</a></li><li><a href="../../de/expense-sheet/" hreflang="de" lang="de">Deutsch</a></li><li><a href="../../fr/expense-sheet/" hreflang="fr" lang="fr">Français</a></li><li><a href="../../pl/expense-sheet/" hreflang="pl" lang="pl">Polski</a></li><li><span class="is-current">Türkçe</span></li></ul></details>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20 flex-grow w-full space-y-16">
+
+    <!-- HERO SECTION -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
+          Takip veya Abonelik Olmadan Kişisel Finans
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Harcamalarınızı 5 saniyede kaydedin. <br>
+          <span class="text-brand-amber">Banka hesabı senkronizasyonu yok.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+          Çoğu kişisel finans uygulaması karmaşık menülerle doludur ya da banka kartlarınıza erişimin yanı sıra yüksek aylık abonelikler talep eder. Expense Sheet öze döner: uygulamayı açın, dahili hesap makinesiyle 5 saniyede kayıt girin ve tüm hesaplarınızdaki bakiyeyi anında görün. %100 çevrimdışı ve cihazınızda.
+        </p>
+
+        <!-- CTA & Features Pills -->
+        <div class="space-y-4 pt-2">
+          <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+            <a href="https://play.google.com/store/apps/details?id=com.apps.fomichov.m.ExpenseSheet" 
+               target="_blank" rel="noopener noreferrer"
+               class="js-gp-link inline-flex items-center justify-center gap-2.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-sm sm:text-base px-7 py-3.5 rounded-xl shadow-lg transition active:scale-95">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+              Ücretsiz İndir
+            </a>
+            <a href="#why" 
+               class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-brand-card hover:bg-brand-border text-white text-sm font-bold border border-brand-border transition">
+              Neden Expense Sheet ↓
+            </a>
+          </div>
+
+          <div class="flex flex-wrap gap-3 justify-center lg:justify-start text-xs font-semibold text-slate-400">
+            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> %100 Çevrimdışı çalışır</span>
+            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Sıfır banka hesabı bağlantısı</span>
+            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Aylık abonelik yok</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Hero Phone Screenshot Container -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="w-full max-w-[300px] sm:max-w-[330px] flex items-center justify-center">
+          <img width="1410" height="2968" fetchpriority="high" decoding="async" src="../../assets/expense-sheet/screen-main-en.webp" 
+               alt="Expense Sheet Ana Uygulama Ekranı" 
+               class="w-full h-auto drop-shadow-2xl select-none"
+               onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-6 text-center rounded-2xl border border-slate-800 bg-brand-card space-y-2\'><div class=\'text-brand-amber font-bold text-sm\'>Expense Sheet Main Screen</div><p class=\'text-xs text-slate-400\'>Screenshot placeholder:<br><code class=\'text-slate-300 font-mono text-[11px]\'>assets/expense-sheet/screen-main-en.png</code></p></div>'">
+        </div>
+      </div>
+
+    </section>
+
+    <!-- BEFORE / AFTER / FINANCIAL DISCIPLINE -->
+    <section id="why" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">İnsanlar Bütçe Uygulamalarından Neden Vazgeçiyor?</h2>
+        <p class="text-sm text-slate-400">Kişisel bütçe tutma alışkanlığının yarım kalmasının en büyük nedeni aşırı karmaşık yazılımlar ve banka erişimiyle ilgili gizlilik endişeleridir.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Typical Complicated App -->
+        <div class="rounded-xl bg-[#0a0f1d] border border-red-900/40 p-6 space-y-4">
+          <div class="flex items-center gap-2 text-red-400 font-bold text-base">
+            <span>✕</span> Hantal ve karmaşık alternatifler:
+          </div>
+          <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+            <li class="flex items-start gap-2">
+              <span class="text-red-400 font-bold shrink-0">•</span>
+              <span><strong>Yavaş kayıt süreci:</strong> küçük bir kahve harcamasını girmek için bile 4 menü, alt hesaplar, etiketler ve alıcılar arasında gezinmek gerekir.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-red-400 font-bold shrink-0">•</span>
+              <span><strong>Tekrarlayan abonelik duvarları:</strong> temel kategori grafiklerini veya yerel dışa aktarma özelliğini açmak için bile aylık $5–10 ücret talep edilir.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-red-400 font-bold shrink-0">•</span>
+              <span><strong>Veri gizliliği riskleri:</strong> internet bankacılığı bilgilerini istemek ve tüm işlem geçmişini uzak sunuculara aktarmak.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Expense Sheet Way -->
+        <div class="rounded-xl bg-[#0a0f1d] border border-emerald-500/40 p-6 space-y-4">
+          <div class="flex items-center gap-2 text-brand-emerald font-bold text-base">
+            <span>✓</span> Expense Sheet yaklaşımı:
+          </div>
+          <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+            <li class="flex items-start gap-2">
+              <span class="text-brand-emerald font-bold shrink-0">•</span>
+              <span><strong>5 saniyede kayıt:</strong> ekle düğmesine dokunun, tutarı doğrudan tuş takımında hesaplayın, kategoriyi seçin — tek dokunuşla tamam.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-brand-emerald font-bold shrink-0">•</span>
+              <span><strong>Dürüst fiyatlandırma:</strong> temel bütçe yönetimi tamamen ücretsizdir. İsteğe bağlı tek seferlik ömür boyu Premium seçeneği, tekrarlayan ücretler olmadan sınırsız hesap açar.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-brand-emerald font-bold shrink-0">•</span>
+              <span><strong>Tam gizlilik:</strong> banka hesabı bağlantısı veya bulut takibi yoktur. Kayıtlarınız yalnızca kendi cihazınızda kalır.</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CORE FEATURES GRID -->
+    <section class="space-y-10">
+      <div class="border-b border-brand-border pb-4">
+        <span class="text-xs font-bold text-brand-amber uppercase tracking-wider">Özellikler</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">İçiniz Rahat Olsun Diye İhtiyacınız Olan Her Şey</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Card 1 -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+            ⚡
+          </div>
+          <h3 class="text-base font-bold text-white">Hızlı Kayıt ve Dahili Hesap Makinesi</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Tuş takımının üzerinde yer alan dahili hesap makinesiyle tek dokunuşlu hızlı işlem paneli. Zihinden hesap yapmadan toplamları anında bulun.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+            📊
+          </div>
+          <h3 class="text-base font-bold text-white">Dönem Karşılaştırmaları ve Analizler</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Gün, hafta, ay veya yıl bazında önceki dönemle otomatik yüzdelik karşılaştırma içeren (ör. geçen aya göre +%12) ayrıntılı kategori dökümleri.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+            🏷️
+          </div>
+          <h3 class="text-base font-bold text-white">Çoklu Hesaplar ve Para Birimleri</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Kartları, nakit parayı, birikimleri ve kripto varlıkları istediğiniz para biriminde yönetin. Otomatik kur hafızası ve ayrı toplam bakiye seçenekleriyle hesaplar arası transfer yapın.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+            📴
+          </div>
+          <h3 class="text-base font-bold text-white">%100 Çevrimdışı Çalışma</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            İnternet olmadan her yerde harcama kaydedin: uçak yolculuklarında, yurt dışı dolaşımdayken veya bodrum kattaki mağazalarda.
+          </p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+            💾
+          </div>
+          <h3 class="text-base font-bold text-white">CSV Dışa Aktarma ve Tam Veritabanı Yedekleme</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            İşlem defterinizi Excel veya Google E-Tablolar için temiz CSV formatında dışa aktarın; yeni bir telefona geri yüklemek için doğrulanmış çevrimdışı veritabanı yedekleri oluşturun.
+          </p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+            🔒
+          </div>
+          <h3 class="text-base font-bold text-white">Kaydırma Hareketleri ve %100 Gizlilik</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Tekrarlayan kayıtları çoğaltmak için sağa, titreşimli geri bildirimle silmek için sola kaydırın. Bakiyeleriniz ve işlemleriniz telefonunuzdan asla dışarı çıkmaz.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SCREENSHOTS SHOWCASE -->
+    <section class="space-y-6">
+      <div class="text-center max-w-xl mx-auto space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Hızlı Kayıt İçin Tasarlanmış Sade Arayüz</h2>
+        <p class="text-xs sm:text-sm text-slate-400">Göz yormayan koyu tema, okunaklı rakamlar ve ayırt edici kategori renkleri.</p>
+      </div>
+
+      <div class="mobile-screenshot-carousel grid grid-cols-1 sm:grid-cols-3 gap-8 pt-4 items-start">
+        
+        <!-- Screen 1 -->
+        <div class="space-y-3 text-center flex flex-col items-center">
+          <div class="w-full max-w-[300px] flex items-center justify-center">
+            <img width="1410" height="2968" fetchpriority="high" decoding="async" src="../../assets/expense-sheet/screen-main-en.webp" 
+                 alt="Bakiye ve hızlı kayıt ekranı" 
+                 class="w-full h-auto drop-shadow-xl select-none"
+                 onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-6 text-xs text-slate-400 rounded-xl border border-slate-800 bg-brand-card\'>screen-main-en.png<br><span class=\'text-[10px] text-slate-500\'>Balance &amp; transaction feed</span></div>'">
+          </div>
+          <p class="text-xs font-semibold text-slate-300">Bakiye ve İşlem Akışı</p>
+        </div>
+
+        <!-- Screen 2 -->
+        <div class="space-y-3 text-center flex flex-col items-center">
+          <div class="w-full max-w-[300px] flex items-center justify-center">
+            <img width="1410" height="2968" loading="lazy" decoding="async" src="../../assets/expense-sheet/screen-analytics-en.webp" 
+                 alt="Kategori analizi ekranı" 
+                 class="w-full h-auto drop-shadow-xl select-none"
+                 onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-6 text-xs text-slate-400 rounded-xl border border-slate-800 bg-brand-card\'>screen-analytics-en.png<br><span class=\'text-[10px] text-slate-500\'>Category charts</span></div>'">
+          </div>
+          <p class="text-xs font-semibold text-slate-300">Analizler ve Dönem Karşılaştırması</p>
+        </div>
+
+        <!-- Screen 3 -->
+        <div class="space-y-3 text-center flex flex-col items-center">
+          <div class="w-full max-w-[300px] flex items-center justify-center">
+            <img width="1410" height="2968" loading="lazy" decoding="async" src="../../assets/expense-sheet/screen-export-en.webp" 
+                 alt="Ayarlar ve yerel yedekleme ekranı" 
+                 class="w-full h-auto drop-shadow-xl select-none"
+                 onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-6 text-xs text-slate-400 rounded-xl border border-slate-800 bg-brand-card\'>screen-export-en.png<br><span class=\'text-[10px] text-slate-500\'>Categories &amp; backup</span></div>'">
+          </div>
+          <p class="text-xs font-semibold text-slate-300">Hesaplar ve Veri Yönetimi</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="space-y-6 max-w-3xl mx-auto">
+      <h2 class="text-2xl font-extrabold text-white text-center">Sıkça Sorulan Sorular</h2>
+
+      <div class="space-y-3 text-xs sm:text-sm">
+        
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Uygulama neden bankalarla otomatik bağlantı kurmuyor?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Banka senkronizasyonu, hassas hesap bilgilerinin veya banka API'lerinin üçüncü taraf aracı kurumlarla paylaşılmasını gerektirir ve bu da doğal güvenlik açıkları yaratır. Ayrıca otomatik takip, kişileri harcama farkındalığından uzaklaştırır. 5 saniyelik manuel kayıt, banka bilgilerinizi riske atmadan bilinçli bütçe yönetimi sağlar.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Expense Sheet internet bağlantısı gerektirir mi?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Hayır. Expense Sheet katı bir Yerel Öncelikli (Local-First) mimariyle geliştirilmiştir. Tüm kayıtlar cihaz içi veritabanında saklanır; seyahat ederken veya şebekenin çekmediği alanlarda sorunsuz takip yapmanızı sağlar.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Kayıtlarımı yeni bir telefona nasıl aktarabilirim?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Ayarlar ekranında Yedekleme ve CSV Dışa Aktarma işlevleri bulunur. Tam veritabanı yedeğini (.db) telefonunuzun depolama alanına aktarabilir ve yeni cihazınızda “Veritabanını geri yükle” seçeneğine dokunabilirsiniz; ayrıca Excel analizi için CSV tablosu dışa aktarabilirsiniz.
+          </p>
+        </div>
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Abonelik ücreti var mı?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Abonelik yoktur. Temel gider takip uygulaması ücretsizdir. İsteğe bağlı tek seferlik ömür boyu satın alma (ExpenseSheet Premium) reklamları kaldırır ve sınırsız hesap, kategori ve yedekleme özelliklerini sonsuza dek açar.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA BANNER -->
+    <section class="rounded-2xl bg-gradient-to-b from-[#131d31] to-brand-card border border-brand-amber/40 p-8 sm:p-10 text-center space-y-5">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Günlük Harcamalarınızın Kontrolünü Elinize Alın</h2>
+      <p class="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">
+        Expense Sheet'i ücretsiz indirin ve aboneliksiz, bilinçli bütçe tutma alışkanlığını bugün kazanın.
+      </p>
+      <div>
+        <a href="https://play.google.com/store/apps/details?id=com.apps.fomichov.m.ExpenseSheet" 
+           target="_blank" rel="noopener noreferrer"
+           class="js-gp-link inline-flex items-center gap-2.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-sm sm:text-base px-8 py-3.5 rounded-xl shadow-lg transition active:scale-95">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+          Google Play'den İndir
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-brand-border bg-[#0a0f1d] py-8 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="text-center sm:text-left space-y-1">
+        <p class="font-bold text-white">Expense Sheet • Geliştirici: Maksym Fomichov</p>
+        <p>Destek: <a href="mailto:fomichov.developer@gmail.com?subject=Question%20about%20Expense%20Sheet" class="text-brand-amber hover:underline">fomichov.developer@gmail.com</a></p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 text-xs">
+        <a href="../../legal/privacy-policy-en.html#expense-sheet" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Gizlilik Politikası</a>
+        <span>•</span>
+        <a href="../" class="hover:text-brand-blue transition">Tüm Uygulamalar →</a>
+      </div>
+    </div>
+  </footer>
+
+  
+  <!-- Sticky Mobile Bottom CTA Bar (Visible on phones <640px) -->
+  <div class="mobile-sticky-cta" role="region" aria-label="Hızlı yükleme çubuğu">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <img src="../../assets/icons/expense-sheet.webp" alt="Expense Sheet" width="40" height="40" class="w-9 h-9 rounded-lg border border-slate-700 bg-slate-900 object-cover shrink-0">
+      <div class="truncate">
+        <div class="font-bold text-xs text-white truncate">Expense Sheet</div>
+        <div class="text-[10px] text-slate-400 truncate">5 Sn Kayıt • Sıfır Banka Senkronizasyonu</div>
+      </div>
+    </div>
+    <a href="https://play.google.com/store/apps/details?id=com.apps.fomichov.m.ExpenseSheet" target="_blank" rel="noopener noreferrer"
+       class="js-gp-link inline-flex items-center gap-1.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow-md shrink-0 transition active:scale-95">
+      <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+      <span>Ücretsiz Yükle</span>
+    </a>
+  </div>
+</body>
+</html>

@@ -268,6 +268,72 @@
         unreachable: "Z tymi prowizjami tej marży nie da się osiągnąć.",
         invalid: "Sprawdź wpisane wartości."
       }
+    },
+    tr: {
+      "locale": "tr-TR",
+      "vatDefault": "20",
+      "fields": {
+        "cost": "Maliyet",
+        "price": "Satış fiyatı",
+        "margin": "Kar marjı",
+        "markup": "Kar oranı",
+        "profit": "Kar"
+      },
+      "hints": {
+        "cost": "birim başına ödediğiniz",
+        "price": "sattığınız fiyat",
+        "margin": "fiyatın %'si",
+        "markup": "maliyet üzerine %",
+        "profit": "birim başına kazanç"
+      },
+      "vat": "KDV",
+      "vatNone": "KDV yok",
+      "vatIncluded": "Fiyata dahil",
+      "vatOnTop": "Üzerine eklenir",
+      "vatRate": "Oran, %",
+      "hintTwo": "Herhangi iki değeri girin — geri kalanı anında hesaplanır.",
+      "hintOne": "Bir değer daha girin.",
+      "entered": "girildi",
+      "calculated": "hesaplandı",
+      "clear": "Temizle",
+      "profitUnit": "Birim başına kar",
+      "lossUnit": "Birim başına zarar",
+      "statMargin": "Kar marjı",
+      "statMarkup": "Kar oranı",
+      "statDiscount": "Zararsız maks. indirim",
+      "noDiscount": "zaten zararda",
+      "rowCost": "Maliyet",
+      "rowNet": "KDV hariç fiyat",
+      "rowVat": "KDV",
+      "rowCustomer": "Müşterinin ödediği",
+      "discTitle": "İndirim yaparsanız ne olur?",
+      "discCols": [
+        "İndirim",
+        "Yeni fiyat",
+        "Kar",
+        "Marj"
+      ],
+      "discNote": "Uygulama %0'dan %100'e kadar tam tabloyu, başabaş grafiğini ve pazaryeri komisyonları ile vergiler sonrası net karı gösterir.",
+      "mkTitle": "Pazaryeri komisyonları",
+      "fee": "Komisyon, %",
+      "fixed": "Sabit ücret / sipariş",
+      "ship": "Kargo gideriniz / sipariş",
+      "feeVatNote": "KDV mükellefi değil: {m} komisyonlarına %{v} KDV ekler, aşağıya dahil edilmiştir.",
+      "rowFee": "Pazaryeri komisyonu",
+      "rowFeeVat": "Komisyon KDV'si",
+      "rowFixed": "Sabit ücret",
+      "rowShip": "Kargo",
+      "discNoteMarket": "Tablodaki kardan {m} komisyonları düşülmüştür. Uygulama gelir vergilerini, %0'dan %100'e kadar tüm indirimleri ve diğer pazaryerleriyle karşılaştırmayı ekler.",
+      "errors": {
+        "need": "Tek başına marj ve kar oranı yeterli değildir — maliyeti veya satış fiyatını ekleyin.",
+        "margin100": "Maliyeti biliyorken kar marjı %100'ün altında olmalıdır.",
+        "markupLow": "Kar elde etmek için kar oranı %0'ın üzerinde olmalıdır.",
+        "negCost": "Bu değerlerle maliyet negatif çıkar.",
+        "badPrice": "Bu değerlerle satış fiyatı sıfır veya negatif çıkar.",
+        "fees": "Komisyonlar tüm satış fiyatını tüketiyor. Komisyonu düşürün veya fiyatı artırın.",
+        "unreachable": "Bu komisyon oranlarıyla hedeflenen marja ulaşılamaz.",
+        "invalid": "Girilen değerleri kontrol edin."
+      }
     }
   };
 

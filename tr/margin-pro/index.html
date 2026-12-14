@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Kar Marjı Hesaplama — Net Kar Oranı | Margin Pro</title>
+  <meta name="description" content="Ücretsiz online kar marjı hesaplama: maliyet, satış fiyatı, marj, kar oranı veya kardan herhangi 2 değeri girin, KDV dahil/hariç anında hesaplayın.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#111827">
+  <meta name="author" content="Maksym Fomichov">
+
+  <!-- Canonical & Bidirectional Hreflang -->
+  <link rel="canonical" href="https://fomichovapps.com/tr/margin-pro/">
+  <link rel="alternate" hreflang="en" href="https://fomichovapps.com/en/margin-pro/">
+  <link rel="alternate" hreflang="uk" href="https://fomichovapps.com/uk/margin-pro/">
+  <link rel="alternate" hreflang="es" href="https://fomichovapps.com/es/margin-pro/">
+  <link rel="alternate" hreflang="de" href="https://fomichovapps.com/de/margin-pro/">
+  <link rel="alternate" hreflang="fr" href="https://fomichovapps.com/fr/margin-pro/">
+  <link rel="alternate" hreflang="pt" href="https://fomichovapps.com/pt/margin-pro/">
+  <link rel="alternate" hreflang="pl" href="https://fomichovapps.com/pl/margin-pro/">
+  <link rel="alternate" hreflang="tr" href="https://fomichovapps.com/tr/margin-pro/">
+  <link rel="alternate" hreflang="x-default" href="https://fomichovapps.com/en/margin-pro/">
+  <link rel="manifest" href="../../manifest.webmanifest">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../../assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/margin-pro.png">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maksym Fomichov Apps">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:title" content="Ücretsiz Kar Marjı ve Fiyat Artış Oranı Hesaplama — Margin Pro">
+  <meta property="og:description" content="Ücretsiz online kar marjı hesaplama: maliyet, satış fiyatı, marj, kar oranı veya kardan herhangi 2 değeri girin, KDV dahil/hariç anında hesaplayın.">
+  <meta property="og:url" content="https://fomichovapps.com/tr/margin-pro/">
+  <meta property="og:image" content="https://fomichovapps.com/assets/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Ücretsiz Kar Marjı ve Fiyat Artış Oranı Hesaplama — Margin Pro">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ücretsiz Kar Marjı ve Fiyat Artış Oranı Hesaplama — Margin Pro">
+  <meta name="twitter:description" content="Ücretsiz online kar marjı hesaplama: maliyet, satış fiyatı, marj, kar oranı veya kardan herhangi 2 değeri girin, KDV dahil/hariç anında hesaplayın.">
+  <meta name="twitter:image" content="https://fomichovapps.com/assets/cover.jpg">
+
+  <!-- Schema.org JSON-LD (@graph: Person, BreadcrumbList, WebApplication, SoftwareApplication, FAQPage) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://fomichovapps.com/#developer",
+      "name": "Maksym Fomichov",
+      "jobTitle": "Android Geliştirici ve Yazılım Mühendisi",
+      "email": "fomichov.developer@gmail.com",
+      "url": "https://fomichovapps.com/tr/",
+      "sameAs": [
+        "https://play.google.com/store/apps/dev?id=5082361350201276993"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Maksym Fomichov Apps",
+          "item": "https://fomichovapps.com/tr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Margin Pro: Kar Marjı Hesaplayıcı",
+          "item": "https://fomichovapps.com/tr/margin-pro/"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://fomichovapps.com/tr/margin-pro/#calculator",
+      "name": "Çevrimiçi Kar Marjı ve Fiyat Artış Oranı Hesaplayıcı",
+      "url": "https://fomichovapps.com/tr/margin-pro/#calculator",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (web browser)",
+      "inLanguage": "tr",
+      "isAccessibleForFree": true,
+      "description": "Maliyet, satış fiyatı, kar marjı, kar oranı veya kardan herhangi ikisini girin; hesaplayıcı KDV dahil veya hariç geri kalanını bulur ve zarar etmeden yapabileceğiniz maksimum indirimi gösterir.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://fomichovapps.com/#developer"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://fomichovapps.com/tr/margin-pro/#app",
+      "name": "Margin Pro: Kar Marjı Hesaplayıcı",
+      "operatingSystem": "Android",
+      "applicationCategory": "BusinessApplication",
+      "inLanguage": [
+        "en",
+        "uk",
+        "de",
+        "es",
+        "es-419",
+        "pt",
+        "fr",
+        "id",
+        "hi",
+        "ja",
+        "zh",
+        "ar",
+        "ko",
+        "fa",
+        "ru"
+      ],
+      "url": "https://fomichovapps.com/tr/margin-pro/",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.defun.checkmargins",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.defun.checkmargins",
+      "image": "https://fomichovapps.com/assets/icons/margin-pro.png",
+      "screenshot": [
+        "https://fomichovapps.com/assets/margin-pro/screen-main-en.png",
+        "https://fomichovapps.com/assets/margin-pro/screen-chart-en.png",
+        "https://fomichovapps.com/assets/margin-pro/screen-history-en.png",
+        "https://fomichovapps.com/assets/margin-pro/screen-settings-en.png"
+      ],
+      "description": "Margin Pro satıcılar için kar marjı ve kar oranı hesaplayıcısıdır: 5 değerden herhangi 2'si, Etsy, Amazon, eBay ve yerel pazaryeri komisyonları, 60+ ülke için KDV ve vergiler, indirim tablosu, başabaş grafiği ve pazaryeri karşılaştırması.",
+      "featureList": [
+        "Dahili pazaryeri komisyonları",
+        "60+ ülke için KDV ve vergi hesaplama",
+        "İndirim tablosu ve başabaş grafiği",
+        "Pazaryerlerini karşılaştırın",
+        "Parti satışlar, kargo ve kendi şablonlarınız",
+        "Hesaplama geçmişi, 15 dil, koyu tema"
+      ],
+      "softwareVersion": "3.3.0",
+      "author": {
+        "@id": "https://fomichovapps.com/#developer"
+      },
+      "publisher": {
+        "@id": "https://fomichovapps.com/#developer"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://play.google.com/store/apps/details?id=com.defun.checkmargins"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fomichovapps.com/tr/margin-pro/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Kar marjı ile maliyet üzerine kar oranı (markup) arasındaki fark nedir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kar marjı, karın satış fiyatındaki payıdır: kar ÷ satış fiyatı. Kar oranı (markup) ise karın maliyete oranıdır: kar ÷ maliyet. 80'e alıp 100'e satmak %20 kar marjı ancak %25 kar oranı sağlar. Kar marjı her zaman %100'ün altındadır; kar oranı ise sınırsız olabilir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Maliyet ve kar marjından satış fiyatı nasıl hesaplanır?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Maliyeti (1 − kar marjı) değerine bölün. 70 maliyet ve %30 kar marjı için: 70 ÷ 0,7 = 100. Yukarıdaki hesaplayıcıya maliyeti ve kar marjını girdiğinizde satış fiyatı anında görünür."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kar marjı KDV dahil mi yoksa KDV hariç mi hesaplanır?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "KDV hariç hesaplanır. KDV devlete ödendiği için kar marjı ve kar oranı KDV hariç fiyat üzerinden bulunur. Fiyatınıza KDV zaten dahilse “Fiyata dahil” seçeneğini, ödeme adımında ekleniyorsa “Üzerine eklenir” seçeneğini kullanın."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Zarar etmeden yapılabilecek maksimum indirim oranı nedir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Karın sıfıra düştüğü indirim oranıdır. Komisyon ve vergiler hariç tutulduğunda bu oran kar marjınıza eşittir: %20 kar marjıyla en fazla %20 indirim yapabilirsiniz. Pazaryeri komisyonları ve vergiler eklendiğinde bu oran düşer; Margin Pro uygulaması kesin oranı gösterir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Margin Pro Etsy, Amazon ve eBay komisyonlarını hesaplar mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. Uygulamada Etsy, Amazon, eBay ve birçok ülkedeki yerel pazaryerleri için sipariş başı sabit ücretler ve KDV mükellefi olmayan satıcılar için komisyon KDV'si dahil hazır ayarlar bulunur. Ayrıca kendi komisyon oranınızı da girebilirsiniz."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ücretsiz mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Çevrimiçi hesaplayıcı kayıt gerektirmeden ücretsizdir. Margin Pro uygulaması reklamlı olarak ücretsizdir; Pro tek seferlik satın alımla reklamları kaldırır, pazaryeri karşılaştırması ve geçmiş yedekleme özelliklerini ekler."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+
+  <link rel="stylesheet" href="../../assets/css/comfort-theme.css">
+  <script src="../../assets/js/site-core.js"></script>
+  <link rel="stylesheet" href="../../assets/css/margin-calc.css">
+  <script src="../../assets/js/margin-calc.js" defer></script>
+  <link rel="stylesheet" href="../../assets/css/tailwind.css">
+</head>
+<body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
+
+  <!-- Navigation -->
+  <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+
+      <div class="flex items-center gap-3">
+        <a href="../" class="text-xs font-semibold text-slate-400 hover:text-white transition flex items-center gap-1.5 mr-2">
+          ← <span class="hidden sm:inline">Tüm Uygulamalar</span>
+        </a>
+        <div class="h-4 w-px bg-slate-800 hidden sm:block"></div>
+        <a href="./" class="flex items-center gap-2.5">
+          <img width="512" height="512" src="../../assets/icons/margin-pro.webp" alt="Margin Pro"
+               class="w-8 h-8 rounded-lg border border-slate-700 bg-slate-900 object-cover">
+          <span class="font-extrabold text-base tracking-tight text-white">Margin <span class="text-brand-amber">Pro</span></span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="https://play.google.com/store/apps/details?id=com.defun.checkmargins&hl=en" target="_blank" rel="noopener noreferrer"
+           class="js-gp-link hidden sm:inline-flex items-center gap-2 bg-brand-amber hover:bg-brand-amberHover text-black text-xs font-black px-4 py-2 rounded-lg transition active:scale-95 shadow-md shrink-0">
+          <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+          <span>Google Play'den Yükle</span>
+        </a>
+
+        <!-- Eye-Comfort Theme Switcher -->
+        <button type="button" class="theme-toggle-btn js-theme-toggle" aria-label="Temayı değiştir"></button>
+
+        <!-- Lang Switcher -->
+        <details class="mp-lang"><summary aria-label="Dil">🌐 TR ▾</summary><ul><li><a href="../../en/margin-pro/" hreflang="en" lang="en">English</a></li><li><a href="../../uk/margin-pro/" hreflang="uk" lang="uk">Українська</a></li><li><a href="../../es/margin-pro/" hreflang="es" lang="es">Español</a></li><li><a href="../../pt/margin-pro/" hreflang="pt" lang="pt">Português</a></li><li><a href="../../de/margin-pro/" hreflang="de" lang="de">Deutsch</a></li><li><a href="../../fr/margin-pro/" hreflang="fr" lang="fr">Français</a></li><li><a href="../../pl/margin-pro/" hreflang="pl" lang="pl">Polski</a></li><li><span class="is-current">Türkçe</span></li></ul></details>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20 flex-grow w-full space-y-16">
+
+    <!-- HERO -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
+          Ücretsiz çevrimiçi hesaplayıcı + Android uygulaması
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Kar marjı hesaplayıcı: <br>
+          <span class="text-brand-amber">herhangi 2 sayıdan satış fiyatı, marj ve kar oranı.</span>
+        </h1>
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+          Maliyetinizi biliyor ve %30 kar marjı mı hedefliyorsunuz? Satış fiyatını ve kar oranını mı biliyorsunuz? Herhangi iki değeri girin; KDV dahil veya hariç geri kalanını anında görün. Etsy, Amazon ve eBay komisyonları ile vergiler için ücretsiz Margin Pro uygulamasını kullanın.
+        </p>
+        <div class="space-y-4 pt-2">
+          <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+            <a href="#calculator"
+               class="inline-flex items-center justify-center gap-2.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-sm sm:text-base px-7 py-3.5 rounded-xl shadow-lg transition active:scale-95">
+              Çevrimiçi hesapla ↓
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.defun.checkmargins&hl=en" target="_blank" rel="noopener noreferrer"
+               class="js-gp-link inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-brand-card hover:bg-brand-border text-white text-sm font-bold border border-brand-border transition">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+              Uygulamayı indir
+            </a>
+          </div>
+          <div class="flex flex-wrap gap-3 justify-center lg:justify-start text-xs font-semibold text-slate-400">
+            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Kayıt gerekmez</span><span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> KDV dahil veya hariç</span><span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Uygulamayla aynı formüller</span>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="w-full max-w-[300px] sm:max-w-[330px] flex items-center justify-center">
+          <img width="1410" height="2968" fetchpriority="high" decoding="async" src="../../assets/margin-pro/screen-main-en.webp"
+               alt="Margin Pro uygulaması: kar, marj ve kar oranı hesaplayıcı" class="w-full h-auto drop-shadow-2xl select-none">
+        </div>
+      </div>
+    </section>
+
+    <!-- ONLINE MARGIN CALCULATOR -->
+    <section id="calculator" class="mc-calc" aria-labelledby="calculator-title">
+      <h2 id="calculator-title" class="mc-title">Kar marjı ve maliyet üzerine kar oranı hesaplama</h2>
+      <p class="mc-sub">Herhangi iki alanı doldurun: maliyet, satış fiyatı, kar marjı, kar oranı veya net kar. Diğer üçü anında hesaplanır. Marj ve kar oranı KDV hariç fiyat üzerinden hesaplanır.</p>
+      <div class="mc-app" data-margin-calc>
+        <noscript><p>Hesaplayıcıyı kullanmak için JavaScript’i açın veya ücretsiz Margin Pro uygulamasını yükleyin.</p></noscript>
+      </div>
+      <div class="mc-cta">
+        <p>Etsy, Amazon veya eBay'de satış mı yapıyorsunuz? Uygulama pazaryeri komisyonlarını, kargo giderini ve vergileri düşerek elinize gerçekten ne kalacağını gösterir.</p>
+        <a href="https://play.google.com/store/apps/details?id=com.defun.checkmargins&hl=en" target="_blank" rel="noopener noreferrer" class="js-gp-link mc-cta-btn">Uygulamada komisyon dahil hesapla</a>
+      </div>
+    </section>
+
+    <!-- MARGIN VS MARKUP -->
+    <section id="formulas" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-6">
+      <div class="max-w-3xl space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Kar marjı ve kar oranı (markup) farkı: formüller ve örnekler</h2>
+        <p class="text-sm text-slate-400">Her ikisi de karı yüzde olarak gösterir ancak farklı tabanlar kullanır. Bu ikisini birbirine karıştırmak en yaygın fiyatlandırma hatasıdır.</p>
+      </div>
+      <div class="mp-explain">
+        <h3 class="mp-explain-h">Formüller</h3>
+        <div class="mp-fgrid">
+          <div class="mp-fcard"><div class="mp-fterm">Kar</div><div class="mp-fexpr">= Satış Fiyatı − Maliyet</div></div>
+          <div class="mp-fcard"><div class="mp-fterm">Margin</div><div class="mp-fexpr">= Kar ÷ Satış Fiyatı × %100</div></div>
+          <div class="mp-fcard"><div class="mp-fterm">Kar Oranı (Markup)</div><div class="mp-fexpr">= Kar ÷ Maliyet × %100</div></div>
+        </div>
+        <div class="mp-xgrid">
+          <div class="mp-xcard mp-prose">
+            <h3>Örnek</h3>
+            <p>Bir ürünü <strong>80</strong> fiyata alıp <strong>100</strong>fiyata satıyorsunuz. Kar 20'dir. Kar marjı 20 ÷ 100 = <strong>20%</strong>, maliyet üzerine kar oranı ise 20 ÷ 80 = <strong>25%</strong>olur. Aynı işlem, iki farklı yüzde.</p>
+          </div>
+          <div class="mp-xcard mp-prose">
+            <h3>Maliyet ve hedeflenen marjdan satış fiyatı bulma</h3>
+            <code class="mp-formula">Satış Fiyatı = Maliyet ÷ (1 − Kar Marjı)</code>
+        <p>70 maliyet üzerinden %30 kar marjı için: 70 ÷ 0,7 = <strong>100</strong>olur. Maliyete %30 eklemek (70 × 1,3 = 91) yalnızca %23 kar marjı sağlar.</p>
+          </div>
+          <div class="mp-xcard mp-prose">
+            <h3>Kar oranından kar marjına çevirme</h3>
+            <table class="mp-table"><thead><tr><th>Kar Oranı (Markup)</th><th>Margin</th></tr></thead><tbody>
+          <tr><td>25%</td><td>20%</td></tr><tr><td>33.3%</td><td>25%</td></tr><tr><td>50%</td><td>33.3%</td></tr>
+          <tr><td>100%</td><td>50%</td></tr><tr><td>200%</td><td>66.7%</td></tr></tbody></table>
+          </div>
+          <div class="mp-xcard mp-prose">
+            <h3>KDV</h3>
+            <p>KDV sizin kazancınız olmadığı için kar marjı ve kar oranı KDV hariç fiyat üzerinden hesaplanır. %20 KDV dahil 120 fiyatlı bir satışta net cironuz 120 ÷ 1,2 = 100'dür.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT THE APP ADDS -->
+    <section class="space-y-10">
+      <div class="border-b border-brand-border pb-4">
+        <span class="text-xs font-bold text-brand-amber uppercase tracking-wider">Margin Pro uygulamasında</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Ücretsiz uygulama neler ekler?</h2>
+        <p class="text-sm text-slate-400 mt-2 max-w-3xl">Çevrimiçi hesaplayıcı temel ihtiyaçları karşılar. Android için Margin Pro ise müşterinin ödediği tutar ile cebinize giren net kazanç arasındaki her kalemi hesaplar.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🏪</div>
+          <h3 class="text-base font-bold text-white">Dahili pazaryeri komisyonları</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Etsy, Amazon ve eBay hazır şablonlarının yanı sıra yerel ve küresel pazaryerleri: Walmart, TikTok Shop, Amazon.co.uk, Amazon.de, Kaufland, Cdiscount, Allegro, Meesho, Mercado Libre, Mercado Livre, Shopee, Prom, Rozetka, OLX ve daha fazlası. Sipariş başı sabit hizmet bedeli ve komisyon KDV'si dahildir.</p>
+        </div>
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🧾</div>
+          <h3 class="text-base font-bold text-white">60+ ülke için KDV ve vergi hesaplama</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Ülkeniz otomatik algılanır. Fiyata dahil veya hariç KDV, GST ya da satış vergisi, ciro veya kar üzerinden vergi hesaplama ve 11 ülke için detaylı vergi rejimleri.</p>
+        </div>
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🏷️</div>
+          <h3 class="text-base font-bold text-white">İndirim tablosu ve başabaş grafiği</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">%0'dan %100'e kadar her indirim oranında yeni fiyat, kar ve marjı görün. Grafik, karın sıfıra düştüğü noktayı gösterir. Bir indirim seçip yeni satış fiyatı olarak atayın.</p>
+        </div>
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">⚖️</div>
+          <h3 class="text-base font-bold text-white">Pazaryerlerini karşılaştırın</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">3.3 sürümünde yeni: Pazarlar sekmesi aynı ürünün her pazaryerindeki net karını yan yana gösterir. Pro sürümde tam karşılaştırma veya kısa bir video izledikten sonra 24 saat ücretsiz.</p>
+        </div>
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📦</div>
+          <h3 class="text-base font-bold text-white">Parti satışlar, kargo ve kendi şablonlarınız</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Sipariş başına adet, kargo ve paketleme giderlerini girerek tüm partinin toplam karını tek satırda görün. Kendi komisyon ve vergi şablonlarınızdan 20 adede kadar kaydedin.</p>
+        </div>
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📑</div>
+          <h3 class="text-base font-bold text-white">Hesaplama geçmişi, 15 dil, koyu tema</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Her hesaplama kaydedilir ve aranabilir. Pro sürüm geçmişinizi dosyaya yedekler ve yeni telefonda geri yüklemenizi sağlar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEB vs APP -->
+    <section class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-4">
+      <h2 class="text-2xl font-extrabold text-white">Çevrimiçi hesaplayıcı mı, uygulama mı?</h2>
+      <div class="overflow-x-auto">
+        <table class="mp-table">
+          <thead><tr><th></th><th>Burada çevrimiçi</th><th>Margin Pro uygulaması</th></tr></thead>
+          <tbody>
+            <tr><td>5 değerden herhangi 2'si</td><td><span class="mp-free">✓</span></td><td><span class="mp-free">✓</span></td></tr>
+            <tr><td>KDV dahil veya hariç</td><td><span class="mp-free">✓</span></td><td><span class="mp-free">✓</span></td></tr>
+            <tr><td>Etsy, Amazon, eBay ve yerel pazaryeri komisyonları</td><td>—</td><td><span class="mp-free">✓</span></td></tr>
+            <tr><td>60+ ülke için ciro veya kar üzerinden vergiler</td><td>—</td><td><span class="mp-free">✓</span></td></tr>
+            <tr><td>İndirimler</td><td>4 adım</td><td>%0–100 + grafik</td></tr>
+            <tr><td>Pazaryerlerini karşılaştırın</td><td>—</td><td><span class="mp-pro">Pro</span> veya 24 saat ücretsiz</td></tr>
+            <tr><td>Adet, kargo, paketleme</td><td>—</td><td><span class="mp-free">✓</span></td></tr>
+            <tr><td>Geçmiş ve özel şablonlar</td><td>—</td><td><span class="mp-free">✓</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-slate-400">Margin Pro reklamlı olarak ücretsizdir. Pro tek seferlik satın alımdır: reklamları kaldırır, tam pazaryeri karşılaştırması ile geçmiş yedekleme/geri yükleme sunar. Vergi ve komisyon oranları yaklaşıktır; pazaryerinizin güncel koşullarını kontrol edin.</p>
+    </section>
+
+    <!-- SCREENSHOTS -->
+    <section class="space-y-6">
+      <div class="text-center max-w-xl mx-auto space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Margin Pro telefonunuzda</h2>
+      </div>
+      <div class="mobile-screenshot-carousel grid grid-cols-1 sm:grid-cols-3 gap-8 pt-4 items-start">
+        <div class="space-y-3 text-center flex flex-col items-center">
+          <div class="w-full max-w-[300px] flex items-center justify-center">
+            <img width="1410" height="2968" loading="lazy" decoding="async" src="../../assets/margin-pro/screen-chart-en.webp" alt="Başabaş grafiği" class="w-full h-auto drop-shadow-xl select-none">
+          </div>
+          <p class="text-xs font-semibold text-slate-300">Başabaş grafiği</p>
+        </div>
+        <div class="space-y-3 text-center flex flex-col items-center">
+          <div class="w-full max-w-[300px] flex items-center justify-center">
+            <img width="1410" height="2968" loading="lazy" decoding="async" src="../../assets/margin-pro/screen-history-en.webp" alt="Hesaplama geçmişi" class="w-full h-auto drop-shadow-xl select-none">
+          </div>
+          <p class="text-xs font-semibold text-slate-300">Hesaplama geçmişi</p>
+        </div>
+        <div class="space-y-3 text-center flex flex-col items-center">
+          <div class="w-full max-w-[300px] flex items-center justify-center">
+            <img width="1410" height="2968" loading="lazy" decoding="async" src="../../assets/margin-pro/screen-settings-en.webp" alt="Dil, vergi ülkesi ve Pro" class="w-full h-auto drop-shadow-xl select-none">
+          </div>
+          <p class="text-xs font-semibold text-slate-300">Dil, vergi ülkesi ve Pro</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARKETPLACE CALCULATORS -->
+    <section id="marketplaces" class="space-y-4">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-white">Pazaryerleri için komisyon hesaplayıcılar</h2>
+      <p class="text-sm text-slate-400">Her pazaryerinin komisyon oranları ve para birimiyle önceden ayarlanmış aynı hesaplayıcı.</p>
+      <ul class="mk-related">
+          <li><a href="../../en/margin-pro/amazon-fee-calculator/">Amazon komisyon hesaplayıcı (ABD) <span>%15 satış komisyonu</span></a></li>
+          <li><a href="../../en/margin-pro/ebay-fee-calculator/">eBay komisyon hesaplayıcı (ABD) <span>%13,6 + sipariş başı $0,40</span></a></li>
+          <li><a href="../../en/margin-pro/etsy-fee-calculator/">Etsy komisyon hesaplayıcı (ABD) <span>6.5% + 3% + $0.25</span></a></li>
+          <li><a href="../../en/margin-pro/walmart-fee-calculator/">Walmart komisyon hesaplayıcı (ABD) <span>%15 satış komisyonu</span></a></li>
+          <li><a href="../../en/margin-pro/tiktok-shop-fee-calculator/">TikTok Shop komisyon hesaplayıcı (ABD) <span>%6 satış komisyonu</span></a></li>
+          <li><a href="../../en/margin-pro/amazon-uk-fee-calculator/">Amazon komisyon hesaplayıcı (İngiltere) <span>%15 satış komisyonu</span></a></li>
+          <li><a href="../../en/margin-pro/ebay-uk-fee-calculator/">eBay komisyon hesaplayıcı (İngiltere) <span>12.9% + 0.35% + £0.40</span></a></li>
+          <li><a href="../../en/margin-pro/etsy-uk-fee-calculator/">Etsy komisyon hesaplayıcı (İngiltere) <span>10.98% + £0.20</span></a></li>
+          <li><a href="../../en/margin-pro/meesho-profit-calculator/">Meesho kar hesaplayıcı (Hindistan) <span>%0 komisyon</span></a></li>
+          <li><a href="../../pl/margin-pro/kalkulator-prowizji-allegro/" hreflang="pl-PL" lang="pl-PL">Allegro komisyon hesaplayıcı <span>komisyon genellikle %8–10</span></a></li>
+      </ul>
+    </section>
+
+    <!-- FAQ -->
+    <section class="space-y-6 max-w-3xl mx-auto">
+      <h2 class="text-2xl font-extrabold text-white text-center">Sıkça sorulan sorular</h2>
+      <div class="space-y-3 text-xs sm:text-sm">
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Kar marjı ile maliyet üzerine kar oranı (markup) arasındaki fark nedir?</h3>
+          <p class="text-slate-300 leading-relaxed"><strong>Margin</strong> karın satış fiyatına oranıdır: kar ÷ satış fiyatı. <strong>Kar Oranı (Markup)</strong> karın maliyete oranıdır: kar ÷ maliyet. 80'e alıp 100'e satmak %20 kar marjı, ancak %25 kar oranı (markup) demektir. Kar marjı her zaman %100'ün altındadır; kar oranı ise herhangi bir değer alabilir.</p>
+        </div>
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Maliyet ve kar marjından satış fiyatı nasıl hesaplanır?</h3>
+          <p class="text-slate-300 leading-relaxed">Maliyeti (1 − kar marjı) değerine bölün. 70 maliyet ve %30 kar marjı için: 70 ÷ 0,7 = 100. Yukarıdaki hesaplayıcıya maliyeti ve kar marjını girdiğinizde satış fiyatı anında görünür.</p>
+        </div>
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Kar marjı KDV dahil mi yoksa KDV hariç mi hesaplanır?</h3>
+          <p class="text-slate-300 leading-relaxed">KDV hariç hesaplanır. KDV devlete ödendiği için kar marjı ve kar oranı KDV hariç fiyat üzerinden bulunur. Fiyatınıza KDV zaten dahilse “Fiyata dahil” seçeneğini, ödeme adımında ekleniyorsa “Üzerine eklenir” seçeneğini kullanın.</p>
+        </div>
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Zarar etmeden yapılabilecek maksimum indirim oranı nedir?</h3>
+          <p class="text-slate-300 leading-relaxed">Karın sıfıra düştüğü indirim oranıdır. Komisyon ve vergiler hariç tutulduğunda bu oran kar marjınıza eşittir: %20 kar marjıyla en fazla %20 indirim yapabilirsiniz. Pazaryeri komisyonları ve vergiler eklendiğinde bu oran düşer; Margin Pro uygulaması kesin oranı gösterir.</p>
+        </div>
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Margin Pro Etsy, Amazon ve eBay komisyonlarını hesaplar mı?</h3>
+          <p class="text-slate-300 leading-relaxed">Evet. Uygulamada Etsy, Amazon, eBay ve birçok ülkedeki yerel pazaryerleri için sipariş başı sabit ücretler ve KDV mükellefi olmayan satıcılar için komisyon KDV'si dahil hazır ayarlar bulunur. Ayrıca kendi komisyon oranınızı da girebilirsiniz.</p>
+        </div>
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Ücretsiz mi?</h3>
+          <p class="text-slate-300 leading-relaxed">Çevrimiçi hesaplayıcı kayıt gerektirmeden ücretsizdir. Margin Pro uygulaması reklamlı olarak ücretsizdir; Pro tek seferlik satın alımla reklamları kaldırır, pazaryeri karşılaştırması ve geçmiş yedekleme özelliklerini ekler.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <section class="rounded-2xl bg-gradient-to-b from-[#131d31] to-brand-card border border-brand-amber/40 p-8 sm:p-10 text-center space-y-5">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Komisyonlar dahil gerçek net karınızı hesaplayın</h2>
+      <p class="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">Margin Pro'yu yükleyin; fiyat belirlemeden veya indirim yapmadan önce Etsy, Amazon veya eBay komisyonları, kargo ve vergilerden sonra elinize ne kaldığını görün.</p>
+      <div>
+        <a href="https://play.google.com/store/apps/details?id=com.defun.checkmargins&hl=en" target="_blank" rel="noopener noreferrer"
+           class="js-gp-link inline-flex items-center gap-2.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-sm sm:text-base px-8 py-3.5 rounded-xl shadow-lg transition active:scale-95">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+          Google Play'den ücretsiz indirin
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-brand-border bg-[#0a0f1d] py-8 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="text-center sm:text-left space-y-1">
+        <p class="font-bold text-white">Margin Pro • Geliştirici: Maksym Fomichov</p>
+        <p>Destek: <a href="mailto:fomichov.developer@gmail.com?subject=Margin%20Pro%20Feedback" class="text-brand-amber hover:underline">fomichov.developer@gmail.com</a></p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 text-xs">
+        <a href="../../legal/privacy-policy-en.html#margin-pro" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Gizlilik Politikası</a>
+        <span>•</span>
+        <a href="../" class="hover:text-brand-blue transition">Tüm Uygulamalar →</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Bottom CTA Bar (Visible on phones <640px) -->
+  <div class="mobile-sticky-cta" role="region" aria-label="Hızlı yükleme çubuğu">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <img src="../../assets/icons/margin-pro.webp" alt="Margin Pro" width="40" height="40" class="w-9 h-9 rounded-lg border border-slate-700 bg-slate-900 object-cover shrink-0">
+      <div class="truncate">
+        <div class="font-bold text-xs text-white truncate">Margin Pro</div>
+        <div class="text-[10px] text-slate-400 truncate">Komisyon dahil kar marjı hesaplayıcı</div>
+      </div>
+    </div>
+    <a href="https://play.google.com/store/apps/details?id=com.defun.checkmargins&hl=en" target="_blank" rel="noopener noreferrer"
+       class="js-gp-link inline-flex items-center gap-1.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow-md shrink-0 transition active:scale-95">
+      <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+      <span>Ücretsiz Yükle</span>
+    </a>
+  </div>
+</body>
+</html>
