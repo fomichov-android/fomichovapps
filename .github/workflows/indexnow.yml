@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
       - name: Wait for GitHub Pages to publish
         run: sleep 120
       - name: Send changed URLs
@@ -25,7 +25,7 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             FILES=$(grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>https:\/\/fomichovapps.com\///')
           else
-            FILES=$(git diff --name-only HEAD~1 HEAD -- '*.html' | grep -v -E '^(keruy/|404\.html|[a-z-]+\.html|(en|uk)/mover-erp/[a-z-]+\.html)' || true)
+            FILES=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- '*.html' | grep -v -E '^(keruy/|404\.html|[a-z-]+\.html|(en|uk)/mover-erp/[a-z-]+\.html)' || true)
           fi
           URLS=$(for f in $FILES; do f=${f%index.html}; echo "\"https://$HOST/$f\""; done | paste -sd, -)
           if [ -z "$URLS" ]; then echo "Nothing to send"; exit 0; fi
