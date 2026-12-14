@@ -125,6 +125,7 @@
       "@type": "FAQPage",
       "@id": "https://fomichovapps.com/uk/price-comparator/#faq",
       "mainEntity": [
+        {"@type": "Question", "name": "Як вирахувати ціну за кг?", "acceptedAnswer": {"@type": "Answer", "text": "Поділіть ціну на вагу в грамах і помножте на 1000. Наприклад, 38 грн за 870 г: 38 ÷ 870 × 1000 = 43,68 грн за 1 кг. Для рідин так само: ціна ÷ мілілітри × 1000 = ціна за 1 л."}},
         {
           "@type": "Question",
           "name": "Чому не скористатися стандартним калькулятором телефону?",
@@ -282,6 +283,23 @@
       <div class="pc-cta">
         <p>У магазині безкоштовний додаток рахує так само без інтернету, зберігає порівняння і пам'ятає ціни за магазинами.</p>
         <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.compareprice" target="_blank" rel="noopener noreferrer" class="js-gp-link pc-cta-btn">Встановити додаток</a>
+      </div>
+    </section>
+
+    <!-- HOW TO CALCULATE (formula) -->
+    <section id="how-to-calculate" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10">
+      <div class="max-w-3xl mx-auto space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Як порахувати ціну за 1 кг: формула і приклад</h2>
+        <p class="text-sm text-slate-300 leading-relaxed">Поділіть ціну на вагу в грамах і помножте на 1000. Так само для рідин: ціна ÷ мілілітри × 1000 дає ціну за 1 літр.</p>
+        <div class="rounded-xl bg-[#0a0f1d] border border-brand-border p-6">
+          <p class="font-mono font-bold text-white text-sm sm:text-base">Ціна за 1 кг = ціна ÷ вага в грамах × 1000</p>
+        </div>
+        <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>Пачка 870 г за 38 грн:</strong> 38 ÷ 870 × 1000 = 43,68 грн за 1 кг. Пачка 1 кг за 41 грн дешевша на 2,68 грн за кілограм.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>Пляшка 750 мл за 29 грн:</strong> 29 ÷ 750 × 1000 = 38,67 грн за 1 л.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>Упаковка 10 шт за 85 грн:</strong> 85 ÷ 10 = 8,50 грн за 1 шт.</span></li>
+        </ul>
+        <p class="text-sm text-slate-400">Калькулятор вище робить це сам для 2–5 товарів одразу і підсвічує найвигідніший.</p>
       </div>
     </section>
 
@@ -469,6 +487,13 @@
       <div class="space-y-3 text-xs sm:text-sm">
         
 <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Як вирахувати ціну за кг?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Поділіть ціну на вагу в грамах і помножте на 1000. Наприклад, 38 грн за 870 г: 38 ÷ 870 × 1000 = 43,68 грн за 1 кг. Для рідин так само: ціна ÷ мілілітри × 1000 = ціна за 1 л.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
           <h3 class="font-bold text-white text-sm sm:text-base">Чому не скористатися стандартним калькулятором телефону?</h3>
           <p class="text-slate-300 leading-relaxed">
             Звичайний калькулятор змушує ділити ціну на грами, множити на 1000, тримати числа в голові та окремо рахувати різницю у відсотках. У «Порівнянні цін» клавіатура готова до вводу одразу при запуску: вбивайте ціну та кількість у звичних грамах чи мілілітрах — додаток сам переведе все до вартості за 1 кг або 1 л і чітко покаже лідера.
