@@ -150,7 +150,7 @@ body.f-school,body.f-school .btn,body.f-school textarea{font-family:"Comic Sans 
   <button class="rb" id="b-set0" aria-label="settings">⚙️</button>
   <div style="text-align:center"><span class="kick" data-t="ГРА ГЛІБЧИКА">ГРА ГЛІБЧИКА</span><h1 data-th="Керуй<br>державою!">Керуй<br>державою!</h1></div>
   <div class="row" id="hello"></div>
-  <div class="col"><button class="btn" id="b-start" data-t="СТАРТ">СТАРТ</button><button class="btn white" id="b-tasks0" data-t="ЗАВДАННЯ">ЗАВДАННЯ</button><button class="btn blue chat-open" data-t="💬 ПИТАННЯ ТА ІДЕЇ">💬 ПИТАННЯ ТА ІДЕЇ<i class="dot" hidden></i></button></div>
+  <div class="col"><button class="btn" id="b-start" data-t="СТАРТ">СТАРТ</button><button class="btn white" id="b-tasks0" data-t="ЗАВДАННЯ">ЗАВДАННЯ</button><button class="btn white" id="b-games0" data-t="📂 МОЇ ІГРИ">📂 МОЇ ІГРИ</button><button class="btn blue chat-open" data-t="💬 ПИТАННЯ ТА ІДЕЇ">💬 ПИТАННЯ ТА ІДЕЇ<i class="dot" hidden></i></button></div>
 </div>
 
 <div class="screen" id="s-pick">
@@ -236,25 +236,37 @@ const SET = Object.assign({sound:1, vib:1, font:"n", lang:"uk"}, (()=>{ try{ ret
 function saveSet(){ try{ localStorage.setItem("kd_set", JSON.stringify(SET)); }catch(e){} }
 /* T("український текст {0}", значення) — переклад; словник EN нижче */
 function T(s, ...a){ let r = (SET.lang==="en" && EN[s]) || s; a.forEach((v,i)=>{ r = r.split("{"+i+"}").join(v); }); return r; }
-const EN = {"Етап 2!": "Stage 2!", "Ти пройшов етап 1! Тепер на карті є міста: Берлін, Гамбург, Мюнхен, Франкфурт і Дортмунд.": "You finished stage 1! Now there are cities on the map: Berlin, Hamburg, Munich, Frankfurt and Dortmund.", "Нові будівлі: ферма, пекарня, лісорубка, меблева фабрика і завод кольорового скла.": "New buildings: farm, bakery, lumber camp, furniture factory and coloured glass factory.", "Людям у містах потрібен хліб. Побудуй у місті маркет і привези туди хліб вантажівкою. Ситі й веселі люди — місто росте!": "People in the cities need bread. Build a market in a city and bring bread there by truck. Full and happy people make the city grow!", "Вперед!": "Let's go!", "Дякую! {0} більше не голодує! Нагорода {1}.": "Thank you! {0} is not hungry any more! Reward {1}.", "Дякую! Тепер у нас світло! Нагорода {0}.": "Thank you! Now we have light! Reward {0}.", "Мені погано… {0} так і залишився голодним.": "I feel bad… {0} stayed hungry.", "Мені погано… Люди так і сиділи без світла.": "I feel bad… People sat without light.", "Привезти {0} хліба в {1}": "Bring {0} bread to {1}", "Продати {0} лампи або ліхтарики": "Sell {0} lamps or torches", "{0} голодує! Привези хліб!": "{0} is hungry! Bring bread!", "Нема світла! Продай {0} лампи або ліхтарики!": "No light! Sell {0} lamps or torches!", "{0} просить!": "{0} asks for help!", "Німеччина просить!": "Germany asks for help!", "Я голодую! Людям нема що їсти.": "I am hungry! People have nothing to eat.", "Нема світла! Люди сидять у темряві.": "No light! People sit in the dark.", "за 2 дні.": "within 2 days.", "Зроблено: {0} з {1}. Нагорода: {2}.": "Done: {0} of {1}. Reward: {2}.", "Спершу побудуй там маркет — туди можна привозити хліб.": "First build a market there, so bread can be delivered.", "Допоможу!": "I will help!", "Зірочка! Завдання виконано: {0}": "A star! Task done: {0}", ". Нагорода {0}!": ". Reward {0}!", "Етап {0}": "Stage {0}", "є": "have", "ЩО ПОБУДУВАТИ?": "WHAT TO BUILD?", "будується {0} с": "builds in {0} s", "Будується: {0}": "Building: {0}", "ТОВАРИ": "GOODS", "зараз робимо × {0}": "making now × {0}", "треба:": "needs:", "з землі": "from the ground", "с": "s", "СТАРТ": "START", "НА СКЛАДІ": "IN STORAGE", "Поки порожньо": "Empty for now", "ціна {0} за штуку": "price {0} each", "Везти": "Deliver", "Продати": "Sell", "Вантажівка в дорозі…": "The truck is on the road…", "Знести будівлю (+{0})": "Demolish building (+{0})", "МІСТО": "CITY", "Заснувати місто {0}": "Found the city of {0}", "Нове місто на 200 людей": "A new city for 200 people", "Людей: {0}": "People: {0}", "Місто росте, коли люди ситі й веселі": "The city grows when people are full and happy", "Настрій: {0}%": "Mood: {0}%", "Хліба в місті: {0}": "Bread in the city: {0}", "Щохвилини люди з'їдають {0}": "People eat {0} every minute", "Маркет": "Market", "Сюди вантажівка привозить товари, а люди купують їх дорожче": "The truck brings goods here, and people pay more for them", "Маркет працює": "The market is open", "Привози вантажівкою хліб, лампи, стільці, кольорове скло — люди платять на 50% більше": "Bring bread, lamps, chairs and coloured glass by truck: people pay 50% more", "Маркет у місті {0} купив: {1} × {2}. Отримано {3}!": "The market in {0} bought: {1} × {2}. You got {3}!", "Будуємо: {0}. Зачекай {1} секунд.": "Building: {0}. Wait {1} seconds.", "Мені погано! Не вистачає: {0}. Привези вантажівкою.": "I feel bad! Missing: {0}. Bring it by truck.", "Працюємо! {0} × {1}": "Working! {0} × {1}", "Продано: {0} × {1}. Отримано {2}!": "Sold: {0} × {1}. You got {2}!", "Світло повертається! Продано {0} з {1}.": "The light is coming back! Sold {0} of {1}.", "Знести: {0}?": "Demolish: {0}?", "Будівля зникне разом з усім, що лежить на складі. Ти отримаєш назад {0} — половину ціни.": "The building will disappear with everything in its storage. You get back {0}, half the price.", "Ні": "No", "Так, знести": "Yes, demolish", "У місті {0} відкрився маркет! Привези сюди товари.": "A market opened in {0}! Bring goods here.", "Засновано нове місто: {0}!": "A new city is founded: {0}!", "Куди везти: {0}?": "Where to take: {0}?", "Маркет · {0}": "Market · {0}", "люди заплатять {0}": "people will pay {0}", "їхати {0} с": "drive {0} s", "Сюди": "Here", "Вантажівка везе {0} × {1}.": "The truck is carrying {0} × {1}.", "Бум! {0} знесено. Тепер тут можна будувати знову.": "Boom! {0} demolished. You can build here again.", "Нова гра! Почни з кар'єра.": "New game! Start with a quarry.", "Завдання": "Tasks", "скоро": "soon", "етап {0}": "stage {0}", "Прохання:": "Request:", "Почати нову гру": "Start a new game", "Увімк.": "On", "Вимк.": "Off", "Налаштування": "Settings", "Звук": "Sound", "Вібрація": "Vibration", "на цьому пристрої немає": "not on this device", "Шрифт": "Font", "Звичайний": "Normal", "Великий": "Big", "Шкільний": "School", "Мова": "Language", "Міста, люди, маркет": "Cities, people, market", "Німеччина і лампа": "Germany and the lamp", "Інші мови з'являться пізніше": "More languages will come later", "{0}: людям нема що їсти! Привези хліб.": "{0}: people have nothing to eat! Bring bread.", "{0} готовий! Натисни на нього.": "{0} is ready! Tap it.", "Готово: {0} × {1}!": "Done: {0} × {1}!", "Вантажівка привезла {0} × {1}.": "The truck brought {0} × {1}.", "Привіт! Продовжуємо керувати Німеччиною.": "Hi! Let's keep ruling Germany.", "Привіт! Я Німеччина. У нас 500 €. Натисни на область і побудуй кар'єр.": "Hi! I am Germany. We have 500 €. Tap a region and build a quarry.", "Ой, хтось іде…": "Oh, someone is coming…", "Привіт, Глібе!": "Hi, Gleb!", "{0} каже привіт!": "{0} says hi!", "Ура!": "Hooray!", "Ми — твої друзі-країни! Натискай на нас.": "We are your country friends! Tap us.", "Мені погано…": "I feel bad…", "не крути мене!": "don't spin me!", "Вже краще!": "Better now!", "Ха-ха, лоскотно!": "Ha-ha, that tickles!", "гроші: євро": "money: euro", "🔑 конструктор": "🔑 constructor", "🔑 КЛЮЧ КОНСТРУКТОРА Є": "🔑 I HAVE THE CONSTRUCTOR KEY", "🔑 Я КОНСТРУКТОР": "🔑 I AM THE CONSTRUCTOR", "Ключ конструктора! Тепер можна дивитися всі країни.": "Constructor key! Now you can look at all the countries.", "{0} відкриється пізніше. Поки що грай за Німеччину!": "{0} opens later. For now, play as Germany!", "Столиця": "Capital", "Гроші": "Money", "Чим славиться": "Famous for", "🔑 Режим конструктора: карта і заводи цієї країни ще будуються (етап 3). Поки грати можна за Німеччину.": "🔑 Constructor mode: this country's map and factories are still being built (stage 3). For now you can play as Germany.", "Німеччина каже: Hallo! Привіт!": "Germany says: Hallo! Hi!", "ГЛІБ": "GLEB", "Тут ще порожньо. Напиши перше повідомлення!": "Nothing here yet. Write the first message!", "Немає зв'язку з інтернетом. Спробуй пізніше.": "No internet connection. Try later.", "Надіслано! Claude відповість увечері.": "Sent! Claude will answer in the evening.", "Не вдалося надіслати. Перевір інтернет і натисни ▶ ще раз.": "Could not send. Check the internet and press ▶ again.", "ГРА ГЛІБЧИКА": "GLEB'S GAME", "Країни-кульки чекають на тебе!": "The country balls are waiting for you!", "👋 ПОКЛИКАТИ КРАЇНИ": "👋 CALL THE COUNTRIES", "ДАЛІ ▶": "NEXT ▶", "ПРОПУСТИТИ ⏭": "SKIP ⏭", "Керуй<br>державою!": "Rule<br>the country!", "ЗАВДАННЯ": "TASKS", "💬 ПИТАННЯ ТА ІДЕЇ": "💬 QUESTIONS AND IDEAS", "Вибери країну": "Choose a country", "Натисни на кульку": "Tap a ball", "ПОЧАТИ": "BEGIN", "Натисни на область": "Tap a region", "💬 Ідеї": "💬 Ideas", "⭐ ЗАВДАННЯ": "⭐ TASKS", "💬 Питання та ідеї": "💬 Questions and ideas", "Пиши сюди все про гру: ідеї, питання, що зламалося. Claude читає і відповідає раз на день, увечері.": "Write here anything about the game: ideas, questions, what broke. Claude reads it and answers once a day, in the evening.", "Напиши тут…": "Write here…", "пісок": "sand", "гравій": "gravel", "мідь": "copper", "скло": "glass", "дріт": "wire", "лампа": "lamp", "ліхтарик": "torch", "пшениця": "wheat", "хліб": "bread", "дерево": "wood", "стілець": "chair", "кольорове скло": "coloured glass", "Кар'єр": "Quarry", "Шахта міді": "Copper mine", "Завод скла": "Glass factory", "Завод дроту": "Wire factory", "Завод ламп": "Lamp factory", "Ферма": "Farm", "Пекарня": "Bakery", "Лісорубка": "Lumber camp", "Меблева фабрика": "Furniture factory", "Завод кольорового скла": "Coloured glass factory", "Вибрати державу": "Choose a country", "Побудувати кар'єр": "Build a quarry", "Зробити перше скло": "Make the first glass", "Зробити першу лампу": "Make the first lamp", "Продати лампу": "Sell a lamp", "Розбудувати державу: 5 будівель": "Grow the country: 5 buildings", "Заробити 800 €": "Earn 800 €", "Побудувати маркет у місті": "Build a market in a city", "Спекти перший хліб": "Bake the first bread", "Привезти хліб у місто": "Bring bread to a city", "Зробити кольорове скло": "Make coloured glass", "Місто на 1000 людей": "A city of 1000 people", "Союз": "Alliance", "Війна": "War", "Нове місто": "New city", "Баден-Вюртемберг": "Baden-Württemberg", "Баварія": "Bavaria", "Берлін": "Berlin", "Бранденбург": "Brandenburg", "Бремен": "Bremen", "Гамбург": "Hamburg", "Гессен": "Hesse", "Нижня Саксонія": "Lower Saxony", "Мекленбург": "Mecklenburg", "Північний Рейн-Вестфалія": "North Rhine-Westphalia", "Рейнланд-Пфальц": "Rhineland-Palatinate", "Саар": "Saarland", "Саксонія": "Saxony", "Саксонія-Ангальт": "Saxony-Anhalt", "Шлезвіг-Гольштейн": "Schleswig-Holstein", "Тюрингія": "Thuringia", "Мюнхен": "Munich", "Франкфурт": "Frankfurt", "Дортмунд": "Dortmund", "Штутгарт": "Stuttgart", "Ганновер": "Hanover", "Дрезден": "Dresden", "Ерфурт": "Erfurt", "Магдебург": "Magdeburg", "Кіль": "Kiel", "Шверін": "Schwerin", "Потсдам": "Potsdam", "Майнц": "Mainz", "Саарбрюккен": "Saarbrücken", "Німеччина": "Germany", "Італія": "Italy", "Франція": "France", "Австрія": "Austria", "Швейцарія": "Switzerland", "Я Італія. У мене синя кепка!": "I am Italy. I have a blue cap!", "Я Німеччина. Бачиш мій шолом?": "I am Germany. See my helmet?", "Я Франція. Бачиш мій берет?": "I am France. See my beret?", "Я Австрія. У мене корона!": "I am Austria. I have a crown!", "Я Швейцарія. У мене роги!": "I am Switzerland. I have horns!", "Я люблю піцу і макарони!": "I love pizza and pasta!", "Давай дружити!": "Let's be friends!", "Будуймо заводи!": "Let's build factories!", "Я твоя країна! Керуй мною!": "I am your country! Rule me!", "Зробимо лампи і ліхтарики!": "Let's make lamps and torches!", "У мене є Ейфелева вежа!": "I have the Eiffel Tower!", "Давай торгувати!": "Let's trade!", "Я маленька, але гарна!": "I am small but pretty!", "У мене високі гори і сир!": "I have high mountains and cheese!", "Я дружу з усіма!": "I am friends with everyone!", "ліра (до євро)": "lira (before the euro)", "Рим": "Rome", "піца, машини, мода": "pizza, cars, fashion", "франк (до євро)": "franc (before the euro)", "Париж": "Paris", "літаки, сир, вино": "planes, cheese, wine", "шилінг (до євро)": "schilling (before the euro)", "Відень": "Vienna", "гори, музика, ліс": "mountains, music, forests", "швейцарський франк — досі, євро там немає": "Swiss franc: still today, no euro there", "Берн": "Bern", "годинники, сир, шоколад": "watches, cheese, chocolate"};
+const EN = {"Етап 2!": "Stage 2!", "Ти пройшов етап 1! Тепер на карті є міста: Берлін, Гамбург, Мюнхен, Франкфурт і Дортмунд.": "You finished stage 1! Now there are cities on the map: Berlin, Hamburg, Munich, Frankfurt and Dortmund.", "Нові будівлі: ферма, пекарня, лісорубка, меблева фабрика і завод кольорового скла.": "New buildings: farm, bakery, lumber camp, furniture factory and coloured glass factory.", "Людям у містах потрібен хліб. Побудуй у місті маркет і привези туди хліб вантажівкою. Ситі й веселі люди — місто росте!": "People in the cities need bread. Build a market in a city and bring bread there by truck. Full and happy people make the city grow!", "Вперед!": "Let's go!", "Дякую! {0} більше не голодує! Нагорода {1}.": "Thank you! {0} is not hungry any more! Reward {1}.", "Дякую! Тепер у нас світло! Нагорода {0}.": "Thank you! Now we have light! Reward {0}.", "Мені погано… {0} так і залишився голодним.": "I feel bad… {0} stayed hungry.", "Мені погано… Люди так і сиділи без світла.": "I feel bad… People sat without light.", "Привезти {0} хліба в {1}": "Bring {0} bread to {1}", "Продати {0} лампи або ліхтарики": "Sell {0} lamps or torches", "{0} голодує! Привези хліб!": "{0} is hungry! Bring bread!", "Нема світла! Продай {0} лампи або ліхтарики!": "No light! Sell {0} lamps or torches!", "{0} просить!": "{0} asks for help!", "Німеччина просить!": "Germany asks for help!", "Я голодую! Людям нема що їсти.": "I am hungry! People have nothing to eat.", "Нема світла! Люди сидять у темряві.": "No light! People sit in the dark.", "за 2 дні.": "within 2 days.", "Зроблено: {0} з {1}. Нагорода: {2}.": "Done: {0} of {1}. Reward: {2}.", "Спершу побудуй там маркет — туди можна привозити хліб.": "First build a market there, so bread can be delivered.", "Допоможу!": "I will help!", "Зірочка! Завдання виконано: {0}": "A star! Task done: {0}", ". Нагорода {0}!": ". Reward {0}!", "Етап {0}": "Stage {0}", "є": "have", "ЩО ПОБУДУВАТИ?": "WHAT TO BUILD?", "будується {0} с": "builds in {0} s", "Будується: {0}": "Building: {0}", "ТОВАРИ": "GOODS", "зараз робимо × {0}": "making now × {0}", "треба:": "needs:", "з землі": "from the ground", "с": "s", "СТАРТ": "START", "НА СКЛАДІ": "IN STORAGE", "Поки порожньо": "Empty for now", "ціна {0} за штуку": "price {0} each", "Везти": "Deliver", "Продати": "Sell", "Вантажівка в дорозі…": "The truck is on the road…", "Знести будівлю (+{0})": "Demolish building (+{0})", "МІСТО": "CITY", "Заснувати місто {0}": "Found the city of {0}", "Нове місто на 200 людей": "A new city for 200 people", "Людей: {0}": "People: {0}", "Місто росте, коли люди ситі й веселі": "The city grows when people are full and happy", "Настрій: {0}%": "Mood: {0}%", "Хліба в місті: {0}": "Bread in the city: {0}", "Щохвилини люди з'їдають {0}": "People eat {0} every minute", "Маркет": "Market", "Сюди вантажівка привозить товари, а люди купують їх дорожче": "The truck brings goods here, and people pay more for them", "Маркет працює": "The market is open", "Привози вантажівкою хліб, лампи, стільці, кольорове скло — люди платять на 50% більше": "Bring bread, lamps, chairs and coloured glass by truck: people pay 50% more", "Маркет у місті {0} купив: {1} × {2}. Отримано {3}!": "The market in {0} bought: {1} × {2}. You got {3}!", "Будуємо: {0}. Зачекай {1} секунд.": "Building: {0}. Wait {1} seconds.", "Мені погано! Не вистачає: {0}. Привези вантажівкою.": "I feel bad! Missing: {0}. Bring it by truck.", "Працюємо! {0} × {1}": "Working! {0} × {1}", "Продано: {0} × {1}. Отримано {2}!": "Sold: {0} × {1}. You got {2}!", "Світло повертається! Продано {0} з {1}.": "The light is coming back! Sold {0} of {1}.", "Знести: {0}?": "Demolish: {0}?", "Будівля зникне разом з усім, що лежить на складі. Ти отримаєш назад {0} — половину ціни.": "The building will disappear with everything in its storage. You get back {0}, half the price.", "Ні": "No", "Так, знести": "Yes, demolish", "У місті {0} відкрився маркет! Привези сюди товари.": "A market opened in {0}! Bring goods here.", "Засновано нове місто: {0}!": "A new city is founded: {0}!", "Куди везти: {0}?": "Where to take: {0}?", "Маркет · {0}": "Market · {0}", "люди заплатять {0}": "people will pay {0}", "їхати {0} с": "drive {0} s", "Сюди": "Here", "Вантажівка везе {0} × {1}.": "The truck is carrying {0} × {1}.", "Бум! {0} знесено. Тепер тут можна будувати знову.": "Boom! {0} demolished. You can build here again.", "Нова гра! Почни з кар'єра.": "New game! Start with a quarry.", "Завдання": "Tasks", "скоро": "soon", "етап {0}": "stage {0}", "Прохання:": "Request:", "Почати нову гру": "Start a new game", "Увімк.": "On", "Вимк.": "Off", "Налаштування": "Settings", "Звук": "Sound", "Вібрація": "Vibration", "на цьому пристрої немає": "not on this device", "Шрифт": "Font", "Звичайний": "Normal", "Великий": "Big", "Шкільний": "School", "Мова": "Language", "Міста, люди, маркет": "Cities, people, market", "Німеччина і лампа": "Germany and the lamp", "Інші мови з'являться пізніше": "More languages will come later", "{0}: людям нема що їсти! Привези хліб.": "{0}: people have nothing to eat! Bring bread.", "{0} готовий! Натисни на нього.": "{0} is ready! Tap it.", "Готово: {0} × {1}!": "Done: {0} × {1}!", "Вантажівка привезла {0} × {1}.": "The truck brought {0} × {1}.", "Привіт! Продовжуємо керувати Німеччиною.": "Hi! Let's keep ruling Germany.", "Привіт! Я Німеччина. У нас 500 €. Натисни на область і побудуй кар'єр.": "Hi! I am Germany. We have 500 €. Tap a region and build a quarry.", "Ой, хтось іде…": "Oh, someone is coming…", "Привіт, Глібе!": "Hi, Gleb!", "{0} каже привіт!": "{0} says hi!", "Ура!": "Hooray!", "Ми — твої друзі-країни! Натискай на нас.": "We are your country friends! Tap us.", "Мені погано…": "I feel bad…", "не крути мене!": "don't spin me!", "Вже краще!": "Better now!", "Ха-ха, лоскотно!": "Ha-ha, that tickles!", "гроші: євро": "money: euro", "🔑 конструктор": "🔑 constructor", "🔑 КЛЮЧ КОНСТРУКТОРА Є": "🔑 I HAVE THE CONSTRUCTOR KEY", "🔑 Я КОНСТРУКТОР": "🔑 I AM THE CONSTRUCTOR", "Ключ конструктора! Тепер можна дивитися всі країни.": "Constructor key! Now you can look at all the countries.", "{0} відкриється пізніше. Поки що грай за Німеччину!": "{0} opens later. For now, play as Germany!", "Столиця": "Capital", "Гроші": "Money", "Чим славиться": "Famous for", "🔑 Режим конструктора: карта і заводи цієї країни ще будуються (етап 3). Поки грати можна за Німеччину.": "🔑 Constructor mode: this country's map and factories are still being built (stage 3). For now you can play as Germany.", "Німеччина каже: Hallo! Привіт!": "Germany says: Hallo! Hi!", "ГЛІБ": "GLEB", "Тут ще порожньо. Напиши перше повідомлення!": "Nothing here yet. Write the first message!", "Немає зв'язку з інтернетом. Спробуй пізніше.": "No internet connection. Try later.", "Надіслано! Claude відповість увечері.": "Sent! Claude will answer in the evening.", "Не вдалося надіслати. Перевір інтернет і натисни ▶ ще раз.": "Could not send. Check the internet and press ▶ again.", "ГРА ГЛІБЧИКА": "GLEB'S GAME", "Країни-кульки чекають на тебе!": "The country balls are waiting for you!", "👋 ПОКЛИКАТИ КРАЇНИ": "👋 CALL THE COUNTRIES", "ДАЛІ ▶": "NEXT ▶", "ПРОПУСТИТИ ⏭": "SKIP ⏭", "Керуй<br>державою!": "Rule<br>the country!", "ЗАВДАННЯ": "TASKS", "💬 ПИТАННЯ ТА ІДЕЇ": "💬 QUESTIONS AND IDEAS", "Вибери країну": "Choose a country", "Натисни на кульку": "Tap a ball", "ПОЧАТИ": "BEGIN", "Натисни на область": "Tap a region", "💬 Ідеї": "💬 Ideas", "⭐ ЗАВДАННЯ": "⭐ TASKS", "💬 Питання та ідеї": "💬 Questions and ideas", "Пиши сюди все про гру: ідеї, питання, що зламалося. Claude читає і відповідає раз на день, увечері.": "Write here anything about the game: ideas, questions, what broke. Claude reads it and answers once a day, in the evening.", "Напиши тут…": "Write here…", "пісок": "sand", "гравій": "gravel", "мідь": "copper", "скло": "glass", "дріт": "wire", "лампа": "lamp", "ліхтарик": "torch", "пшениця": "wheat", "хліб": "bread", "дерево": "wood", "стілець": "chair", "кольорове скло": "coloured glass", "Кар'єр": "Quarry", "Шахта міді": "Copper mine", "Завод скла": "Glass factory", "Завод дроту": "Wire factory", "Завод ламп": "Lamp factory", "Ферма": "Farm", "Пекарня": "Bakery", "Лісорубка": "Lumber camp", "Меблева фабрика": "Furniture factory", "Завод кольорового скла": "Coloured glass factory", "Вибрати державу": "Choose a country", "Побудувати кар'єр": "Build a quarry", "Зробити перше скло": "Make the first glass", "Зробити першу лампу": "Make the first lamp", "Продати лампу": "Sell a lamp", "Розбудувати державу: 5 будівель": "Grow the country: 5 buildings", "Заробити 800 €": "Earn 800 €", "Побудувати маркет у місті": "Build a market in a city", "Спекти перший хліб": "Bake the first bread", "Привезти хліб у місто": "Bring bread to a city", "Зробити кольорове скло": "Make coloured glass", "Місто на 1000 людей": "A city of 1000 people", "Союз": "Alliance", "Війна": "War", "Нове місто": "New city", "Баден-Вюртемберг": "Baden-Württemberg", "Баварія": "Bavaria", "Берлін": "Berlin", "Бранденбург": "Brandenburg", "Бремен": "Bremen", "Гамбург": "Hamburg", "Гессен": "Hesse", "Нижня Саксонія": "Lower Saxony", "Мекленбург": "Mecklenburg", "Північний Рейн-Вестфалія": "North Rhine-Westphalia", "Рейнланд-Пфальц": "Rhineland-Palatinate", "Саар": "Saarland", "Саксонія": "Saxony", "Саксонія-Ангальт": "Saxony-Anhalt", "Шлезвіг-Гольштейн": "Schleswig-Holstein", "Тюрингія": "Thuringia", "Мюнхен": "Munich", "Франкфурт": "Frankfurt", "Дортмунд": "Dortmund", "Штутгарт": "Stuttgart", "Ганновер": "Hanover", "Дрезден": "Dresden", "Ерфурт": "Erfurt", "Магдебург": "Magdeburg", "Кіль": "Kiel", "Шверін": "Schwerin", "Потсдам": "Potsdam", "Майнц": "Mainz", "Саарбрюккен": "Saarbrücken", "Німеччина": "Germany", "Італія": "Italy", "Франція": "France", "Австрія": "Austria", "Швейцарія": "Switzerland", "Я Італія. У мене синя кепка!": "I am Italy. I have a blue cap!", "Я Німеччина. Бачиш мій шолом?": "I am Germany. See my helmet?", "Я Франція. Бачиш мій берет?": "I am France. See my beret?", "Я Австрія. У мене корона!": "I am Austria. I have a crown!", "Я Швейцарія. У мене роги!": "I am Switzerland. I have horns!", "Я люблю піцу і макарони!": "I love pizza and pasta!", "Давай дружити!": "Let's be friends!", "Будуймо заводи!": "Let's build factories!", "Я твоя країна! Керуй мною!": "I am your country! Rule me!", "Зробимо лампи і ліхтарики!": "Let's make lamps and torches!", "У мене є Ейфелева вежа!": "I have the Eiffel Tower!", "Давай торгувати!": "Let's trade!", "Я маленька, але гарна!": "I am small but pretty!", "У мене високі гори і сир!": "I have high mountains and cheese!", "Я дружу з усіма!": "I am friends with everyone!", "ліра (до євро)": "lira (before the euro)", "Рим": "Rome", "піца, машини, мода": "pizza, cars, fashion", "франк (до євро)": "franc (before the euro)", "Париж": "Paris", "літаки, сир, вино": "planes, cheese, wine", "шилінг (до євро)": "schilling (before the euro)", "Відень": "Vienna", "гори, музика, ліс": "mountains, music, forests", "швейцарський франк — досі, євро там немає": "Swiss franc: still today, no euro there", "Берн": "Bern", "годинники, сир, шоколад": "watches, cheese, chocolate", "Нове в грі!": "New in the game!", "Ферма тепер дає пшеницю, молоко, м'ясо і малину. Сироварня робить сир, а пекарня — багети і печиво.": "The farm now gives wheat, milk, meat and raspberries. The dairy makes cheese, and the bakery makes baguettes and cookies.", "Меблева фабрика робить столи і дивани. Для дивана потрібні алюміній і бавовна.": "The furniture factory makes tables and sofas. A sofa needs aluminium and cotton.", "Нафтова вишка, завод пластику, завод алюмінію (боксит дає шахта) і ферма бавовни.": "Oil rig, plastic factory, aluminium factory (the mine gives bauxite) and cotton farm.", "У містах можна збудувати банк і покласти туди скільки завгодно грошей. Міста можна зносити — люди переїдуть в інше місто.": "You can build a bank in a city and keep as much money there as you like. Cities can be demolished: the people move to another city.", "Нові будівлі: ферма, пекарня, сироварня, лісорубка, меблева фабрика, нафтова вишка, заводи пластику, алюмінію і кольорового скла.": "New buildings: farm, bakery, dairy, lumber camp, furniture factory, oil rig, plastic, aluminium and coloured glass factories.", "Людям у містах потрібна їжа. Побудуй у місті маркет і привези туди хліб, сир чи м'ясо вантажівкою. Ситі й веселі люди — місто росте!": "People in the cities need food. Build a market in a city and bring bread, cheese or meat there by truck. Full and happy people make the city grow!", "Привезти {0} їжі в {1}": "Bring {0} food to {1}", "{0} голодує! Привези їжу!": "{0} is hungry! Bring food!", "Спершу побудуй там маркет — туди можна привозити їжу.": "First build a market there, so food can be delivered.", "{0}: людям нема що їсти! Привези їжу.": "{0}: people have nothing to eat! Bring food.", "Їжі в місті: {0}": "Food in the city: {0}", "Привози вантажівкою їжу, меблі, лампи, пластик — люди платять на 50% більше": "Bring food, furniture, lamps and plastic by truck: people pay 50% more", "Банк": "Bank", "Тут можна зберігати скільки завгодно грошей": "You can keep as much money here as you like", "БАНК": "BANK", "У банку: {0}": "In the bank: {0}", "Гроші в банку спільні для всіх банків": "All banks share the same money", "Покласти {0}": "Put in {0}", "Покласти все": "Put in everything", "Забрати все": "Take everything out", "Знести місто": "Demolish the city", "{0} знесено. Люди переїхали в місто {1}.": "{0} is demolished. The people moved to {1}.", "У місті {0} відкрився банк!": "A bank opened in {0}!", "Поклали в банк {0}. У банку: {1}.": "Put {0} in the bank. In the bank: {1}.", "Забрали з банку {0}.": "Took {0} out of the bank.", "Знести місто {0}?": "Demolish {0}?", "Місто зникне разом з маркетом і банком. {0} людей переїдуть у місто {1}. Гроші в банку залишаться твоїми.": "The city will disappear with its market and bank. {0} people will move to {1}. The money in the bank stays yours.", "Покласти гроші в банк": "Put money in the bank", "Зробити диван": "Make a sofa", "Зробити сир": "Make cheese", "Зробити пластик": "Make plastic", "м'ясо": "meat", "молоко": "milk", "малина": "raspberries", "сир": "cheese", "багет": "baguette", "печиво": "cookies", "бавовна": "cotton", "стіл": "table", "диван": "sofa", "нафта": "oil", "пластик": "plastic", "боксит": "bauxite", "алюміній": "aluminium", "Сироварня": "Dairy", "Ферма бавовни": "Cotton farm", "Нафтова вишка": "Oil rig", "Завод пластику": "Plastic factory", "Завод алюмінію": "Aluminium factory", "будівель: {0}": "buildings: {0}", "Мої ігри": "My games", "Зараз грається": "Playing now", "Тут з'являться твої старі ігри, коли почнеш нову.": "Your old games will appear here when you start a new one.", "Стара гра": "Old game", "Відкрити": "Open", "Почати одразу з етапу 2": "Start right from stage 2", "Почати одразу з етапу 2?": "Start right from stage 2?", "Почати нову гру?": "Start a new game?", "Ти впевнений? Ця гра не зникне: вона збережеться в «Мої ігри», і її можна буде відкрити знову.": "Are you sure? This game will not disappear: it is saved in «My games», and you can open it again.", "Ти впевнений?": "Are you sure?", "Завдання етапу 1 будуть виконані, і в тебе буде 800 €.": "The stage 1 tasks will be done, and you will have 800 €.", "Так, почати": "Yes, start", "Відкрити стару гру або почати нову": "Open an old game or start a new one", "📂 МОЇ ІГРИ": "📂 MY GAMES"};
 function buzz(ms){ if(SET.vib && navigator.vibrate) try{ navigator.vibrate(ms); }catch(e){} }
 
 /* ---------- дані гри ---------- */
 const RES = { sand:{n:"пісок",e:"🟡",p:2}, gravel:{n:"гравій",e:"⚪",p:2}, copper:{n:"мідь",e:"🟠",p:8},
   glass:{n:"скло",e:"🪟",p:52}, wire:{n:"дріт",e:"🧵",p:25}, lamp:{n:"лампа",e:"💡",p:115}, torch:{n:"ліхтарик",e:"🔦",p:120},
   wheat:{n:"пшениця",e:"🌾",p:3}, bread:{n:"хліб",e:"🍞",p:14}, wood:{n:"дерево",e:"🪵",p:3}, chair:{n:"стілець",e:"🪑",p:60},
-  cglass:{n:"кольорове скло",e:"🌈",p:95} };
+  cglass:{n:"кольорове скло",e:"🌈",p:95},
+  /* ідеї Гліба: їжа, меблі, нафта, алюміній */
+  meat:{n:"м'ясо",e:"🥩",p:20,food:1}, milk:{n:"молоко",e:"🥛",p:6}, raspberry:{n:"малина",e:"🍓",p:4}, cheese:{n:"сир",e:"🧀",p:30,food:1},
+  baguette:{n:"багет",e:"🥖",p:25,food:1}, cookies:{n:"печиво",e:"🍪",p:35,food:1}, cotton:{n:"бавовна",e:"☁️",p:4},
+  table:{n:"стіл",e:"🪵",p:60}, sofa:{n:"диван",e:"🛋️",p:90}, oil:{n:"нафта",e:"🛢️",p:6}, plastic:{n:"пластик",e:"🧴",p:20},
+  bauxite:{n:"боксит",e:"🟤",p:4}, alu:{n:"алюміній",e:"🔩",p:15} };
+RES.bread.food = 1;
+const FOOD = Object.keys(RES).filter(k => RES[k].food);
 const B = {
   quarry:{n:"Кар'єр",e:"⛰️",cost:10,r:[{out:"sand",t:1},{out:"gravel",t:1}]},
-  mine:{n:"Шахта міді",e:"⛏️",cost:20,r:[{out:"copper",t:3}]},
+  mine:{n:"Шахта міді",e:"⛏️",cost:20,r:[{out:"copper",t:3},{out:"bauxite",t:3,st:2}]},
   glass:{n:"Завод скла",e:"🏭",cost:30,r:[{out:"glass",t:10,in:{sand:3,gravel:3}}]},
   wire:{n:"Завод дроту",e:"🧵",cost:30,r:[{out:"wire",t:10,in:{copper:2}}]},
   lamp:{n:"Завод ламп",e:"💡",cost:30,r:[{out:"lamp",t:15,in:{glass:1,wire:1}},{out:"torch",t:20,in:{glass:1,wire:2}}]},
   /* етап 2 */
-  farm:{n:"Ферма",e:"🚜",cost:40,st:2,r:[{out:"wheat",t:4}]},
-  bakery:{n:"Пекарня",e:"🥖",cost:50,st:2,r:[{out:"bread",t:8,in:{wheat:3}}]},
+  farm:{n:"Ферма",e:"🚜",cost:40,st:2,r:[{out:"wheat",t:4},{out:"milk",t:5},{out:"meat",t:10},{out:"raspberry",t:3}]},
+  bakery:{n:"Пекарня",e:"🥐",cost:50,st:2,r:[{out:"bread",t:8,in:{wheat:3}},{out:"baguette",t:10,in:{wheat:5}},{out:"cookies",t:12,in:{wheat:3,raspberry:5}}]},
+  dairy:{n:"Сироварня",e:"🧀",cost:50,st:2,r:[{out:"cheese",t:10,in:{milk:3}}]},
+  cotton:{n:"Ферма бавовни",e:"🌱",cost:40,st:2,r:[{out:"cotton",t:4}]},
   lumber:{n:"Лісорубка",e:"🪓",cost:40,st:2,r:[{out:"wood",t:3}]},
-  furniture:{n:"Меблева фабрика",e:"🛋️",cost:60,st:2,r:[{out:"chair",t:12,in:{wood:4}}]},
+  furniture:{n:"Меблева фабрика",e:"🛋️",cost:60,st:2,r:[{out:"chair",t:12,in:{wood:4}},{out:"table",t:14,in:{wood:5}},{out:"sofa",t:20,in:{wood:4,alu:2,cotton:4}}]},
+  oil:{n:"Нафтова вишка",e:"🛢️",cost:80,st:2,r:[{out:"oil",t:5}]},
+  plastic:{n:"Завод пластику",e:"🧪",cost:60,st:2,r:[{out:"plastic",t:10,in:{oil:2}}]},
+  alu:{n:"Завод алюмінію",e:"🔩",cost:60,st:2,r:[{out:"alu",t:10,in:{bauxite:2}}]},
   cglass:{n:"Завод кольорового скла",e:"⛪",cost:80,st:2,r:[{out:"cglass",t:15,in:{glass:1,copper:1}}]}
 };
 const BUILD_T = 10, TRUCK_CAP = 40, CUR = "€", RICH = 800;
@@ -262,7 +274,8 @@ const BUILD_T = 10, TRUCK_CAP = 40, CUR = "€", RICH = 800;
 const CITY0 = {be:"Берлін", hh:"Гамбург", by:"Мюнхен", he:"Франкфурт", nw:"Дортмунд"};
 const CITY_NEW = {bw:"Штутгарт", ni:"Ганновер", sn:"Дрезден", th:"Ерфурт", st:"Магдебург", sh:"Кіль", mv:"Шверін", bb:"Потсдам", rp:"Майнц", sl:"Саарбрюккен", hb:"Бремен"};
 const CITY_COST = 1000, MARKET_COST = 100, MARKET_BONUS = 1.5, CITY_TICK = 60;
-const MARKET_GOODS = ["bread","lamp","torch","chair","cglass","glass","wire"];
+const MARKET_GOODS = ["bread","baguette","cookies","meat","milk","cheese","lamp","torch","chair","table","sofa","cglass","glass","wire","plastic","alu"];
+const BANK_COST = 200;
 const TASKS = [
   {id:"pick",t:"Вибрати державу"},{id:"quarry",t:"Побудувати кар'єр",pay:100},{id:"glass",t:"Зробити перше скло",pay:300},
   {id:"lamp",t:"Зробити першу лампу",pay:200},{id:"sell",t:"Продати лампу",pay:200},{id:"five",t:"Розбудувати державу: 5 будівель",pay:300},
@@ -270,27 +283,39 @@ const TASKS = [
   {id:"market",t:"Побудувати маркет у місті",pay:200,st:2},{id:"bread",t:"Спекти перший хліб",pay:200,st:2},
   {id:"feed",t:"Привезти хліб у місто",pay:300,st:2},{id:"cglass",t:"Зробити кольорове скло",pay:300,st:2},
   {id:"big",t:"Місто на 1000 людей",pay:500,st:2},
+  {id:"bank",t:"Покласти гроші в банк",pay:100,st:2},{id:"sofa",t:"Зробити диван",pay:300,st:2},
+  {id:"cheese",t:"Зробити сир",pay:200,st:2},{id:"plastic",t:"Зробити пластик",pay:200,st:2},
   {id:"u",t:"Союз",soon:1},{id:"w",t:"Війна",soon:1},
   {id:"city",t:"Нове місто",pay:500,st:2}
 ];
 let G = null, sel = null, CEN = {};
-const fresh = () => ({money:500, earned:0, b:{}, truck:null, done:{pick:1}, stage:1, c:{}, fails:0});
+const fresh = () => ({id:Date.now(), money:500, earned:0, b:{}, truck:null, done:{pick:1}, stage:1, c:{}, fails:0, bank:0, n3:1});
 const now = () => Date.now()/1000;
 const stage = () => (G && G.stage) || 1;
 const rn = k => T(RES[k].n), bn = k => T(B[k].n);
 const stName = id => T(STATES.find(s=>s.id===id).name);
 const cityName = id => T((G.c[id] && G.c[id].name) || CITY0[id] || CITY_NEW[id]);
+const recOk = r => (r.st||1) <= stage();
 const moodE = m => m>=70 ? "😀" : m>=40 ? "🙂" : m>=20 ? "😐" : "😠";
 /* старі збереження: додаємо нові поля; хто вже заробив 800 — одразу на етап 2 */
-function upgrade(){ G.c = G.c || {}; G.fails = G.fails || 0; G.stage = G.stage || 1; if(G.done.rich && G.stage < 2) stage2(); }
+function upgrade(){ G.c = G.c || {}; G.fails = G.fails || 0; G.stage = G.stage || 1; G.bank = G.bank || 0;
+  if(G.done.rich && G.stage < 2) return stage2();
+  if(G.stage >= 2 && !G.n3){ G.n3 = 1; save(); news(); } }
+/* що нового з'явилося (ідеї Гліба) */
+function news(){ modal(`<div class="sh"><b>🎁 ${T("Нове в грі!")}</b><button class="x" data-m="close">✕</button></div>
+    <p style="font-weight:700">🍓 ${T("Ферма тепер дає пшеницю, молоко, м'ясо і малину. Сироварня робить сир, а пекарня — багети і печиво.")}</p>
+    <p style="font-weight:700">🛋️ ${T("Меблева фабрика робить столи і дивани. Для дивана потрібні алюміній і бавовна.")}</p>
+    <p style="font-weight:700">🛢️ ${T("Нафтова вишка, завод пластику, завод алюмінію (боксит дає шахта) і ферма бавовни.")}</p>
+    <p style="font-weight:700">🏦 ${T("У містах можна збудувати банк і покласти туди скільки завгодно грошей. Міста можна зносити — люди переїдуть в інше місто.")}</p>
+    <div style="text-align:center"><button class="btn sm" data-m="close">${T("Вперед!")}</button></div>`); }
 function stage2(){
-  G.stage = 2; G.ct = now();
+  G.stage = 2; G.ct = now(); G.n3 = 1;
   for(const id in CITY0) if(!G.c[id]) G.c[id] = {pop:500, mood:70, food:0, market:false};
   save(); ding(); buzz([120,80,120]);
   modal(`<div class="sh"><b>🎉 ${T("Етап 2!")}</b><button class="x" data-m="close">✕</button></div>
     <p style="font-weight:800;font-size:17px">${T("Ти пройшов етап 1! Тепер на карті є міста: Берлін, Гамбург, Мюнхен, Франкфурт і Дортмунд.")}</p>
-    <p style="font-weight:700">${T("Нові будівлі: ферма, пекарня, лісорубка, меблева фабрика і завод кольорового скла.")}</p>
-    <p style="font-weight:700">${T("Людям у містах потрібен хліб. Побудуй у місті маркет і привези туди хліб вантажівкою. Ситі й веселі люди — місто росте!")}</p>
+    <p style="font-weight:700">${T("Нові будівлі: ферма, пекарня, сироварня, лісорубка, меблева фабрика, нафтова вишка, заводи пластику, алюмінію і кольорового скла.")}</p>
+    <p style="font-weight:700">${T("Людям у містах потрібна їжа. Побудуй у місті маркет і привези туди хліб, сир чи м'ясо вантажівкою. Ситі й веселі люди — місто росте!")}</p>
     <div style="text-align:center"><button class="btn sm" data-m="close">${T("Вперед!")}</button></div>`);
   if($("s-game").classList.contains("on")){ drawMap(); hud(); }
 }
@@ -317,16 +342,43 @@ function evTick(t){
   return false;
 }
 function evText(a){ const d = EVS[a.type||"light"];
-  return a.type==="food" ? T("Привезти {0} хліба в {1}", d.need, cityName(a.city)) : T("Продати {0} лампи або ліхтарики", d.need); }
+  return a.type==="food" ? T("Привезти {0} їжі в {1}", d.need, cityName(a.city)) : T("Продати {0} лампи або ліхтарики", d.need); }
 function evShow(){ const a = G.ev && G.ev.active; if(!a) return; const d = EVS[a.type||"light"], food = a.type==="food";
-  say(food ? T("{0} голодує! Привези хліб!", cityName(a.city)) : T("Нема світла! Продай {0} лампи або ліхтарики!", d.need), "sad");
+  say(food ? T("{0} голодує! Привези їжу!", cityName(a.city)) : T("Нема світла! Продай {0} лампи або ліхтарики!", d.need), "sad");
   modal(`<div class="sh"><b>🚨 ${food ? T("{0} просить!", cityName(a.city)) : T("Німеччина просить!")}</b><button class="x" data-m="close">✕</button></div><div style="width:40%;margin:0 auto">${ball("DE","sad")}</div>
     <p style="font-weight:900;font-size:19px;text-align:center">${food ? T("Я голодую! Людям нема що їсти.") : T("Нема світла! Люди сидять у темряві.")}</p>
     <p style="font-weight:700;text-align:center">${evText(a)} ${T("за 2 дні.")}<br>${T("Зроблено: {0} з {1}. Нагорода: {2}.", a.got, d.need, d.pay+" "+CUR)}</p>
-    ${food && !G.c[a.city].market ? `<p style="font-weight:700;color:#e03131;text-align:center">${T("Спершу побудуй там маркет — туди можна привозити хліб.")}</p>` : ""}
+    ${food && !G.c[a.city].market ? `<p style="font-weight:700;color:#e03131;text-align:center">${T("Спершу побудуй там маркет — туди можна привозити їжу.")}</p>` : ""}
     <div style="text-align:center"><button class="btn sm" data-m="close">${T("Допоможу!")}</button></div>`); }
 function save(){ try{ localStorage.setItem("kd_save1", JSON.stringify(G)); }catch(e){} }
 function load(){ try{ const s = localStorage.getItem("kd_save1"); return s ? JSON.parse(s) : null; }catch(e){ return null; } }
+/* «Мої ігри»: старі ігри не стираються, а лежать в архіві (останні 10) */
+const worth = g => g && g.b && (Object.keys(g.b).length || g.done.rich || (g.stage||1) >= 2);
+function olds(){ try{ return JSON.parse(localStorage.getItem("kd_old")||"[]"); }catch(e){ return []; } }
+function archive(g){ if(!worth(g)) return; g.id = g.id || Date.now(); g.saved = Date.now();
+  const a = olds().filter(x => x.id !== g.id); a.unshift(g); try{ localStorage.setItem("kd_old", JSON.stringify(a.slice(0,10))); }catch(e){} }
+function gameLine(g){ const d = new Date(g.saved||g.id||Date.now());
+  return T("Етап {0}", g.stage||1) + " · " + Math.round(g.money) + " " + CUR + " · " + T("будівель: {0}", Object.keys(g.b).length) + "<br>" + d.toLocaleString(SET.lang==="en"?"en-GB":"uk-UA", {day:"numeric", month:"long", hour:"2-digit", minute:"2-digit"}); }
+function games(){
+  let h = `<div class="sh"><b>📂 ${T("Мої ігри")}</b><button class="x" data-m="close">✕</button></div>`;
+  const cur = G || load();
+  if(worth(cur)) h += `<div class="li"><span class="e">▶️</span><span class="t">${T("Зараз грається")}<small>${gameLine(cur)}</small></span></div>`;
+  const a = olds();
+  if(!a.length) h += `<p style="font-weight:700;color:#868e96">${T("Тут з'являться твої старі ігри, коли почнеш нову.")}</p>`;
+  a.forEach((g,i)=>{ h += `<div class="li"><span class="e">💾</span><span class="t">${T("Стара гра")}<small>${gameLine(g)}</small></span><button class="btn sm blue" data-m="open" data-i="${i}">${T("Відкрити")}</button></div>`; });
+  h += `<div style="margin-top:14px;display:flex;flex-direction:column;gap:8px;align-items:center">
+    <button class="btn sm white" data-m="newq">${T("Почати нову гру")}</button>
+    <button class="btn sm white" data-m="s2q">🚀 ${T("Почати одразу з етапу 2")}</button></div>`;
+  modal(h);
+}
+function newQ(s2){ const cur = G || load();
+  modal(`<div class="sh"><b>${s2 ? T("Почати одразу з етапу 2?") : T("Почати нову гру?")}</b><button class="x" data-m="close">✕</button></div>
+    <p style="font-weight:700">${worth(cur) ? T("Ти впевнений? Ця гра не зникне: вона збережеться в «Мої ігри», і її можна буде відкрити знову.") : T("Ти впевнений?")}</p>
+    ${s2 ? `<p style="font-weight:700">${T("Завдання етапу 1 будуть виконані, і в тебе буде 800 €.")}</p>` : ""}
+    <div style="display:flex;gap:10px;justify-content:center"><button class="btn sm white" data-m="close">${T("Ні")}</button><button class="btn sm" data-m="${s2?"s2":"new"}">${T("Так, почати")}</button></div>`); }
+function begin(g, msg){ $("modal").classList.remove("on"); archive(G || load()); G = g; G.id = G.id || Date.now(); save(); closeSheet(); sel = null;
+  if(!$("s-game").classList.contains("on")) startGame(); else { upgrade(); drawMap(); money(0); hud(); }
+  if(msg) say(msg); }
 
 function say(t, mood){ $("say").textContent = t; $("say").className = mood==="sad" ? "bad" : ""; $("adv").innerHTML = ball("DE", mood); }
 function star(id){ if(!G || G.done[id]) return; G.done[id]=1; ding(); buzz(120); const t = TASKS.find(x=>x.id===id);
@@ -422,13 +474,13 @@ function sheet(){
   if(!b){
     h += `<div class="sec">${T("ЩО ПОБУДУВАТИ?")}</div>`;
     for(const k in B){ const d=B[k]; if((d.st||1) > stage()) continue;
-      h += `<div class="li"><span class="e">${d.e}</span><span class="t">${bn(k)}<small>${d.r.map(r=>rn(r.out)).join(", ")} · ${T("будується {0} с", BUILD_T)}</small></span><button class="btn sm" data-a="build" data-k="${k}" ${G.money<d.cost?"disabled":""}>${d.cost} ${CUR}</button></div>`; }
+      h += `<div class="li"><span class="e">${d.e}</span><span class="t">${bn(k)}<small>${d.r.filter(recOk).map(r=>rn(r.out)).join(", ")} · ${T("будується {0} с", BUILD_T)}</small></span><button class="btn sm" data-a="build" data-k="${k}" ${G.money<d.cost?"disabled":""}>${d.cost} ${CUR}</button></div>`; }
   } else if(now() < b.ready){
     h += `<div class="li"><span class="e">🚧</span><span class="t">${T("Будується: {0}", bn(b.type))}</span></div><div class="pb"><i id="pb-build"></i></div>`;
   } else {
     const d = B[b.type]; h += `<div class="sec">${d.e} ${bn(b.type).toUpperCase()} · ${T("ТОВАРИ")}</div>`;
     b.q = b.q || {};
-    d.r.forEach((r,i)=>{ const q = b.q[i] || 1;
+    d.r.forEach((r,i)=>{ if(!recOk(r)) return; const q = b.q[i] || 1;
       h += `<div class="li"><span class="e">${RES[r.out].e}</span><span class="t">${rn(r.out)}<small>${b.job && b.job.i===i ? T("зараз робимо × {0}", b.job.q) : (r.in ? T("треба:")+" "+needTxt(b,r,q) : T("з землі")) + " · " + r.t*q + " " + T("с")}</small></span>
       <span class="qty"><button class="rb" data-a="q" data-i="${i}" data-d="-1">−</button>${q}<button class="rb" data-a="q" data-i="${i}" data-d="1">+</button></span>
       <button class="btn sm green" data-a="go" data-i="${i}" ${b.job?"disabled":""}>${T("СТАРТ")}</button></div>`; });
@@ -445,8 +497,8 @@ function sheet(){
     h += `<div style="margin-top:12px;text-align:center"><button class="btn sm white" data-a="del" ${busy?"disabled":""}>🧨 ${T("Знести будівлю (+{0})", Math.floor(d.cost/2)+" "+CUR)}</button></div>`;
   }
   /* заснувати нове місто (завдання «Нове місто») */
-  if(stage()>=2 && !G.c[sel] && CITY_NEW[sel])
-    h += `<div class="sec">${T("МІСТО")}</div><div class="li"><span class="e">🏘️</span><span class="t">${T("Заснувати місто {0}", T(CITY_NEW[sel]))}<small>${T("Нове місто на 200 людей")}</small></span><button class="btn sm" data-a="found" ${G.money<CITY_COST?"disabled":""}>${CITY_COST} ${CUR}</button></div>`;
+  if(stage()>=2 && !G.c[sel] && (CITY_NEW[sel]||CITY0[sel]))
+    h += `<div class="sec">${T("МІСТО")}</div><div class="li"><span class="e">🏘️</span><span class="t">${T("Заснувати місто {0}", T(CITY_NEW[sel]||CITY0[sel]))}<small>${T("Нове місто на 200 людей")}</small></span><button class="btn sm" data-a="found" ${G.money<CITY_COST?"disabled":""}>${CITY_COST} ${CUR}</button></div>`;
   sh.innerHTML = h; sh.classList.add("on");
 }
 function citySheet(id){
@@ -455,18 +507,34 @@ function citySheet(id){
   let h = `<div class="sh"><b>${c.market?"🏙️":"🏘️"} ${cityName(id)}</b><button class="x" data-a="close">✕</button></div>`;
   h += `<div class="li"><span class="e">👥</span><span class="t">${T("Людей: {0}", c.pop)}<small>${T("Місто росте, коли люди ситі й веселі")}</small></span></div>`;
   h += `<div class="li"><span class="e">${moodE(c.mood)}</span><span class="t">${T("Настрій: {0}%", Math.round(c.mood))}<div class="pb" style="margin:4px 0 0"><i style="width:${c.mood}%;background:${c.mood>=40?"#51cf66":c.mood>=20?"#fcc419":"#fa5252"}"></i></div></span></div>`;
-  h += `<div class="li"><span class="e">🍞</span><span class="t">${T("Хліба в місті: {0}", c.food)}<small>${T("Щохвилини люди з'їдають {0}", need)}</small></span></div>`;
+  h += `<div class="li"><span class="e">🧺</span><span class="t">${T("Їжі в місті: {0}", c.food)}<small>${T("Щохвилини люди з'їдають {0}", need)}</small></span></div>`;
   if(!c.market) h += `<div class="li"><span class="e">🏪</span><span class="t">${T("Маркет")}<small>${T("Сюди вантажівка привозить товари, а люди купують їх дорожче")}</small></span><button class="btn sm" data-a="market" ${G.money<MARKET_COST?"disabled":""}>${MARKET_COST} ${CUR}</button></div>`;
-  else h += `<div class="li"><span class="e">🏪</span><span class="t">${T("Маркет працює")}<small>${T("Привози вантажівкою хліб, лампи, стільці, кольорове скло — люди платять на 50% більше")}</small></span></div>`;
+  else h += `<div class="li"><span class="e">🏪</span><span class="t">${T("Маркет працює")}<small>${T("Привози вантажівкою їжу, меблі, лампи, пластик — люди платять на 50% більше")}</small></span></div>`;
+  if(!c.bank) h += `<div class="li"><span class="e">🏦</span><span class="t">${T("Банк")}<small>${T("Тут можна зберігати скільки завгодно грошей")}</small></span><button class="btn sm" data-a="bank" ${G.money<BANK_COST?"disabled":""}>${BANK_COST} ${CUR}</button></div>`;
+  else h += `<div class="sec">🏦 ${T("БАНК")}</div><div class="li"><span class="e">💰</span><span class="t">${T("У банку: {0}", Math.round(G.bank)+" "+CUR)}<small>${T("Гроші в банку спільні для всіх банків")}</small></span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0">
+      <button class="btn sm" data-a="dep" data-n="100" ${G.money<100?"disabled":""}>${T("Покласти {0}", 100+" "+CUR)}</button>
+      <button class="btn sm" data-a="dep" data-n="all" ${G.money<1?"disabled":""}>${T("Покласти все")}</button>
+      <button class="btn sm blue" data-a="wd" ${G.bank<1?"disabled":""}>${T("Забрати все")}</button></div>`;
+  const busy = G.truck && G.truck.to==="c:"+id;
+  h += `<div style="margin-top:12px;text-align:center"><button class="btn sm white" data-a="delc" ${busy || Object.keys(G.c).length<2 ? "disabled":""}>🧨 ${T("Знести місто")}</button></div>`;
   sh.innerHTML = h; sh.classList.add("on");
 }
+/* знести місто: люди переїжджають у найближче інше місто */
+function nearCity(id){ const p = P("c:"+id); let best = null, bd = 1e9;
+  for(const k in G.c){ if(k===id) continue; const q = P("c:"+k), d = Math.hypot(p.x-q.x, p.y-q.y); if(d < bd){ bd = d; best = k; } } return best; }
+function delCity(id){ const c = G.c[id], to = nearCity(id); if(!c || !to) return;
+  const name = cityName(id); G.c[to].pop += c.pop; G.c[to].food += c.food;
+  const a = G.ev && G.ev.active; if(a && a.type==="food" && a.city===id) a.city = to;
+  delete G.c[id]; sel = null; closeSheet(); beep(120,.25,"sawtooth"); buzz(200);
+  say(T("{0} знесено. Люди переїхали в місто {1}.", name, cityName(to))); save(); drawMap(); hud(); }
 /* вантажівка приїхала в місто */
 function deliverCity(id, r, n){
   const c = G.c[id], pay = Math.round(n*RES[r].p*MARKET_BONUS); money(pay); ding();
-  if(r==="bread"){ c.food += n; star("feed"); }
+  if(FOOD.includes(r)){ c.food += n; star("feed"); }
   c.mood = Math.min(100, c.mood + Math.min(10, n));
   const a = G.ev && G.ev.active;
-  if(a && a.type==="food" && a.city===id && r==="bread") a.got += n;
+  if(a && a.type==="food" && a.city===id && FOOD.includes(r)) a.got += n;
   if(a && (a.type||"light")==="light" && (r==="lamp"||r==="torch")) a.got += n;
   say(T("Маркет у місті {0} купив: {1} × {2}. Отримано {3}!", cityName(id), rn(r), n, pay+" "+CUR), "happy");
 }
@@ -486,7 +554,12 @@ $("sheet").addEventListener("click", e=>{
   if(a==="del"){ const d = B[b.type]; beep(300,.05);
     return modal(`<div class="sh"><b>${T("Знести: {0}?", bn(b.type))}</b><button class="x" data-m="close">✕</button></div><p style="font-weight:700">${T("Будівля зникне разом з усім, що лежить на складі. Ти отримаєш назад {0} — половину ціни.", Math.floor(d.cost/2)+" "+CUR)}</p><div style="display:flex;gap:10px;justify-content:center"><button class="btn sm white" data-m="close">${T("Ні")}</button><button class="btn sm" data-m="del">${T("Так, знести")}</button></div>`); }
   if(a==="market"){ const id = sel.slice(2), c = G.c[id]; if(G.money<MARKET_COST || c.market) return; money(-MARKET_COST); c.market = true; beep(300,.1); say(T("У місті {0} відкрився маркет! Привези сюди товари.", cityName(id)), "happy"); star("market"); }
-  if(a==="found"){ if(G.money<CITY_COST || G.c[sel]) return; money(-CITY_COST); G.c[sel] = {pop:200, mood:60, food:0, market:false, name:CITY_NEW[sel]}; ding(); say(T("Засновано нове місто: {0}!", cityName(sel)), "happy"); star("city"); }
+  if(a==="bank"){ const c = G.c[sel.slice(2)]; if(G.money<BANK_COST || c.bank) return; money(-BANK_COST); c.bank = true; beep(300,.1); say(T("У місті {0} відкрився банк!", cityName(sel.slice(2))), "happy"); }
+  if(a==="dep"){ const n = t.dataset.n==="all" ? Math.floor(G.money) : Math.min(100, Math.floor(G.money)); if(n<=0) return; G.money -= n; G.bank += n; money(0); ding(); say(T("Поклали в банк {0}. У банку: {1}.", n+" "+CUR, Math.round(G.bank)+" "+CUR), "happy"); star("bank"); }
+  if(a==="wd"){ const n = Math.floor(G.bank); if(n<=0) return; G.bank -= n; G.money += n; money(0); ding(); say(T("Забрали з банку {0}.", n+" "+CUR), "happy"); }
+  if(a==="delc"){ const id = sel.slice(2), to = nearCity(id); if(!to) return; beep(300,.05);
+    return modal(`<div class="sh"><b>${T("Знести місто {0}?", cityName(id))}</b><button class="x" data-m="close">✕</button></div><p style="font-weight:700">${T("Місто зникне разом з маркетом і банком. {0} людей переїдуть у місто {1}. Гроші в банку залишаться твоїми.", G.c[id].pop, cityName(to))}</p><div style="display:flex;gap:10px;justify-content:center"><button class="btn sm white" data-m="close">${T("Ні")}</button><button class="btn sm" data-m="delc" data-id="${id}">${T("Так, знести")}</button></div>`); }
+  if(a==="found"){ if(G.money<CITY_COST || G.c[sel]) return; money(-CITY_COST); G.c[sel] = {pop:200, mood:60, food:0, market:false, name:CITY_NEW[sel]||CITY0[sel]}; ding(); say(T("Засновано нове місто: {0}!", cityName(sel)), "happy"); star("city"); }
   save(); drawMap(); sheet();
 });
 function chooseDest(res){
@@ -505,7 +578,14 @@ $("modal").addEventListener("click", e=>{
   if(m==="to"){ const from=sel, to=t.dataset.id, r=t.dataset.r, n=Math.min(TRUCK_CAP, G.b[from].stock[r]); G.b[from].stock[r]-=n;
     G.truck = {from,to,r,n,t0:now(),dur:tripT(from,to)}; beep(380,.1); say(T("Вантажівка везе {0} × {1}.", rn(r), n)); save(); sheet(); drawMap(); }
   if(m==="del" && sel && G.b[sel]){ const d = B[G.b[sel].type], name = bn(G.b[sel].type); delete G.b[sel]; money(Math.floor(d.cost/2)); beep(120,.25,"sawtooth"); say(T("Бум! {0} знесено. Тепер тут можна будувати знову.", name)); save(); drawMap(); sheet(); }
-  if(m==="new"){ G = fresh(); save(); closeSheet(); money(0); say(T("Нова гра! Почни з кар'єра.")); }
+  if(m==="delc"){ delCity(t.dataset.id); $("modal").classList.remove("on"); return; }
+  if(m==="games") return games();
+  if(m==="newq") return newQ(false);
+  if(m==="s2q") return newQ(true);
+  if(m==="new") return begin(fresh(), T("Нова гра! Почни з кар'єра."));
+  if(m==="s2"){ const g = fresh(); ["quarry","glass","lamp","sell","five","rich"].forEach(k => g.done[k] = 1); g.money = 800; g.earned = 800; g.n3 = 0; return begin(g); }
+  if(m==="open"){ const a = olds(), g = a.splice(+t.dataset.i, 1)[0]; if(!g) return; try{ localStorage.setItem("kd_old", JSON.stringify(a)); }catch(e){}
+    return begin(g, T("Привіт! Продовжуємо керувати Німеччиною.")); }
   if(m==="set"){ const k = t.dataset.k; SET[k] = t.dataset.v!=null ? t.dataset.v : (SET[k] ? 0 : 1); saveSet(); applySet(); beep(500,.04); if(k==="vib") buzz(80); return settings(); }
   $("modal").classList.remove("on");
 });
@@ -515,7 +595,7 @@ function tasks(inGame){
     h += `<div class="task ${d[t.id]?"done":""} ${lock?"soon":""}"><span class="s">${d[t.id]?"⭐":lock?"🔒":"☆"}</span>${T(t.t)}${tail}${t.pay?`<span style="margin-left:auto;color:#e67700;white-space:nowrap">+${t.pay} ${CUR}</span>`:""}</div>`; });
   const ea = G && G.ev && G.ev.active;
   if(ea) h += `<div class="task" style="color:#e03131"><span class="s">🚨</span>${T("Прохання:")} ${evText(ea)} (${ea.got}/${EVS[ea.type||"light"].need})<span style="margin-left:auto;color:#e67700;white-space:nowrap">+${EVS[ea.type||"light"].pay} ${CUR}</span></div>`;
-  if(inGame) h += `<div style="margin-top:14px;text-align:center"><button class="btn sm white" data-m="new">${T("Почати нову гру")}</button></div>`;
+  h += `<div style="margin-top:14px;text-align:center"><button class="btn sm white" data-m="games">📂 ${T("Мої ігри")}</button></div>`;
   modal(h);
 }
 /* ---------- налаштування ---------- */
@@ -530,6 +610,7 @@ function settings(){
     <div class="li" style="flex-wrap:wrap"><span class="e">🌍</span><span class="t">${T("Мова")}</span>
       <span style="display:flex;gap:5px"><button class="btn sm ${on("lang","uk")}" data-m="set" data-k="lang" data-v="uk">Українська</button><button class="btn sm ${on("lang","en")}" data-m="set" data-k="lang" data-v="en">English</button></span></div>
     <div class="li"><span class="e">🏁</span><span class="t">${T("Етап {0}", stage())}<small>${stage()>=2 ? T("Міста, люди, маркет") : T("Німеччина і лампа")}</small></span></div>
+    <div class="li"><span class="e">📂</span><span class="t">${T("Мої ігри")}<small>${T("Відкрити стару гру або почати нову")}</small></span><button class="btn sm blue" data-m="games">${T("Відкрити")}</button></div>
     <p style="font-weight:700;color:#868e96;text-align:center;font-size:13px">${T("Інші мови з'являться пізніше")}</p>`);
 }
 function applySet(){
@@ -552,7 +633,7 @@ function cityTick(t){
     if(c.food >= need){ c.food -= need; c.mood = Math.min(100, c.mood + 4); if(c.mood >= 50) c.pop += 25; }
     else { c.food = 0; c.mood = Math.max(0, c.mood - 6); if(c.mood < 20) c.pop = Math.max(100, c.pop - 10); if(c.mood < 40) hungry = id; }
     if(c.pop >= 1000) star("big"); }
-  if(hungry && !G.ev?.active) say(T("{0}: людям нема що їсти! Привези хліб.", cityName(hungry)), "sad");
+  if(hungry && !G.ev?.active) say(T("{0}: людям нема що їсти! Привези їжу.", cityName(hungry)), "sad");
   return true;
 }
 function tick(){
@@ -561,7 +642,7 @@ function tick(){
   for(const id in G.b){ const b = G.b[id];
     if(b.t0 && t >= b.ready){ delete b.t0; ch = true; ding(); say(T("{0} готовий! Натисни на нього.", bn(b.type)), "happy"); if(b.type==="quarry") star("quarry"); if(Object.keys(G.b).length>=5) star("five"); }
     if(b.job && t >= b.job.t0 + b.job.dur){ const r = B[b.type].r[b.job.i]; b.stock[r.out] = (b.stock[r.out]||0) + b.job.q; ch = true; ding(); say(T("Готово: {0} × {1}!", rn(r.out), b.job.q), "happy");
-      if(r.out==="glass") star("glass"); if(r.out==="lamp") star("lamp"); if(r.out==="bread") star("bread"); if(r.out==="cglass") star("cglass"); b.job = null; }
+      if(r.out==="glass") star("glass"); if(r.out==="lamp") star("lamp"); if(FOOD.includes(r.out) && B[b.type].r[0].out==="bread") star("bread"); if(r.out==="cglass") star("cglass"); if(r.out==="sofa") star("sofa"); if(r.out==="cheese") star("cheese"); if(r.out==="plastic") star("plastic"); b.job = null; }
   }
   const tr = G.truck, te = $("truck");
   if(tr){ const k = Math.min(1,(t-tr.t0)/tr.dur), a=P(tr.from), c=P(tr.to); te.setAttribute("x", a.x+(c.x-a.x)*k); te.setAttribute("y", a.y+(c.y-a.y)*k-14);
@@ -681,7 +762,8 @@ $("pick").addEventListener("click", e=>{ const c = e.target.closest(".card"); if
       <p style="font-weight:700;color:#555;text-align:center">${T("🔑 Режим конструктора: карта і заводи цієї країни ще будуються (етап 3). Поки грати можна за Німеччину.")}</p>`); }
   chosen="DE"; document.querySelectorAll(".card").forEach(x=>x.classList.toggle("sel", x===c)); $("pnote").textContent = T("Німеччина каже: Hallo! Привіт!"); $("b-go").disabled=false; });
 $("b-start").onclick = ()=>{ beep(520,.06); const s = load(); if(s && s.b && (Object.keys(s.b).length || s.done.rich)){ G = s; startGame(); } else show("s-pick"); };
-$("b-go").onclick = ()=>{ ding(); G = fresh(); save(); startGame(); };
+$("b-games0").onclick = ()=>{ beep(520,.06); games(); };
+$("b-go").onclick = ()=>{ ding(); archive(load()); G = fresh(); G.id = Date.now(); save(); startGame(); };
 $("b-tasks0").onclick = ()=>tasks(false);
 $("b-tasks").onclick = ()=>tasks(true);
 /* ---------- чат з Claude ---------- */
