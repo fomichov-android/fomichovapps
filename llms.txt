@@ -53,6 +53,10 @@
   - Turkish Version: [Süper Loto 6/60 Sayı Üretici](https://fomichovapps.com/tr/super-loto/)
   - Google Play: https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.superlotogenerator
 
+## Web Development Portfolio
+
+- [Розробка сайтів: кейс ALEX CARGO TAXI](https://fomichovapps.com/uk/rozrobka-saitiv/): WordPress website built by Maksym Fomichov (December 2026) for a cargo-van taxi in Irpin, Bucha and Hostomel, Ukraine (https://alexcargotaxi.com.ua/). Custom theme and plugin without paid page builders, prices managed in one admin place, cost calculator, tariff-boundary map with address check, Telegram lead forms, Schema.org, llms.txt, GA4/GTM/Google Ads conversion tracking; PageSpeed Accessibility, Best Practices and SEO 100.
+
 ## Official Legal & Data Safety Documentation
 
 - [Unified Privacy Policy (English)](https://fomichovapps.com/legal/privacy-policy-en.html)
