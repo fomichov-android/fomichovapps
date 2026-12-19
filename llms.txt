@@ -48,9 +48,9 @@
   - Ukrainian Version: [Get It! Фразові дієслова](https://fomichovapps.com/uk/phrasal-verbs/)
   - Google Play: https://play.google.com/store/apps/details?id=com.apps.fomichov.m.phrasalverbs
 
-- [Super Loto Generator: 6/52 & 6/60 Statistics](https://fomichovapps.com/en/super-loto/): Independent number generator and draw statistics utility for two lotteries — Ukraine's Super Loto 6/52 (UNL, 2,670+ draws since 2001) and Türkiye's Süper Loto 6/60 (Milli Piyango / Sisal Şans, 990+ draws since 2 Aug 2020). Built-in offline draw archives, 4 selection strategies (Hottest, Coldest, Balance 3+3, Overdue), frequency heatmaps, historical match checking, saved tickets and optional new-draw notifications. Not affiliated with any lottery organizer; does not sell tickets, accept bets or guarantee winnings; 18+.
+- [Super Loto Generator: 6/52, 6/60 & 6/90 Statistics](https://fomichovapps.com/en/super-loto/): Independent number generator and draw statistics utility for three lotteries — Ukraine's Super Loto 6/52 (UNL, 2,670+ draws since 2001) and two Turkish lotteries by Milli Piyango / Sisal Şans: Süper Loto 6/60 (990+ draws since 2 Aug 2020) and Çılgın Sayısal Loto 6/90 (about 1,000 draws since 3 Aug 2020). Built-in offline draw archives, 4 selection strategies (Hottest, Coldest, Balance 3+3, Overdue), frequency heatmaps, historical match checking, saved tickets, optional new-draw notifications and draw-day reminders, per-lottery show/notification settings. Not affiliated with any lottery organizer; does not sell tickets, accept bets or guarantee winnings; 18+.
   - Ukrainian Version: [Супер Лото Генератор](https://fomichovapps.com/uk/super-loto/)
-  - Turkish Version: [Süper Loto 6/60 Sayı Üretici](https://fomichovapps.com/tr/super-loto/)
+  - Turkish Version: [Sayısal Loto 6/90 ve Süper Loto 6/60 Sayı Üretici](https://fomichovapps.com/tr/super-loto/)
   - Google Play: https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.superlotogenerator
 
 ## Web Development Portfolio
