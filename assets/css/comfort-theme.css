@@ -365,6 +365,12 @@ body span.text-xs.uppercase.tracking-wider:has(+ h2) { display: none; }
   .comparison-table tr:hover td { background-color: transparent; }
 }
 
+/* Headings: Roboto Flex at a narrower width */
+h1, h2, h3 {
+  font-stretch: 78%;
+  letter-spacing: 0 !important;
+}
+
 /* --------------------------------------------------------------------------
    Each app page gets its own accent (from its icon). The home page keeps gold.
    -------------------------------------------------------------------------- */
