@@ -180,7 +180,7 @@
   <script src="../../assets/js/site-core.js"></script>
   <link rel="stylesheet" href="../../assets/css/tailwind.css">
 </head>
-<body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
+<body data-app="linear-cutting" class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
 
   <!-- Navigation -->
   <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
@@ -223,14 +223,12 @@
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
-          Dla ślusarzy, producentów okien, spawaczy i stolarzy
-        </div>
-
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
           Zminimalizuj odpady — <br>
           <span class="text-brand-amber">zmaksymalizuj wykorzystanie materiału.</span>
         </h1>
+
+        <p class="hero-for">Dla ślusarzy, producentów okien, spawaczy i stolarzy</p>
 
         <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
           Profesjonalna optymalizacja liniowego cięcia 1D dla rur kwadratowych i prostokątnych, profili aluminiowych i PVC, rur okrągłych, prętów zbrojeniowych oraz drewna. Uwzględnij kąty cięcia 45° i 90°, grubość rzazu piły oraz przycięcie czoła sztangi, zarządzaj magazynem pełnych sztang i użytecznych odpadów oraz eksportuj gotowe na produkcję plany rozkroju PDF i arkusze Excel w kilka sekund.
@@ -273,7 +271,7 @@
     </section>
 
     <!-- BEFORE / AFTER / WORKSHOP REALITY -->
-    <section id="logic" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-8">
+    <section id="logic" class="space-y-8">
       <div class="text-center max-w-2xl mx-auto space-y-2">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Dlaczego cięcie „na oko” generuje kosztowne straty</h2>
         <p class="text-sm text-slate-400">Ceny rur stalowych, profili aluminiowych i PVC stale rosną. Każde nieuwzględnione cięcie pod kątem 45° lub zapomniany odpad na magazynie bezpośrednio obniża Twoją marżę.</p>
@@ -337,7 +335,7 @@
 
         <!-- Card 1 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             📐
           </div>
           <h3 class="text-base font-bold text-white">Kąty 45°/90°, rzaz i 4 typy profili</h3>
@@ -348,7 +346,7 @@
 
         <!-- Card 2 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             📦
           </div>
           <h3 class="text-base font-bold text-white">Stan magazynu, odpady i historia</h3>
@@ -359,7 +357,7 @@
 
         <!-- Card 3 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             📊
           </div>
           <h3 class="text-base font-bold text-white">Mapy cięcia PDF i eksport do Excel</h3>
@@ -370,7 +368,7 @@
 
         <!-- Card 4 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             ⚡
           </div>
           <h3 class="text-base font-bold text-white">Porównanie algorytmów jednym dotknięciem</h3>
@@ -381,7 +379,7 @@
 
         <!-- Card 5 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             📴
           </div>
           <h3 class="text-base font-bold text-white">100% offline i import list cięcia z Excel</h3>
@@ -392,7 +390,7 @@
 
         <!-- Card 6 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             🔒
           </div>
           <h3 class="text-base font-bold text-white">Lokalna prywatność danych i 12 języków</h3>

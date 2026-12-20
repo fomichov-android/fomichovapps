@@ -1,12 +1,13 @@
 /* Online margin calculator (Margin Pro pages). Uses comfort-theme.css variables. */
 .mc-calc {
-  background: var(--bg-elevated, #182235);
-  border: 1px solid var(--accent-amber, #eab308);
-  border-radius: 1rem;
-  padding: 1.25rem;
-  box-shadow: var(--shadow-card, none);
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--border-color, #26344d);
+  border-radius: 0;
+  padding: 1.25rem 0 0;
+  box-shadow: none;
 }
-@media (min-width: 640px) { .mc-calc { padding: 2.25rem; } }
+@media (min-width: 640px) { .mc-calc { padding: 2.25rem 0 0; } }
 .mc-calc .mc-title {
   color: var(--text-heading, #f1f5f9);
   font-size: 1.5rem; line-height: 1.25; font-weight: 800; margin: 0 0 .5rem;
@@ -27,14 +28,14 @@
 .mc-fields > .mc-field:last-child { grid-column: 1 / -1; }
 @media (max-width: 359px) { .mc-fields { grid-template-columns: minmax(0, 1fr); } }
 .mc-field {
-  display: block; border: 1px solid var(--border-color, #26344d); border-radius: .85rem;
-  padding: .6rem .7rem .7rem; background: var(--bg-elevated, #182235); cursor: text; min-width: 0;
+  display: block; border: 0; border-radius: 0;
+  padding: 0; background: transparent; cursor: text; min-width: 0;
   transition: border-color .15s ease;
 }
-.mc-field.is-pinned { border-color: var(--accent-amber, #eab308); }
+.mc-field.is-pinned .mc-input { border-color: var(--accent-amber, #eab308); }
 .mc-field-head { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; margin-bottom: .35rem; }
 .mc-field-name { color: var(--text-heading, #f1f5f9); font-weight: 700; font-size: .9rem; }
-.mc-tag { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted, #94a3b8); }
+.mc-tag { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted, #94a3b8); }
 .mc-field.is-pinned .mc-tag { color: var(--accent-amber, #eab308); }
 .mc-field.is-computed .mc-tag { color: var(--accent-emerald, #10b981); }
 .mc-input-wrap { position: relative; display: block; }
@@ -164,7 +165,7 @@ html.theme-light .mc-table tr.is-loss td { color: #dc2626; }
 .mp-fgrid { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
 .mp-fcard {
   border-radius: .9rem; padding: .9rem 1rem; background: var(--bg-primary, #111827);
-  border: 1px solid var(--border-color, #26344d); border-left: 4px solid var(--accent-amber, #eab308);
+  border: 1px solid var(--border-color, #26344d);
 }
 .mp-fterm { color: var(--accent-amber, #eab308); font-weight: 800; font-size: 1rem; margin-bottom: .3rem; }
 .mp-fexpr { color: var(--text-heading, #f1f5f9); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9rem; line-height: 1.45; }
@@ -180,8 +181,8 @@ html.theme-light .mc-table tr.is-loss td { color: #dc2626; }
 
 /* Marketplace preset block (marketplace calculator pages) */
 .mc-market {
-  display: grid; gap: .6rem; border: 1px solid var(--border-color, #26344d); border-radius: .85rem;
-  padding: .75rem .8rem .8rem; background: var(--bg-elevated, #182235);
+  display: grid; gap: .6rem; border: 0; border-bottom: 1px solid var(--border-color, #26344d); border-radius: 0;
+  padding: 0 0 1rem; background: transparent;
 }
 .mc-market-head { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
 .mc-market-title { color: var(--text-heading, #f1f5f9); font-weight: 700; font-size: .9rem; }

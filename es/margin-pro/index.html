@@ -230,7 +230,7 @@
   <script src="../../assets/js/margin-calc.js" defer></script>
   <link rel="stylesheet" href="/assets/css/tailwind.css">
 </head>
-<body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
+<body data-app="margin-pro" class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
 
   <!-- Navigation -->
   <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
@@ -270,13 +270,11 @@
     <!-- HERO -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
-          Calculadora online gratis + app Android
-        </div>
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
           Calculadora de margen: <br>
           <span class="text-brand-amber">precio, margen y markup con 2 números.</span>
         </h1>
+        <p class="hero-for">Calculadora online gratis + app Android</p>
         <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
           ¿Sabes el costo y quieres un 30 % de margen? ¿Sabes el precio y el markup? Ingresa dos valores y verás el resto, con IVA incluido o aparte. Para las comisiones de Mercado Libre, Amazon o eBay y los impuestos, usa la app gratuita Margin Pro.
         </p>
@@ -319,7 +317,7 @@
     </section>
 
     <!-- MARGIN VS MARKUP -->
-    <section id="formulas" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-6">
+    <section id="formulas" class="space-y-6">
       <div class="max-w-3xl space-y-2">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Margen y markup: fórmulas y ejemplos</h2>
         <p class="text-sm text-slate-400">Los dos expresan la ganancia en porcentaje, pero sobre una base distinta. Confundirlos es el error de precios más común.</p>
@@ -364,32 +362,32 @@
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🏪</div>
+          <div class="feat-ico">🏪</div>
           <h3 class="text-base font-bold text-white">Comisiones de marketplaces</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Mercado Libre (México y Argentina), Amazon, eBay y Etsy, además de marketplaces locales de otros países. Incluye la tarifa fija por pedido y el IVA sobre las comisiones.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🧾</div>
+          <div class="feat-ico">🧾</div>
           <h3 class="text-base font-bold text-white">IVA e impuestos de más de 60 países</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Tu país se detecta automáticamente. IVA incluido o aparte, impuesto sobre ingresos o sobre ganancia, regímenes detallados para 11 países.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🏷️</div>
+          <div class="feat-ico">🏷️</div>
           <h3 class="text-base font-bold text-white">Tabla de descuentos y gráfico</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Cada descuento del 0 al 100 % con precio, ganancia y margen. El gráfico muestra dónde la ganancia llega a cero. Elige un descuento y úsalo como nuevo precio.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">⚖️</div>
+          <div class="feat-ico">⚖️</div>
           <h3 class="text-base font-bold text-white">Comparar marketplaces</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Nuevo en 3.3: la pestaña «Mercados» muestra la ganancia del mismo producto en cada marketplace lado a lado. Comparación completa en Pro o gratis 24 horas tras un video corto.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📦</div>
+          <div class="feat-ico">📦</div>
           <h3 class="text-base font-bold text-white">Lotes, envío y tus presets</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Cantidad, envío y empaque por pedido, con la ganancia de todo el lote en una línea. Guarda hasta 20 presets propios de comisiones e impuestos.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📑</div>
+          <div class="feat-ico">📑</div>
           <h3 class="text-base font-bold text-white">Historial, 15 idiomas, tema oscuro</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Cada cálculo se guarda y se puede buscar. Pro hace una copia de seguridad del historial en un archivo y la restaura en un teléfono nuevo.</p>
         </div>
@@ -397,7 +395,7 @@
     </section>
 
     <!-- WEB vs APP -->
-    <section class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-4">
+    <section class="space-y-4">
       <h2 class="text-2xl font-extrabold text-white">¿Calculadora online o app?</h2>
       <div class="overflow-x-auto">
         <table class="mp-table">

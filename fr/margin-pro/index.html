@@ -230,7 +230,7 @@
   <script src="../../assets/js/margin-calc.js" defer></script>
   <link rel="stylesheet" href="/assets/css/tailwind.css">
 </head>
-<body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
+<body data-app="margin-pro" class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
 
   <!-- Navigation -->
   <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
@@ -270,13 +270,11 @@
     <!-- HERO -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
-          Calculateur en ligne gratuit + appli Android
-        </div>
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
           Calcul de marge : <br>
           <span class="text-brand-amber">prix, taux de marge et taux de marque avec 2 chiffres.</span>
         </h1>
+        <p class="hero-for">Calculateur en ligne gratuit + appli Android</p>
         <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
           Vous connaissez le coût d'achat et visez 30 % de taux de marque ? Vous connaissez le prix et le taux de marge ? Saisissez deux valeurs et voyez le reste, en HT ou TTC. Pour les frais Etsy, Amazon, eBay ou Cdiscount et les impôts, utilisez l'appli gratuite Margin Pro.
         </p>
@@ -319,7 +317,7 @@
     </section>
 
     <!-- MARGIN VS MARKUP -->
-    <section id="formulas" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-6">
+    <section id="formulas" class="space-y-6">
       <div class="max-w-3xl space-y-2">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Taux de marge et taux de marque : formules et exemples</h2>
         <p class="text-sm text-slate-400">Les deux expriment la marge en pourcentage, mais pas sur la même base. Les confondre est l'erreur de prix la plus fréquente.</p>
@@ -366,32 +364,32 @@
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🏪</div>
+          <div class="feat-ico">🏪</div>
           <h3 class="text-base font-bold text-white">Frais des plateformes intégrés</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Cdiscount, Amazon, eBay et Etsy avec des frais locaux en euros, plus les plateformes de nombreux autres pays. Frais fixes par commande et TVA sur les frais pour les vendeurs non assujettis compris.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🧾</div>
+          <div class="feat-ico">🧾</div>
           <h3 class="text-base font-bold text-white">TVA et impôts pour plus de 60 pays</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Votre pays est détecté automatiquement. Prix TTC ou HT, micro-entreprise, impôt sur le chiffre d'affaires ou sur le bénéfice, régimes détaillés pour 11 pays.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🏷️</div>
+          <div class="feat-ico">🏷️</div>
           <h3 class="text-base font-bold text-white">Tableau des remises et graphique</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Chaque remise de 0 à 100 % avec prix, bénéfice et marge. Le graphique montre où le bénéfice tombe à zéro. Choisissez une remise et appliquez-la comme nouveau prix.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">⚖️</div>
+          <div class="feat-ico">⚖️</div>
           <h3 class="text-base font-bold text-white">Comparer les plateformes</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Nouveau dans la 3.3 : l'onglet « Plateformes » affiche côte à côte le bénéfice du même produit sur chaque plateforme. Comparaison complète dans Pro ou gratuite 24 heures après une courte vidéo.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📦</div>
+          <div class="feat-ico">📦</div>
           <h3 class="text-base font-bold text-white">Lots, livraison et vos modèles</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Quantité, livraison et emballage par commande, avec le bénéfice du lot entier sur une ligne. Enregistrez jusqu'à 20 modèles de frais et d'impôts.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📑</div>
+          <div class="feat-ico">📑</div>
           <h3 class="text-base font-bold text-white">Historique, 15 langues, thème sombre</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Chaque calcul est enregistré et consultable par recherche. Pro sauvegarde l'historique dans un fichier et le restaure sur un nouveau téléphone.</p>
         </div>
@@ -399,7 +397,7 @@
     </section>
 
     <!-- WEB vs APP -->
-    <section class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-4">
+    <section class="space-y-4">
       <h2 class="text-2xl font-extrabold text-white">Calculateur en ligne ou appli ?</h2>
       <div class="overflow-x-auto">
         <table class="mp-table">

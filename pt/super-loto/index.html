@@ -190,7 +190,7 @@
   <script src="../../assets/js/site-core.js"></script>
   <link rel="stylesheet" href="../../assets/css/tailwind.css">
 </head>
-<body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
+<body data-app="super-loto" class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
 
   <!-- Navigation -->
   <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
@@ -232,14 +232,12 @@
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
-          Três loterias: Ucrânia 6/52, Turquia 6/60 e 6/90
-        </div>
-
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
           Gerador de números e estatísticas de sorteios. <br>
           <span class="text-brand-amber">Para Super Loto 6/52, Süper Loto 6/60 e Sayısal Loto 6/90.</span>
         </h1>
+
+        <p class="hero-for">Três loterias: Ucrânia 6/52, Turquia 6/60 e 6/90</p>
 
         <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
           Escolha uma loteria e o app adapta o volante de números, o arquivo de resultados e as estatísticas: Super Loto (Ucrânia, 6 de 52, mais de 2.670 sorteios desde 2001), Süper Loto (Turquia, 6 de 60, mais de 990 sorteios desde 2 de ago. de 2020) ou Çılgın Sayısal Loto (Turquia, 6 de 90, cerca de 1.000 sorteios desde 3 de ago. de 2020). Gere palpites aleatórios, escolha dezenas com uma das 4 estratégias estatísticas ou digite as suas e veja com que frequência cada número já foi sorteado.
@@ -288,7 +286,7 @@
     </section>
 
     <!-- HOW IT WORKS -->
-    <section id="how" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-8 scroll-mt-24">
+    <section id="how" class="space-y-8 scroll-mt-24">
       <div class="text-center max-w-2xl mx-auto space-y-2">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Como funciona</h2>
         <p class="text-sm text-slate-400">Três passos entre escolher a loteria e salvar seu palpite.</p>
@@ -324,37 +322,37 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🎲</div>
+          <div class="feat-ico">🎲</div>
           <h3 class="text-base font-bold text-white">Três loterias</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Super Loto 6/52 da Ucrânia e Süper Loto 6/60 e Çılgın Sayısal Loto 6/90 da Turquia, cada uma com seu próprio volante, arquivo de resultados, estatísticas e jogos salvos.</p>
         </div>
 
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🔥</div>
+          <div class="feat-ico">🔥</div>
           <h3 class="text-base font-bold text-white">Escolha inteligente: 4 estratégias</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Mais quentes, Mais frios, Equilíbrio (3 quentes + 3 frios) ou Atrasados — em todo o histórico, nos últimos 100 ou 50 sorteios. Uma forma estatística de escolher números, não uma previsão.</p>
         </div>
 
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📊</div>
+          <div class="feat-ico">📊</div>
           <h3 class="text-base font-bold text-white">Estatísticas: Mapa de calor, Ranking, Top</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Um mapa de calor de todas as dezenas, ranking de frequência e o Top 10 dos números mais quentes e mais frios. Na loteria ucraniana, também filtra por globo (A/B) e conjunto de bolas (1–4).</p>
         </div>
 
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🗂️</div>
+          <div class="feat-ico">🗂️</div>
           <h3 class="text-base font-bold text-white">Arquivo de resultados offline</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Mais de 2.670 sorteios da Super Loto desde 2001, mais de 990 sorteios da Süper Loto e cerca de 1.000 da Çılgın Sayısal Loto desde agosto de 2020 já vêm integrados no app. Novos resultados são baixados automaticamente.</p>
         </div>
 
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🔔</div>
+          <div class="feat-ico">🔔</div>
           <h3 class="text-base font-bold text-white">Notificações de novos sorteios</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Receba notificações opcionais assim que saírem os resultados de um novo concurso da sua loteria. No dia do sorteio, um lembrete 3 horas antes se você ainda não abriu o app. Ative ou desative os alertas de cada loteria nas Configurações.</p>
         </div>
 
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📝</div>
+          <div class="feat-ico">📝</div>
           <h3 class="text-base font-bold text-white">Jogos salvos e temas</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Salve palpites com data e anotações. Tema claro, escuro ou do sistema, 4 paletas de cores; os anúncios podem ser removidos com uma compra única Premium.</p>
         </div>

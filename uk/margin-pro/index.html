@@ -230,7 +230,7 @@
   <script src="../../assets/js/margin-calc.js" defer></script>
   <link rel="stylesheet" href="/assets/css/tailwind.css">
 </head>
-<body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
+<body data-app="margin-pro" class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
 
   <!-- Navigation -->
   <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
@@ -270,13 +270,11 @@
     <!-- HERO -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
-          Безкоштовний калькулятор онлайн + застосунок
-        </div>
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
           Калькулятор маржі: <br>
           <span class="text-brand-amber">ціна, маржа й націнка з будь-яких 2 чисел.</span>
         </h1>
+        <p class="hero-for">Безкоштовний калькулятор онлайн + застосунок</p>
         <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
           Знаєте собівартість і хочете 30 % маржі? Знаєте ціну й націнку? Введіть будь-які два значення й побачите решту, з ПДВ включено або зверху. Комісії Prom, Rozetka, OLX і податки ФОП рахує безкоштовний застосунок Margin Pro.
         </p>
@@ -319,7 +317,7 @@
     </section>
 
     <!-- MARGIN VS MARKUP -->
-    <section id="formulas" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-6">
+    <section id="formulas" class="space-y-6">
       <div class="max-w-3xl space-y-2">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Маржа й націнка: формули та приклади</h2>
         <p class="text-sm text-slate-400">Обидві показують прибуток у відсотках, але від різної бази. Плутати їх — найчастіша помилка в ціноутворенні.</p>
@@ -364,32 +362,32 @@
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🏪</div>
+          <div class="feat-ico">🏪</div>
           <h3 class="text-base font-bold text-white">Комісії майданчиків</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Prom, Rozetka, OLX, Kasta, а також Etsy, Amazon, eBay і місцеві майданчики інших країн. Фіксована комісія за замовлення й ПДВ на комісію для ФОП без ПДВ враховані.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🧾</div>
+          <div class="feat-ico">🧾</div>
           <h3 class="text-base font-bold text-white">ПДВ і податки ФОП</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">ФОП 1–3 групи, загальна система, ТОВ, ПДВ включено або зверху, податок з виручки чи з прибутку. Ставки для понад 60 країн, детальні режими для 11.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🏷️</div>
+          <div class="feat-ico">🏷️</div>
           <h3 class="text-base font-bold text-white">Таблиця знижок і графік</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Кожна знижка від 0 до 100 % з ціною, прибутком і маржею. Графік показує, де прибуток падає до нуля. Оберіть знижку й зробіть її новою ціною.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">⚖️</div>
+          <div class="feat-ico">⚖️</div>
           <h3 class="text-base font-bold text-white">Порівняння майданчиків</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Нове в 3.3: вкладка «Майданчики» показує прибуток того самого товару на кожному майданчику поруч. Повне порівняння в Pro або безкоштовно на 24 години після короткого відео.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📦</div>
+          <div class="feat-ico">📦</div>
           <h3 class="text-base font-bold text-white">Партії, доставка, свої пресети</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Кількість, доставка й пакування на замовлення, прибуток з усієї партії одним рядком. До 20 власних пресетів комісій і податків.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📑</div>
+          <div class="feat-ico">📑</div>
           <h3 class="text-base font-bold text-white">Історія, 15 мов, темна тема</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Кожен розрахунок зберігається, є пошук. Pro зберігає історію у файл і відновлює її на новому телефоні.</p>
         </div>
@@ -397,7 +395,7 @@
     </section>
 
     <!-- WEB vs APP -->
-    <section class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-4">
+    <section class="space-y-4">
       <h2 class="text-2xl font-extrabold text-white">Калькулятор онлайн чи застосунок?</h2>
       <div class="overflow-x-auto">
         <table class="mp-table">

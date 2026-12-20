@@ -185,7 +185,7 @@
   <script src="../../assets/js/site-core.js"></script>
   <link rel="stylesheet" href="/assets/css/tailwind.css">
 </head>
-<body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
+<body data-app="super-loto" class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
 
   <!-- Navigation -->
   <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
@@ -227,14 +227,12 @@
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
-          Три лотереї: Україна 6/52, Туреччина 6/60 і 6/90
-        </div>
-
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
           Генератор комбінацій та статистика тиражів. <br>
           <span class="text-brand-amber">Для «Супер Лото» 6/52, Süper Loto 6/60 і Sayısal Loto 6/90.</span>
         </h1>
+
+        <p class="hero-for">Три лотереї: Україна 6/52, Туреччина 6/60 і 6/90</p>
 
         <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
           Оберіть лотерею — і застосунок підлаштує сітку чисел, архів тиражів і статистику: «Супер Лото» (Україна, 6 з 52, понад 2670 тиражів з 2001 року) Süper Loto (Туреччина, 6 з 60, понад 990 тиражів з 02.08.2020) або Çılgın Sayısal Loto (Туреччина, 6 з 90, близько 1000 тиражів з 03.08.2020). Генеруйте випадкові комбінації, обирайте числа за однією з 4 статистичних стратегій, вводьте власні та дивіться, як часто кожне число випадало раніше.
@@ -283,7 +281,7 @@
     </section>
 
     <!-- HOW IT WORKS -->
-    <section id="how" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-8 scroll-mt-24">
+    <section id="how" class="space-y-8 scroll-mt-24">
       <div class="text-center max-w-2xl mx-auto space-y-2">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Як це працює</h2>
         <p class="text-sm text-slate-400">Три кроки — від вибору лотереї до збереженої комбінації.</p>
@@ -319,37 +317,37 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🎲</div>
+          <div class="feat-ico">🎲</div>
           <h3 class="text-base font-bold text-white">Три лотереї</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Українська «Супер Лото» 6/52 і турецькі Süper Loto 6/60 та Çılgın Sayısal Loto 6/90: для кожної — своя сітка чисел, архів тиражів, статистика та список збережених квитків. Які з них показувати, обираєте в Налаштуваннях.</p>
         </div>
 
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🔥</div>
+          <div class="feat-ico">🔥</div>
           <h3 class="text-base font-bold text-white">Розумний вибір: 4 стратегії</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">«Найгарячіші», «Найхолодніші», «Баланс» (3 гарячі + 3 холодні) або «Давно не випадали» — за весь час, останні 100 чи 50 тиражів. Це спосіб обрати числа за статистикою, а не прогноз.</p>
         </div>
 
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📊</div>
+          <div class="feat-ico">📊</div>
           <h3 class="text-base font-bold text-white">Статистика: Карта, Рейтинг і Топ</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Теплова карта всіх чисел, рейтинг за частотою та ТОП-10 гарячих і холодних. Для української лотереї — ще й фільтри за лототроном (А/Б) і комплектом кульок (1–4).</p>
         </div>
 
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🗂️</div>
+          <div class="feat-ico">🗂️</div>
           <h3 class="text-base font-bold text-white">Архів результатів офлайн</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Понад 2670 тиражів «Супер Лото» з 2001 року, понад 990 тиражів Süper Loto і близько 1000 тиражів Çılgın Sayısal Loto з серпня 2020 року вбудовані в застосунок. Нові результати підвантажуються автоматично.</p>
         </div>
 
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🔔</div>
+          <div class="feat-ico">🔔</div>
           <h3 class="text-base font-bold text-white">Сповіщення та нагадування</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">За бажанням застосунок повідомить про результати нового тиражу, а в день тиражу нагадає за 3 години, якщо ви ще не відкривали його того дня. Сповіщення вмикаються й вимикаються окремо для кожної лотереї в Налаштуваннях.</p>
         </div>
 
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📝</div>
+          <div class="feat-ico">📝</div>
           <h3 class="text-base font-bold text-white">Збережені квитки та оформлення</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Зберігайте комбінації з датою й примітками. Світла, темна або системна тема, 4 колірні палітри; рекламу можна вимкнути разовою покупкою Premium.</p>
         </div>

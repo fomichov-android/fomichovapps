@@ -222,7 +222,7 @@
   <script src="../../../assets/js/margin-calc.js" defer></script>
   <link rel="stylesheet" href="../../../assets/css/tailwind.css">
 </head>
-<body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
+<body data-app="margin-pro" class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
 
   <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
@@ -254,13 +254,11 @@
     <!-- HERO -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
-          Etsy · Deutschland · Stand Dezember 2026
-        </div>
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
           Etsy Gebühren Rechner: <br>
           <span class="text-brand-amber">Gewinn pro Bestellung</span>
         </h1>
+        <p class="hero-for">Etsy · Deutschland · Stand Dezember 2026</p>
         <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
           Dieser Etsy Gebühren Rechner ist auf Shops mit Bankkonto in Deutschland eingestellt. Er zieht 6,5 % Transaktionsgebühr und 4 % plus 0,30 € für die Zahlungsabwicklung vom Betrag samt Versand ab, dazu MwSt. und deine Versandkosten, und zeigt, was dir bleibt.
         </p>
@@ -304,7 +302,7 @@
     </section>
 
     <!-- FEES -->
-    <section id="fees" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-6">
+    <section id="fees" class="space-y-6">
       <div class="max-w-3xl space-y-2">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Welche Gebühren nimmt Etsy in Deutschland?</h2>
         <p class="text-sm text-slate-400">Pro Verkauf zahlst du zwei Gebühren: die Transaktionsgebühr von 6,5 % und die Gebühr für die Zahlungsabwicklung von 4 % plus 0,30 €. Beide fallen auf den Artikelpreis plus Versand an. Dazu kommt die Einstellgebühr von 0,20 US-Dollar pro Angebot.</p>
@@ -388,17 +386,17 @@
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🏷️</div>
+          <div class="feat-ico">🏷️</div>
           <h3 class="text-base font-bold text-white">Vorlage Etsy</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Einmal Etsy wählen, und jede Berechnung enthält Verkaufsgebühr, fixe Gebühr und MwSt. auf Gebühren.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🔁</div>
+          <div class="feat-ico">🔁</div>
           <h3 class="text-base font-bold text-white">2 von 5 Werten</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Einkaufspreis und Verkaufspreis eingeben oder Einkaufspreis und Zielmarge, der Rest wird berechnet.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📉</div>
+          <div class="feat-ico">📉</div>
           <h3 class="text-base font-bold text-white">Rabatte und Break-even</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Gewinn bei jedem Rabatt und der niedrigste Preis, der Kosten und Gebühren noch deckt.</p>
         </div>

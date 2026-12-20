@@ -1,12 +1,13 @@
 /* Online unit price calculator (Price Comparator pages). Uses comfort-theme.css variables. */
 .pc-calc {
-  background: var(--bg-elevated, #182235);
-  border: 1px solid var(--accent-amber, #eab308);
-  border-radius: 1rem;
-  padding: 1.5rem;
-  box-shadow: var(--shadow-card, none);
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--border-color, #26344d);
+  border-radius: 0;
+  padding: 1.25rem 0 0;
+  box-shadow: none;
 }
-@media (min-width: 640px) { .pc-calc { padding: 2.25rem; } }
+@media (min-width: 640px) { .pc-calc { padding: 2.25rem 0 0; } }
 .pc-calc .pc-title {
   color: var(--text-heading, #f1f5f9);
   font-size: 1.5rem; line-height: 1.25; font-weight: 800; margin: 0 0 .5rem;

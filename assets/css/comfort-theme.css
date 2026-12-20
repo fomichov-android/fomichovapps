@@ -50,9 +50,6 @@ html {
 body {
   background-color: var(--bg-primary) !important;
   color: var(--text-body) !important;
-  background-image: radial-gradient(ellipse 80% 50% at 50% -15%, rgba(56, 189, 248, 0.07), transparent),
-                    radial-gradient(ellipse 60% 40% at 85% 10%, rgba(234, 179, 8, 0.05), transparent);
-  background-attachment: fixed;
   transition: background-color 0.25s ease, color 0.25s ease;
   overflow-x: hidden;
   line-height: 1.65;
@@ -106,7 +103,7 @@ body .from-\[\#131d31\] {
 body .bg-brand-amber {
   background-color: var(--accent-amber) !important;
   color: var(--accent-amber-text) !important;
-  box-shadow: 0 4px 14px rgba(234, 179, 8, 0.22);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 body .bg-brand-amber:hover {
   background-color: var(--accent-amber-hover) !important;
@@ -281,3 +278,160 @@ html.theme-light .text-yellow-400 {
 .mp-lang a:hover { background: var(--bg-subtle, #0e1523); color: var(--text-heading, #f1f5f9); }
 .mp-lang span.is-current { background: var(--accent-amber, #eab308); color: var(--accent-amber-text, #0f172a); font-weight: 700; }
 
+
+/* ==========================================================================
+   Design fixes after the Impeccable audit (Dec 2026)
+   ========================================================================== */
+
+/* Small text: nothing below 12px, small labels in normal case */
+body .text-\[10px\],
+body .text-\[11px\] {
+  font-size: 12px !important;
+  line-height: 1.35 !important;
+}
+body .text-\[10px\].uppercase,
+body .text-\[11px\].uppercase {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+/* Contrast: slate-500/600 text was about 3.3:1 on dark cards */
+body .text-slate-500,
+body .text-slate-600 {
+  color: var(--text-muted) !important;
+}
+
+/* Audience line under the hero headline (was a pill above it) */
+.hero-for {
+  margin: 0;
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Card inside card: a section that holds its own cards drops its outer frame */
+body section.rounded-2xl.bg-brand-card:has(.rounded-xl[class*="border"], .rounded-2xl[class*="border"], .mp-xcard) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Feature cards: the emoji sits beside the title, not in its own tile above it */
+body .bg-brand-card:has(> .feat-ico:first-child) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: .6rem;
+  align-items: center;
+}
+.feat-ico { font-size: 1.3rem; line-height: 1; }
+body .bg-brand-card:has(> .feat-ico:first-child) > h3 { margin-top: 0 !important; }
+body .bg-brand-card:has(> .feat-ico:first-child) > :not(:first-child):not(h3) { grid-column: 1 / -1; }
+
+/* Calculator pages on phones: the calculator comes right after the intro, the phone mockup is dropped */
+@media (max-width: 1023px) {
+  body:has(#calculator) main > section:first-child > div.lg\:col-span-5 { display: none; }
+}
+
+/* Comparison table on phones: one block per app instead of a sideways-scrolling table */
+@media (max-width: 767px) {
+  .comparison-table thead { display: none; }
+  .comparison-table,
+  .comparison-table tbody,
+  .comparison-table tr,
+  .comparison-table td { display: block; width: 100%; }
+  .comparison-table tr { padding: .9rem 1rem; border-bottom: 1px solid var(--border-color); }
+  .comparison-table tr:last-child { border-bottom: none; }
+  .comparison-table td { padding: .25rem 0; border: 0; }
+  .comparison-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .comparison-table td:first-child { font-size: 1rem; padding-bottom: .4rem; }
+  .comparison-table td:first-child::before { display: none; }
+  .comparison-table tr:hover td { background-color: transparent; }
+}
+
+/* --------------------------------------------------------------------------
+   Each app page gets its own accent (from its icon). The home page keeps gold.
+   -------------------------------------------------------------------------- */
+body[data-app] .bg-amber-500\/10 { background-color: color-mix(in srgb, var(--accent-amber) 12%, transparent) !important; }
+body[data-app] .border-amber-500\/30 { border-color: color-mix(in srgb, var(--accent-amber) 35%, transparent) !important; }
+body[data-app] .border-amber-500\/40,
+body[data-app] .border-brand-amber\/40 { border-color: color-mix(in srgb, var(--accent-amber) 45%, transparent) !important; }
+body[data-app] .border-amber-500\/60,
+body[data-app] .border-brand-amber\/50 { border-color: color-mix(in srgb, var(--accent-amber) 60%, transparent) !important; }
+body[data-app] .hover\:border-brand-amber:hover { border-color: var(--accent-amber) !important; }
+body[data-app] .hover\:text-brand-amber:hover { color: var(--accent-amber) !important; }
+body[data-app] .text-amber-400 { color: var(--accent-amber) !important; }
+body[data-app] .bg-brand-amber:hover,
+body[data-app] .hover\:bg-brand-amberHover:hover { background-color: var(--accent-amber-hover) !important; }
+
+body[data-app="mover-erp"] { --accent-amber: #fb923c; --accent-amber-hover: #f97316; --accent-amber-text: #1c0a00; }
+html.theme-light body[data-app="mover-erp"] { --accent-amber: #c2410c; --accent-amber-hover: #9a3412; --accent-amber-text: #ffffff; }
+
+body[data-app="margin-pro"] { --accent-amber: #7dd3fc; --accent-amber-hover: #38bdf8; --accent-amber-text: #082f49; }
+html.theme-light body[data-app="margin-pro"] { --accent-amber: #0369a1; --accent-amber-hover: #075985; --accent-amber-text: #ffffff; }
+
+body[data-app="expense-sheet"] { --accent-amber: #22d3ee; --accent-amber-hover: #06b6d4; --accent-amber-text: #042f36; }
+html.theme-light body[data-app="expense-sheet"] { --accent-amber: #0e7490; --accent-amber-hover: #155e75; --accent-amber-text: #ffffff; }
+
+body[data-app="price-comparator"] { --accent-amber: #a3e635; --accent-amber-hover: #84cc16; --accent-amber-text: #1a2e05; }
+html.theme-light body[data-app="price-comparator"] { --accent-amber: #4d7c0f; --accent-amber-hover: #3f6212; --accent-amber-text: #ffffff; }
+
+body[data-app="phrasal-verbs"] { --accent-amber: #a5b4fc; --accent-amber-hover: #818cf8; --accent-amber-text: #1e1b4b; }
+html.theme-light body[data-app="phrasal-verbs"] { --accent-amber: #4338ca; --accent-amber-hover: #3730a3; --accent-amber-text: #ffffff; }
+
+/* Linear Cutting: the app's blueprint look ("Креслення"): navy paper, dot grid, drawn lines, square corners */
+body[data-app="linear-cutting"] {
+  --bg-primary: #0f2346;
+  --bg-elevated: #132a52;
+  --bg-card-hover: #173060;
+  --bg-subtle: #0c1d3b;
+  --border-color: #3a5584;
+  --border-highlight: #5d78a8;
+  --text-heading: #eef2fa;
+  --text-body: #d3ddef;
+  --text-muted: #afc0dd;
+  --accent-amber: #ffc107;
+  --accent-amber-hover: #e6ad00;
+  --accent-amber-text: #1b1400;
+  --accent-blue: #8fc8ff;
+  --header-bg: rgba(15, 35, 70, 0.92);
+  --shadow-card: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.2px) !important;
+  background-size: 22px 22px !important;
+}
+html.theme-light body[data-app="linear-cutting"] {
+  --bg-primary: #f3f1ea;
+  --bg-elevated: #ffffff;
+  --bg-card-hover: #ebe8df;
+  --bg-subtle: #ebe8df;
+  --border-color: #c9c6bc;
+  --border-highlight: #15171c;
+  --text-heading: #15171c;
+  --text-body: #2b2f36;
+  --text-muted: #4a4f57;
+  --accent-amber: #15171c;
+  --accent-amber-hover: #000000;
+  --accent-amber-text: #f3f1ea;
+  --accent-blue: #0047b3;
+  --header-bg: rgba(243, 241, 234, 0.94);
+  background-image: radial-gradient(rgba(21, 23, 28, 0.08) 1px, transparent 1.2px) !important;
+}
+body[data-app="linear-cutting"] .rounded-xl,
+body[data-app="linear-cutting"] .rounded-2xl,
+body[data-app="linear-cutting"] .rounded-lg { border-radius: 4px !important; }
+body[data-app="linear-cutting"] .text-brand-amber { color: var(--accent-blue) !important; }
+body[data-app="linear-cutting"] .bg-brand-card { background-color: color-mix(in srgb, var(--bg-elevated) 78%, transparent) !important; }
+body[data-app="linear-cutting"] h1,
+body[data-app="linear-cutting"] h2 { letter-spacing: -0.01em; }
+body[data-app="linear-cutting"] .hero-for {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .85rem;
+  color: var(--accent-blue);
+}

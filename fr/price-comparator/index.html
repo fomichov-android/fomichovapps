@@ -197,7 +197,7 @@
   <script src="../../assets/js/price-calc.js" defer></script>
   <link rel="stylesheet" href="../../assets/css/tailwind.css">
 </head>
-<body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
+<body data-app="price-comparator" class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
 
   <!-- Navigation -->
   <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
@@ -240,14 +240,12 @@
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
-          Protégez-vous contre la shrinkflation et les faux bons plans
-        </div>
-
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
           Prix au kilo, au litre ou à la pièce. <br>
           <span class="text-brand-amber">Voyez quel format est vraiment le plus économique.</span>
         </h1>
+
+        <p class="hero-for">Protégez-vous contre la shrinkflation et les faux bons plans</p>
 
         <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
           Bouteille de 870 ml ou de 1 litre ? Plaquette de beurre de 180 g ou 200 g ? Saisissez le prix et la quantité en grammes, millilitres ou pièces : le calculateur affiche instantanément le vrai prix unitaire au kilo ou au litre, met en avant l'offre la plus avantageuse et révèle l'écart exact en pourcentage sans calcul mental.
@@ -303,7 +301,7 @@
     </section>
 
     <!-- HOW TO CALCULATE (formula) -->
-    <section id="how-to-calculate" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10">
+    <section id="how-to-calculate">
       <div class="max-w-3xl mx-auto space-y-4">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Comment calculer le prix au kilo : formule et exemple</h2>
         <p class="text-sm text-slate-300 leading-relaxed">Divisez le prix par le poids en grammes puis multipliez par 1000. Pour les liquides, le principe est identique : prix ÷ millilitres × 1000 donne le prix au litre.</p>
@@ -320,7 +318,7 @@
     </section>
 
     <!-- BEFORE / AFTER / REAL LIFE PAIN -->
-    <section id="logic" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-8">
+    <section id="logic" class="space-y-8">
       <div class="text-center max-w-2xl mx-auto space-y-2">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Comment les astuces marketing vous font payer plus cher</h2>
         <p class="text-sm text-slate-400">Les fabricants augmentent rarement leurs tarifs frontalement : ils réduisent discrètement le poids ou le volume de l'emballage (shrinkflation).</p>
@@ -384,7 +382,7 @@
 
         <!-- Card 1 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             ⚖️
           </div>
           <h3 class="text-base font-bold text-white">Le juste prix pour 1 kg, 1 L ou 1 pce</h3>
@@ -395,7 +393,7 @@
 
         <!-- Card 2 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             📊
           </div>
           <h3 class="text-base font-bold text-white">Comparez jusqu'à 5 articles</h3>
@@ -406,7 +404,7 @@
 
         <!-- Card 3 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             📝
           </div>
           <h3 class="text-base font-bold text-white">Historique des calculs et modification</h3>
@@ -417,7 +415,7 @@
 
         <!-- Card 4 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             📴
           </div>
           <h3 class="text-base font-bold text-white">Fonctionnement 100 % hors ligne</h3>
@@ -428,7 +426,7 @@
 
         <!-- Card 5 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             💾
           </div>
           <h3 class="text-base font-bold text-white">Sauvegarde et restauration (PRO)</h3>
@@ -439,7 +437,7 @@
 
         <!-- Card 6 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             🔒
           </div>
           <h3 class="text-base font-bold text-white">Aucune inscription</h3>

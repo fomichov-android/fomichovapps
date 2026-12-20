@@ -181,7 +181,7 @@
   <script src="../../assets/js/site-core.js"></script>
   <link rel="stylesheet" href="../../assets/css/tailwind.css">
 </head>
-<body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
+<body data-app="linear-cutting" class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
 
   <!-- Navigation -->
   <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
@@ -224,14 +224,12 @@
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
-          Metal İmalatçıları, PVC/Alüminyum Doğramacılar, Kaynakçılar ve Marangozlar İçin
-        </div>
-
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
           Fire kaybını en aza indirin — <br>
           <span class="text-brand-amber">malzeme verimliliğini en üst düzeye çıkarın.</span>
         </h1>
+
+        <p class="hero-for">Metal İmalatçıları, PVC/Alüminyum Doğramacılar, Kaynakçılar ve Marangozlar İçin</p>
 
         <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
           Kare ve dikdörtgen kutu profiller, alüminyum ve PVC doğrama profilleri, yuvarlak borular, inşaat demiri ve kereste için profesyonel 1D kesim optimizasyonu. 45° ve 90° gönye açılarını, testere bıçağı kalınlığını ve boy başı temizleme payını ayarlayın; depo tam boylarını ve kullanılabilir fireleri yönetin; saniyeler içinde atölyeye hazır PDF kesim şemaları ve Excel tabloları oluşturun.
@@ -274,7 +272,7 @@
     </section>
 
     <!-- BEFORE / AFTER / WORKSHOP REALITY -->
-    <section id="logic" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-8">
+    <section id="logic" class="space-y-8">
       <div class="text-center max-w-2xl mx-auto space-y-2">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Göz Kararı Kesim Neden Pahalı Kayıplara Yol Açar?</h2>
         <p class="text-sm text-slate-400">Çelik profil, alüminyum ve PVC doğrama fiyatları sürekli artıyor. Hesaba katılmayan her 45° gönye kesim veya depoda unutulan her kullanılabilir parça, doğrudan kâr marjınızı eritir.</p>
@@ -338,7 +336,7 @@
 
         <!-- Card 1 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             📐
           </div>
           <h3 class="text-base font-bold text-white">45°/90° Gönye Kesim, Testere Payı ve 4 Profil Tipi</h3>
@@ -349,7 +347,7 @@
 
         <!-- Card 2 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             📦
           </div>
           <h3 class="text-base font-bold text-white">Depo Stoğu, Fireler ve İşlem Geçmişi</h3>
@@ -360,7 +358,7 @@
 
         <!-- Card 3 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             📊
           </div>
           <h3 class="text-base font-bold text-white">PDF Kesim Şemaları ve Excel Dışa Aktarma</h3>
@@ -371,7 +369,7 @@
 
         <!-- Card 4 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             ⚡
           </div>
           <h3 class="text-base font-bold text-white">Algoritmaları Tek Dokunuşla Karşılaştırın</h3>
@@ -382,7 +380,7 @@
 
         <!-- Card 5 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             📴
           </div>
           <h3 class="text-base font-bold text-white">%100 Çevrimdışı ve Excel Kesim Listesi İçe Aktarma</h3>
@@ -393,7 +391,7 @@
 
         <!-- Card 6 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             🔒
           </div>
           <h3 class="text-base font-bold text-white">Yerel Veri Gizliliği ve 12 Dil Desteği</h3>

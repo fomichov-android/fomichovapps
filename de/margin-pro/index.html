@@ -230,7 +230,7 @@
   <script src="../../assets/js/margin-calc.js" defer></script>
   <link rel="stylesheet" href="/assets/css/tailwind.css">
 </head>
-<body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
+<body data-app="margin-pro" class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
 
   <!-- Navigation -->
   <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
@@ -270,13 +270,11 @@
     <!-- HERO -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
-          Kostenloser Online-Rechner + Android-App
-        </div>
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
           Margenrechner: <br>
           <span class="text-brand-amber">Preis, Marge und Aufschlag aus 2 Zahlen.</span>
         </h1>
+        <p class="hero-for">Kostenloser Online-Rechner + Android-App</p>
         <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
           Du kennst den Einkaufspreis und willst 30 % Marge? Du kennst Verkaufspreis und Aufschlag? Gib zwei Werte ein und sieh den Rest, mit MwSt. inklusive oder zuzüglich. Gebühren von Amazon, eBay, Etsy oder Kaufland und Steuern rechnet die kostenlose App Margin Pro mit.
         </p>
@@ -319,7 +317,7 @@
     </section>
 
     <!-- MARGIN VS MARKUP -->
-    <section id="formulas" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-6">
+    <section id="formulas" class="space-y-6">
       <div class="max-w-3xl space-y-2">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Marge und Aufschlag: Formeln und Beispiele</h2>
         <p class="text-sm text-slate-400">Beide zeigen den Gewinn in Prozent, aber mit einer anderen Basis. Sie zu verwechseln ist der häufigste Kalkulationsfehler.</p>
@@ -364,32 +362,32 @@
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🏪</div>
+          <div class="feat-ico">🏪</div>
           <h3 class="text-base font-bold text-white">Marktplatzgebühren eingebaut</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Amazon.de, eBay.de, Etsy und Kaufland mit lokalen Gebühren in Euro, dazu Marktplätze vieler weiterer Länder. Fixgebühr pro Bestellung und MwSt. auf Gebühren für Kleinunternehmer inklusive.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🧾</div>
+          <div class="feat-ico">🧾</div>
           <h3 class="text-base font-bold text-white">MwSt. und Steuern für über 60 Länder</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Dein Land wird automatisch erkannt. MwSt. 19 % oder 7 %, inklusive oder zuzüglich, Kleinunternehmerregelung, Steuer auf Umsatz oder Gewinn, detaillierte Regeln für 11 Länder.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🏷️</div>
+          <div class="feat-ico">🏷️</div>
           <h3 class="text-base font-bold text-white">Rabatttabelle und Break-even-Diagramm</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Jeder Rabatt von 0 bis 100 % mit Preis, Gewinn und Marge. Das Diagramm zeigt, wo der Gewinn auf null fällt. Wähle einen Rabatt und übernimm ihn als neuen Preis.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">⚖️</div>
+          <div class="feat-ico">⚖️</div>
           <h3 class="text-base font-bold text-white">Marktplätze vergleichen</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Neu in 3.3: Der Tab „Märkte“ zeigt den Gewinn desselben Produkts auf jedem Marktplatz nebeneinander. Voller Vergleich in Pro oder 24 Stunden gratis nach einem kurzen Video.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📦</div>
+          <div class="feat-ico">📦</div>
           <h3 class="text-base font-bold text-white">Stückzahl, Versand, eigene Vorlagen</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Menge, Versand und Verpackung pro Bestellung, mit dem Gewinn der ganzen Lieferung in einer Zeile. Bis zu 20 eigene Vorlagen für Gebühren und Steuern.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📑</div>
+          <div class="feat-ico">📑</div>
           <h3 class="text-base font-bold text-white">Verlauf, 15 Sprachen, Dark Mode</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Jede Berechnung wird gespeichert und ist durchsuchbar. Pro sichert den Verlauf in einer Datei und stellt ihn auf einem neuen Handy wieder her.</p>
         </div>
@@ -397,7 +395,7 @@
     </section>
 
     <!-- WEB vs APP -->
-    <section class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-4">
+    <section class="space-y-4">
       <h2 class="text-2xl font-extrabold text-white">Online-Rechner oder App?</h2>
       <div class="overflow-x-auto">
         <table class="mp-table">

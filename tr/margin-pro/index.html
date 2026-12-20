@@ -230,7 +230,7 @@
   <script src="../../assets/js/margin-calc.js" defer></script>
   <link rel="stylesheet" href="../../assets/css/tailwind.css">
 </head>
-<body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
+<body data-app="margin-pro" class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
 
   <!-- Navigation -->
   <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
@@ -270,13 +270,11 @@
     <!-- HERO -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
-          Ücretsiz çevrimiçi hesaplayıcı + Android uygulaması
-        </div>
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
           Kar marjı hesaplayıcı: <br>
           <span class="text-brand-amber">herhangi 2 sayıdan satış fiyatı, marj ve kar oranı.</span>
         </h1>
+        <p class="hero-for">Ücretsiz çevrimiçi hesaplayıcı + Android uygulaması</p>
         <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
           Maliyetinizi biliyor ve %30 kar marjı mı hedefliyorsunuz? Satış fiyatını ve kar oranını mı biliyorsunuz? Herhangi iki değeri girin; KDV dahil veya hariç geri kalanını anında görün. Etsy, Amazon ve eBay komisyonları ile vergiler için ücretsiz Margin Pro uygulamasını kullanın.
         </p>
@@ -319,7 +317,7 @@
     </section>
 
     <!-- MARGIN VS MARKUP -->
-    <section id="formulas" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-6">
+    <section id="formulas" class="space-y-6">
       <div class="max-w-3xl space-y-2">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Kar marjı ve kar oranı (markup) farkı: formüller ve örnekler</h2>
         <p class="text-sm text-slate-400">Her ikisi de karı yüzde olarak gösterir ancak farklı tabanlar kullanır. Bu ikisini birbirine karıştırmak en yaygın fiyatlandırma hatasıdır.</p>
@@ -364,32 +362,32 @@
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🏪</div>
+          <div class="feat-ico">🏪</div>
           <h3 class="text-base font-bold text-white">Dahili pazaryeri komisyonları</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Etsy, Amazon ve eBay hazır şablonlarının yanı sıra yerel ve küresel pazaryerleri: Walmart, TikTok Shop, Amazon.co.uk, Amazon.de, Kaufland, Cdiscount, Allegro, Meesho, Mercado Libre, Mercado Livre, Shopee, Prom, Rozetka, OLX ve daha fazlası. Sipariş başı sabit hizmet bedeli ve komisyon KDV'si dahildir.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🧾</div>
+          <div class="feat-ico">🧾</div>
           <h3 class="text-base font-bold text-white">60+ ülke için KDV ve vergi hesaplama</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Ülkeniz otomatik algılanır. Fiyata dahil veya hariç KDV, GST ya da satış vergisi, ciro veya kar üzerinden vergi hesaplama ve 11 ülke için detaylı vergi rejimleri.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🏷️</div>
+          <div class="feat-ico">🏷️</div>
           <h3 class="text-base font-bold text-white">İndirim tablosu ve başabaş grafiği</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">%0'dan %100'e kadar her indirim oranında yeni fiyat, kar ve marjı görün. Grafik, karın sıfıra düştüğü noktayı gösterir. Bir indirim seçip yeni satış fiyatı olarak atayın.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">⚖️</div>
+          <div class="feat-ico">⚖️</div>
           <h3 class="text-base font-bold text-white">Pazaryerlerini karşılaştırın</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">3.3 sürümünde yeni: Pazarlar sekmesi aynı ürünün her pazaryerindeki net karını yan yana gösterir. Pro sürümde tam karşılaştırma veya kısa bir video izledikten sonra 24 saat ücretsiz.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📦</div>
+          <div class="feat-ico">📦</div>
           <h3 class="text-base font-bold text-white">Parti satışlar, kargo ve kendi şablonlarınız</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Sipariş başına adet, kargo ve paketleme giderlerini girerek tüm partinin toplam karını tek satırda görün. Kendi komisyon ve vergi şablonlarınızdan 20 adede kadar kaydedin.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📑</div>
+          <div class="feat-ico">📑</div>
           <h3 class="text-base font-bold text-white">Hesaplama geçmişi, 15 dil, koyu tema</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Her hesaplama kaydedilir ve aranabilir. Pro sürüm geçmişinizi dosyaya yedekler ve yeni telefonda geri yüklemenizi sağlar.</p>
         </div>
@@ -397,7 +395,7 @@
     </section>
 
     <!-- WEB vs APP -->
-    <section class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-4">
+    <section class="space-y-4">
       <h2 class="text-2xl font-extrabold text-white">Çevrimiçi hesaplayıcı mı, uygulama mı?</h2>
       <div class="overflow-x-auto">
         <table class="mp-table">

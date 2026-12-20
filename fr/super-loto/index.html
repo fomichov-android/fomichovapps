@@ -190,7 +190,7 @@
   <script src="../../assets/js/site-core.js"></script>
   <link rel="stylesheet" href="../../assets/css/tailwind.css">
 </head>
-<body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
+<body data-app="super-loto" class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
 
   <!-- Navigation -->
   <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
@@ -232,14 +232,12 @@
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
-          Trois loteries : Ukraine 6/52, Turquie 6/60 et 6/90
-        </div>
-
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
           Générateur de numéros et statistiques des tirages. <br>
           <span class="text-brand-amber">Pour Super Loto 6/52, Süper Loto 6/60 et Sayısal Loto 6/90.</span>
         </h1>
+
+        <p class="hero-for">Trois loteries : Ukraine 6/52, Turquie 6/60 et 6/90</p>
 
         <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
           Choisissez une loterie et l'appli adapte la grille de numéros, l'archive des tirages et les statistiques : Super Loto (Ukraine, 6 sur 52, plus de 2 670 tirages depuis 2001), Süper Loto (Turquie, 6 sur 60, plus de 990 tirages depuis le 2 août 2020) ou Çılgın Sayısal Loto (Turquie, 6 sur 90, environ 1 000 tirages depuis le 3 août 2020). Générez des combinaisons aléatoires, choisissez vos numéros selon l'une des 4 stratégies statistiques ou saisissez les vôtres et voyez à quelle fréquence chaque numéro est sorti.
@@ -288,7 +286,7 @@
     </section>
 
     <!-- HOW IT WORKS -->
-    <section id="how" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-8 scroll-mt-24">
+    <section id="how" class="space-y-8 scroll-mt-24">
       <div class="text-center max-w-2xl mx-auto space-y-2">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Comment ça marche</h2>
         <p class="text-sm text-slate-400">Trois étapes du choix de la loterie à la combinaison enregistrée.</p>
@@ -324,37 +322,37 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🎲</div>
+          <div class="feat-ico">🎲</div>
           <h3 class="text-base font-bold text-white">Trois loteries</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Super Loto 6/52 d'Ukraine, Süper Loto 6/60 et Çılgın Sayısal Loto 6/90 de Turquie, chacune avec sa propre grille, son archive des tirages, ses statistiques et ses grilles enregistrées.</p>
         </div>
 
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🔥</div>
+          <div class="feat-ico">🔥</div>
           <h3 class="text-base font-bold text-white">Choix intelligent : 4 stratégies</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Les plus sortis, Les moins sortis, Équilibre (3 chauds + 3 froids) ou En retard — sur tout l'historique, les 100 ou les 50 derniers tirages. Une aide statistique pour choisir vos numéros, pas une prédiction.</p>
         </div>
 
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📊</div>
+          <div class="feat-ico">📊</div>
           <h3 class="text-base font-bold text-white">Statistiques : Carte thermique, Classement, Top</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Une carte thermique de tous les numéros, un classement par fréquence et le Top 10 des numéros chauds et froids. Pour la loterie ukrainienne, filtrez aussi par sphère de tirage (A/B) et jeu de boules (1–4).</p>
         </div>
 
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🗂️</div>
+          <div class="feat-ico">🗂️</div>
           <h3 class="text-base font-bold text-white">Archive des résultats hors ligne</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Plus de 2 670 tirages Super Loto depuis 2001, plus de 990 tirages Süper Loto et environ 1 000 tirages Çılgın Sayısal Loto depuis août 2020 sont intégrés à l'appli. Les nouveaux résultats se téléchargent automatiquement.</p>
         </div>
 
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🔔</div>
+          <div class="feat-ico">🔔</div>
           <h3 class="text-base font-bold text-white">Notifications des nouveaux tirages</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Recevez en option une notification dès que les résultats d'un nouveau tirage de votre loterie sont disponibles. Le jour du tirage, un rappel 3 heures avant si vous n'avez pas encore ouvert l'appli. Activez ou désactivez les alertes de chaque loterie dans les Paramètres.</p>
         </div>
 
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📝</div>
+          <div class="feat-ico">📝</div>
           <h3 class="text-base font-bold text-white">Grilles sauvegardées et thèmes</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Enregistrez vos combinaisons avec date et notes. Thème clair, sombre ou système, 4 palettes de couleurs ; suppression des publicités via un achat Premium unique.</p>
         </div>

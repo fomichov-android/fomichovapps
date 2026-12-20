@@ -186,7 +186,7 @@
   <script src="../../assets/js/site-core.js"></script>
   <link rel="stylesheet" href="/assets/css/tailwind.css">
 </head>
-<body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
+<body data-app="super-loto" class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
 
   <!-- Navigation -->
   <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
@@ -228,14 +228,12 @@
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
-          Çılgın Sayısal Loto 6/90 ve Süper Loto 6/60 için istatistik aracı
-        </div>
-
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
           Sayısal Loto 6/90 ve Süper Loto 6/60 için sayı üretici <br>
           <span class="text-brand-amber">ve çekiliş istatistikleri.</span>
         </h1>
+
+        <p class="hero-for">Çılgın Sayısal Loto 6/90 ve Süper Loto 6/60 için istatistik aracı</p>
 
         <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
           2020'den bu yana yapılan tüm Çılgın Sayısal Loto ve Süper Loto çekilişlerinin arşivi (her oyun için yaklaşık 1000 çekiliş) uygulamanın içinde. Rastgele kombinasyonlar üretin, 4 istatistiksel stratejiden biriyle sayı seçin ya da kendi sayılarınızı girin ve her sayının geçmişte ne sıklıkla çıktığını görün.
@@ -284,7 +282,7 @@
     </section>
 
     <!-- HOW IT WORKS -->
-    <section id="how" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-8 scroll-mt-24">
+    <section id="how" class="space-y-8 scroll-mt-24">
       <div class="text-center max-w-2xl mx-auto space-y-2">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Nasıl çalışır</h2>
         <p class="text-sm text-slate-400">Piyango seçiminden kaydedilen kombinasyona üç adım.</p>
@@ -320,37 +318,37 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🔥</div>
+          <div class="feat-ico">🔥</div>
           <h3 class="text-base font-bold text-white">Akıllı seçim: 4 strateji</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">En sıcak, En soğuk, Denge (3 sıcak + 3 soğuk) veya Uzun süredir çıkmayan — tüm zamanlar, son 100 ya da 50 çekiliş. Sayıları istatistiğe göre seçmenin bir yolu; tahmin değildir.</p>
         </div>
 
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📊</div>
+          <div class="feat-ico">📊</div>
           <h3 class="text-base font-bold text-white">İstatistik: Isı haritası, Sıralama, Zirve</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">90 veya 60 sayının ısı haritası, sıklık sıralaması ve en sıcak/en soğuk 10 sayı.</p>
         </div>
 
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🗂️</div>
+          <div class="feat-ico">🗂️</div>
           <h3 class="text-base font-bold text-white">Çevrimdışı çekiliş arşivi</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">2020'den bu yana Çılgın Sayısal Loto ve Süper Loto çekilişleri (her biri yaklaşık 1000) uygulamada yerleşik. Yeni sonuçlar otomatik olarak indirilir.</p>
         </div>
 
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🔔</div>
+          <div class="feat-ico">🔔</div>
           <h3 class="text-base font-bold text-white">Bildirimler ve hatırlatmalar</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">İsterseniz yeni sonuçlar açıklanınca bildirim alın; o gün uygulamayı açmadıysanız çekilişten 3 saat önce hatırlatma gelir. Her piyango için listede gösterme ve bildirimleri Ayarlar'dan ayrı ayrı açıp kapatabilirsiniz.</p>
         </div>
 
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📝</div>
+          <div class="feat-ico">📝</div>
           <h3 class="text-base font-bold text-white">Kupon kaydetme</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Kombinasyonları tarih ve notlarla kaydedin, düzenleyin veya silin.</p>
         </div>
 
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🎨</div>
+          <div class="feat-ico">🎨</div>
           <h3 class="text-base font-bold text-white">Tema ve Premium</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Açık, koyu veya sistem teması, 4 renk paleti. Reklamları tek seferlik Premium satın alımıyla kaldırabilirsiniz.</p>
         </div>

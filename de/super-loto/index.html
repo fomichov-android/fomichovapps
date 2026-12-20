@@ -190,7 +190,7 @@
   <script src="../../assets/js/site-core.js"></script>
   <link rel="stylesheet" href="../../assets/css/tailwind.css">
 </head>
-<body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
+<body data-app="super-loto" class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
 
   <!-- Navigation -->
   <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
@@ -232,14 +232,12 @@
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
-          Drei Lotterien: Ukraine 6/52, Türkei 6/60 und 6/90
-        </div>
-
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
           Zahlengenerator und Ziehungsstatistiken. <br>
           <span class="text-brand-amber">Für Super Loto 6/52, Süper Loto 6/60 und Sayısal Loto 6/90.</span>
         </h1>
+
+        <p class="hero-for">Drei Lotterien: Ukraine 6/52, Türkei 6/60 und 6/90</p>
 
         <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
           Wähle eine Lotterie, und die App passt Zahlenfeld, Ziehungsarchiv und Statistiken automatisch an: Super Loto (Ukraine, 6 aus 52, über 2.670 Ziehungen seit 2001) Süper Loto (Türkei, 6 aus 60, über 990 Ziehungen seit dem 2. Aug. 2020) oder Çılgın Sayısal Loto (Türkei, 6 aus 90, rund 1.000 Ziehungen seit dem 3. Aug. 2020). Erstelle Zufallskombinationen, wähle Zahlen mit einer von 4 Statistik-Strategien oder gib deine eigenen ein und sieh nach, wie oft jede Zahl bisher gezogen wurde.
@@ -288,7 +286,7 @@
     </section>
 
     <!-- HOW IT WORKS -->
-    <section id="how" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-8 scroll-mt-24">
+    <section id="how" class="space-y-8 scroll-mt-24">
       <div class="text-center max-w-2xl mx-auto space-y-2">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white">So funktioniert’s</h2>
         <p class="text-sm text-slate-400">In drei Schritten von der Lotteriewahl bis zur gespeicherten Kombination.</p>
@@ -324,37 +322,37 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🎲</div>
+          <div class="feat-ico">🎲</div>
           <h3 class="text-base font-bold text-white">Drei Lotterien</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Ukrainisches Super Loto 6/52 sowie die türkischen Süper Loto 6/60 und Çılgın Sayısal Loto 6/90 – jeweils mit eigenem Zahlenfeld, Ziehungsarchiv, Statistiken und gespeicherten Tipps.</p>
         </div>
 
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🔥</div>
+          <div class="feat-ico">🔥</div>
           <h3 class="text-base font-bold text-white">Smarte Auswahl: 4 Strategien</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Häufigste, Seltenste, Balance (3 heiße + 3 kalte) oder Überfällige – über alle Ziehungen, die letzten 100 oder 50 Ziehungen. Eine statistische Auswahlhilfe, keine Vorhersage.</p>
         </div>
 
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📊</div>
+          <div class="feat-ico">📊</div>
           <h3 class="text-base font-bold text-white">Statistiken: Heatmap, Ranking, Top</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Eine Heatmap aller Zahlen, ein Häufigkeits-Ranking sowie die Top 10 der heißen und kalten Zahlen. Für die ukrainische Lotterie zudem Filter nach Ziehungsgerät (A/B) und Kugelsatz (1–4).</p>
         </div>
 
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🗂️</div>
+          <div class="feat-ico">🗂️</div>
           <h3 class="text-base font-bold text-white">Offline-Ergebnisarchiv</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Über 2.670 Super Loto-Ziehungen seit 2001, über 990 Süper Loto-Ziehungen und rund 1.000 Çılgın Sayısal Loto-Ziehungen seit August 2020 sind direkt in der App enthalten. Neue Ergebnisse werden automatisch heruntergeladen.</p>
         </div>
 
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🔔</div>
+          <div class="feat-ico">🔔</div>
           <h3 class="text-base font-bold text-white">Benachrichtigungen bei neuen Ziehungen</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Lass dich auf Wunsch benachrichtigen, sobald die Ergebnisse einer neuen Ziehung deiner Lotterie verfügbar sind. Am Ziehungstag erinnert die App 3 Stunden vorher, falls du sie an dem Tag noch nicht geöffnet hast. Benachrichtigungen lassen sich in den Einstellungen für jede Lotterie einzeln ein- und ausschalten.</p>
         </div>
 
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📝</div>
+          <div class="feat-ico">📝</div>
           <h3 class="text-base font-bold text-white">Gespeicherte Spielscheine und Designs</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Speichere Kombinationen mit Datum und Notizen. Helles, dunkles oder System-Design, 4 Farbpaletten; Werbung lässt sich per einmaligem Premium-Kauf entfernen.</p>
         </div>

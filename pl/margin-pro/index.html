@@ -230,7 +230,7 @@
   <script src="../../assets/js/margin-calc.js" defer></script>
   <link rel="stylesheet" href="../../assets/css/tailwind.css">
 </head>
-<body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
+<body data-app="margin-pro" class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
 
   <!-- Navigation -->
   <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
@@ -270,13 +270,11 @@
     <!-- HERO -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
-          Darmowy kalkulator online + aplikacja na Android
-        </div>
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
           Kalkulator marży: <br>
           <span class="text-brand-amber">cena, marża i narzut z dowolnych 2 liczb.</span>
         </h1>
+        <p class="hero-for">Darmowy kalkulator online + aplikacja na Android</p>
         <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
           Znasz koszt i chcesz uzyskać 30% marży? A może znasz cenę i narzut? Wpisz dowolne dwie wartości i oblicz resztę — z wliczonym lub doliczonym VAT. Aby uwzględnić prowizje na Allegro, Amazon i eBay oraz podatki, pobierz darmową aplikację Margin Pro.
         </p>
@@ -319,7 +317,7 @@
     </section>
 
     <!-- MARGIN VS MARKUP -->
-    <section id="formulas" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-6">
+    <section id="formulas" class="space-y-6">
       <div class="max-w-3xl space-y-2">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Marża a narzut: wzory i przykłady</h2>
         <p class="text-sm text-slate-400">Oba wskaźniki pokazują zysk w procentach, ale liczone są od innej podstawy. Mylenie ich to najczęstszy błąd przy ustalaniu cen.</p>
@@ -364,32 +362,32 @@
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🏪</div>
+          <div class="feat-ico">🏪</div>
           <h3 class="text-base font-bold text-white">Wbudowane prowizje marketplace'ów</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Gotowe szablony dla Etsy, Amazon i eBay oraz lokalnych platform: Allegro, OLX, Kaufland, Empik, Amazon.de, Amazon.co.uk, Walmart, TikTok Shop, Cdiscount, Shopee i innych. Uwzględnia opłatę stałą za zamówienie oraz VAT od prowizji.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🧾</div>
+          <div class="feat-ico">🧾</div>
           <h3 class="text-base font-bold text-white">VAT i podatki dla ponad 60 krajów</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Kraj wykrywany jest automatycznie. Podatek VAT, GST lub podatek od sprzedaży wliczony w cenę lub doliczany, podatek od przychodu lub dochodu oraz szczegółowe formy opodatkowania dla 11 krajów.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🏷️</div>
+          <div class="feat-ico">🏷️</div>
           <h3 class="text-base font-bold text-white">Tabela rabatów i wykres progu rentowności</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Każdy rabat od 0 do 100% z wyliczoną ceną, zyskiem i marżą. Wykres pokazuje moment, w którym zysk spada do zera. Wybierz rabat i ustaw go jako nową cenę.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">⚖️</div>
+          <div class="feat-ico">⚖️</div>
           <h3 class="text-base font-bold text-white">Porównywarka platform sprzedażowych</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Nowość w wersji 3.3: zakładka Rynki zestawia obok siebie zysk z tego samego produktu na różnych platformach. Pełne porównanie w wersji Pro lub za darmo przez 24 godziny po obejrzeniu krótkiej reklamy.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📦</div>
+          <div class="feat-ico">📦</div>
           <h3 class="text-base font-bold text-white">Partie towaru, wysyłka i własne szablony</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Ilość sztuk, koszt wysyłki i pakowania na zamówienie — z zyskiem dla całej partii w jednym wierszu. Zapisz do 20 własnych szablonów prowizji i podatków.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📑</div>
+          <div class="feat-ico">📑</div>
           <h3 class="text-base font-bold text-white">Historia, 15 języków i ciemny motyw</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Każde obliczenie jest zapisywane z możliwością wyszukiwania. Wersja Pro pozwala utworzyć kopię zapasową historii do pliku i przywrócić ją na nowym telefonie.</p>
         </div>
@@ -397,7 +395,7 @@
     </section>
 
     <!-- WEB vs APP -->
-    <section class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-4">
+    <section class="space-y-4">
       <h2 class="text-2xl font-extrabold text-white">Kalkulator online czy aplikacja?</h2>
       <div class="overflow-x-auto">
         <table class="mp-table">

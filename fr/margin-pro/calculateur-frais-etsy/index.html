@@ -222,7 +222,7 @@
   <script src="../../../assets/js/margin-calc.js" defer></script>
   <link rel="stylesheet" href="../../../assets/css/tailwind.css">
 </head>
-<body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
+<body data-app="margin-pro" class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
 
   <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
@@ -254,13 +254,11 @@
     <!-- HERO -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
-          Etsy · France · décembre 2026
-        </div>
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
           Calculateur de frais Etsy : <br>
           <span class="text-brand-amber">votre bénéfice par vente</span>
         </h1>
+        <p class="hero-for">Etsy · France · décembre 2026</p>
         <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
           Ce calculateur de frais Etsy est réglé pour une boutique avec compte bancaire en France. Il déduit du montant payé, livraison comprise, les 6,5 % de frais de transaction, les 4 % + 0,30 € de traitement des paiements et les 1,14 % de frais réglementaires, puis la TVA et votre envoi.
         </p>
@@ -304,7 +302,7 @@
     </section>
 
     <!-- FEES -->
-    <section id="fees" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-6">
+    <section id="fees" class="space-y-6">
       <div class="max-w-3xl space-y-2">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Quels frais Etsy paie une boutique en France ?</h2>
         <p class="text-sm text-slate-400">Sur chaque vente, Etsy prélève trois frais en pourcentage, tous calculés sur le prix de l'article plus la livraison facturée à l'acheteur : frais de transaction, frais de traitement des paiements et frais de fonctionnement réglementaires. S'y ajoutent 0,20 dollar US par annonce.</p>
@@ -389,17 +387,17 @@
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🏷️</div>
+          <div class="feat-ico">🏷️</div>
           <h3 class="text-base font-bold text-white">Préréglage Etsy</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Choisissez Etsy une fois : chaque calcul inclut la commission, les frais fixes et la TVA sur les frais.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🔁</div>
+          <div class="feat-ico">🔁</div>
           <h3 class="text-base font-bold text-white">2 valeurs sur 5</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Saisissez coût et prix, ou coût et marge visée, et obtenez le reste : prix, taux de marque, bénéfice.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📉</div>
+          <div class="feat-ico">📉</div>
           <h3 class="text-base font-bold text-white">Remises et point mort</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Voyez le bénéfice à chaque remise et le prix plancher qui couvre encore coût et frais.</p>
         </div>

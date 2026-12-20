@@ -222,7 +222,7 @@
   <script src="../../../assets/js/margin-calc.js" defer></script>
   <link rel="stylesheet" href="../../../assets/css/tailwind.css">
 </head>
-<body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
+<body data-app="margin-pro" class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
 
   <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
@@ -254,13 +254,11 @@
     <!-- HERO -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
-          eBay.co.uk · updated December 2026
-        </div>
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
           eBay UK fee calculator: <br>
           <span class="text-brand-amber">what you really keep</span>
         </h1>
+        <p class="hero-for">eBay.co.uk · updated December 2026</p>
         <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
           Use this eBay UK fee calculator before you list. Enter your cost and your price, and it takes off eBay's final value fee, the regulatory operating fee, the per-order fee, VAT and your postage, then shows your profit and margin.
         </p>
@@ -304,7 +302,7 @@
     </section>
 
     <!-- FEES -->
-    <section id="fees" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-6">
+    <section id="fees" class="space-y-6">
       <div class="max-w-3xl space-y-2">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white">What fees does eBay.co.uk charge business sellers?</h2>
         <p class="text-sm text-slate-400">As a business seller you pay a final value fee when an item sells, 12.9% in the "Everything else" category, plus a 0.35% regulatory operating fee and £0.40 per order. The calculator combines the two percentages into 13.25%.</p>
@@ -389,17 +387,17 @@
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🏷️</div>
+          <div class="feat-ico">🏷️</div>
           <h3 class="text-base font-bold text-white">eBay.co.uk preset</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Pick eBay.co.uk once and every calculation includes its percentage fee and fixed charge.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🔁</div>
+          <div class="feat-ico">🔁</div>
           <h3 class="text-base font-bold text-white">Any 2 of 5 values</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Enter cost and price, or cost and target margin, and get the rest: price, markup, profit.</p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">📉</div>
+          <div class="feat-ico">📉</div>
           <h3 class="text-base font-bold text-white">Discounts and break-even</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">See profit at every discount and the lowest price that still covers cost and fees.</p>
         </div>

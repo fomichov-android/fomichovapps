@@ -182,7 +182,7 @@
   <script src="../../assets/js/price-calc.js" defer></script>
   <link rel="stylesheet" href="/assets/css/tailwind.css">
 </head>
-<body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
+<body data-app="price-comparator" class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
 
   <!-- Navigation -->
   <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
@@ -225,14 +225,12 @@
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
-          Захист від шринкфляції та маркетингових пасток
-        </div>
-
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
           Ціна за кг, літр або штуку. <br>
           <span class="text-brand-amber">Дізнайтеся, що справді дешевше.</span>
         </h1>
+
+        <p class="hero-for">Захист від шринкфляції та маркетингових пасток</p>
 
 <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
           Пляшка 870 мл чи 1 літр? Пачка масла 180 г чи 200 г? Введіть ціну та вагу в грамах, мілілітрах або штуках — калькулятор миттєво порахує чесну вартість за 1 кг чи 1 л, виділить лідера та покаже точний відсоток переплати без математики в голові.
@@ -288,7 +286,7 @@
     </section>
 
     <!-- HOW TO CALCULATE (formula) -->
-    <section id="how-to-calculate" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10">
+    <section id="how-to-calculate">
       <div class="max-w-3xl mx-auto space-y-4">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Як порахувати ціну за 1 кг: формула і приклад</h2>
         <p class="text-sm text-slate-300 leading-relaxed">Поділіть ціну на вагу в грамах і помножте на 1000. Так само для рідин: ціна ÷ мілілітри × 1000 дає ціну за 1 літр.</p>
@@ -305,7 +303,7 @@
     </section>
 
     <!-- BEFORE / AFTER / REAL LIFE PAIN -->
-    <section id="logic" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-8">
+    <section id="logic" class="space-y-8">
       <div class="text-center max-w-2xl mx-auto space-y-2">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Як маркетинг змушує переплачувати</h2>
         <p class="text-sm text-slate-400">Виробники рідко підвищують ціну прямо — вони просто непомітно зменшують вагу чи об'єм упаковки.</p>
@@ -369,7 +367,7 @@
 
 <!-- Card 1 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             ⚖️
           </div>
           <h3 class="text-base font-bold text-white">Чесна ціна за 1 кг, 1 л чи 1 шт</h3>
@@ -380,7 +378,7 @@
 
         <!-- Card 2 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             📊
           </div>
           <h3 class="text-base font-bold text-white">Порівняння до 5 товарів</h3>
@@ -391,7 +389,7 @@
 
         <!-- Card 3 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             📝
           </div>
           <h3 class="text-base font-bold text-white">Журнал розрахунків і редагування</h3>
@@ -402,7 +400,7 @@
 
         <!-- Card 4 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             📴
           </div>
           <h3 class="text-base font-bold text-white">100% Автономна робота</h3>
@@ -413,7 +411,7 @@
 
         <!-- Card 5 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             💾
           </div>
           <h3 class="text-base font-bold text-white">Резервна копія (PRO)</h3>
@@ -424,7 +422,7 @@
 
         <!-- Card 6 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             🔒
           </div>
           <h3 class="text-base font-bold text-white">Без реєстрації</h3>

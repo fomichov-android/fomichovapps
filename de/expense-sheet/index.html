@@ -179,7 +179,7 @@
   <script src="../../assets/js/site-core.js"></script>
   <link rel="stylesheet" href="../../assets/css/tailwind.css">
 </head>
-<body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
+<body data-app="expense-sheet" class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
 
   <!-- Navigation -->
   <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
@@ -222,14 +222,12 @@
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
-          Persönliche Finanzen ohne Tracking und ohne Abo
-        </div>
-
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
           Ausgaben in 5 Sekunden erfassen. <br>
           <span class="text-brand-amber">Keine Bank-Synchronisierung.</span>
         </h1>
+
+        <p class="hero-for">Persönliche Finanzen ohne Tracking und ohne Abo</p>
 
         <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
           Die meisten Finanz-Apps sind mit verschachtelten Menüs überladen oder verlangen teure Monatsabos sowie Zugriff auf deine Bankkonten. Expense Sheet konzentriert sich auf das Wesentliche: Öffnen, Buchung in 5 Sekunden mit integriertem Taschenrechner erfassen und den Kontostand über mehrere Konten hinweg im Blick behalten. 100% offline und lokal auf deinem Gerät.
@@ -272,7 +270,7 @@
     </section>
 
     <!-- BEFORE / AFTER / FINANCIAL DISCIPLINE -->
-    <section id="why" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-8">
+    <section id="why" class="space-y-8">
       <div class="text-center max-w-2xl mx-auto space-y-2">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Warum viele bei Haushaltsbuch-Apps aufgeben</h2>
         <p class="text-sm text-slate-400">Der Hauptgrund, warum gute Vorsätze bei den eigenen Finanzen scheitern, sind überkomplizierte Apps und Datenschutzbedenken beim Bankzugriff.</p>
@@ -336,7 +334,7 @@
 
         <!-- Card 1 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             ⚡
           </div>
           <h3 class="text-base font-bold text-white">Schnelleingabe &amp; integrierter Rechner</h3>
@@ -347,7 +345,7 @@
 
         <!-- Card 2 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             📊
           </div>
           <h3 class="text-base font-bold text-white">Zeitraum-Vergleiche &amp; Auswertungen</h3>
@@ -358,7 +356,7 @@
 
         <!-- Card 3 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             🏷️
           </div>
           <h3 class="text-base font-bold text-white">Mehrere Konten &amp; Währungen</h3>
@@ -369,7 +367,7 @@
 
         <!-- Card 4 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             📴
           </div>
           <h3 class="text-base font-bold text-white">100% offline funktionsfähig</h3>
@@ -380,7 +378,7 @@
 
         <!-- Card 5 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             💾
           </div>
           <h3 class="text-base font-bold text-white">CSV-Export &amp; vollständiges Datenbank-Backup</h3>
@@ -391,7 +389,7 @@
 
         <!-- Card 6 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             🔒
           </div>
           <h3 class="text-base font-bold text-white">Wischgesten &amp; 100% Privatsphäre</h3>

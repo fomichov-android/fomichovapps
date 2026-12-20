@@ -179,7 +179,7 @@
   <script src="../../assets/js/site-core.js"></script>
   <link rel="stylesheet" href="../../assets/css/tailwind.css">
 </head>
-<body class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
+<body data-app="expense-sheet" class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
 
   <!-- Navigation -->
   <header class="border-b border-brand-border bg-[#0a0f1d] sticky top-0 z-50">
@@ -222,14 +222,12 @@
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
-          Finanças pessoais sem rastreamento nem assinaturas
-        </div>
-
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
           Anote seus gastos em 5 segundos. <br>
           <span class="text-brand-amber">Sem sincronizar contas bancárias.</span>
         </h1>
+
+        <p class="hero-for">Finanças pessoais sem rastreamento nem assinaturas</p>
 
         <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
           A maioria dos apps de finanças pessoais é cheia de menus complicados ou cobra assinaturas mensais caras além de pedir acesso aos seus cartões. O Expense Sheet volta ao básico: abra, registre um gasto em 5 segundos com a calculadora integrada e veja seu saldo em várias contas. 100% offline e salvo no seu aparelho.
@@ -272,7 +270,7 @@
     </section>
 
     <!-- BEFORE / AFTER / FINANCIAL DISCIPLINE -->
-    <section id="why" class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-10 space-y-8">
+    <section id="why" class="space-y-8">
       <div class="text-center max-w-2xl mx-auto space-y-2">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Por que as pessoas desistem dos apps de controle financeiro</h2>
         <p class="text-sm text-slate-400">O principal motivo pelo qual o hábito de controlar os gastos falha é o excesso de complexidade e o medo de compartilhar senhas bancárias.</p>
@@ -336,7 +334,7 @@
 
         <!-- Card 1 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             ⚡
           </div>
           <h3 class="text-base font-bold text-white">Lançamento rápido e calculadora integrada</h3>
@@ -347,7 +345,7 @@
 
         <!-- Card 2 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             📊
           </div>
           <h3 class="text-base font-bold text-white">Comparativo de períodos e análises</h3>
@@ -358,7 +356,7 @@
 
         <!-- Card 3 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             🏷️
           </div>
           <h3 class="text-base font-bold text-white">Várias contas e moedas</h3>
@@ -369,7 +367,7 @@
 
         <!-- Card 4 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             📴
           </div>
           <h3 class="text-base font-bold text-white">100% funcional offline</h3>
@@ -380,7 +378,7 @@
 
         <!-- Card 5 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             💾
           </div>
           <h3 class="text-base font-bold text-white">Exportação CSV e backup completo</h3>
@@ -391,7 +389,7 @@
 
         <!-- Card 6 -->
         <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3 hover:border-slate-700 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">
+          <div class="feat-ico">
             🔒
           </div>
           <h3 class="text-base font-bold text-white">Gestos intuitivos e 100% privacidade</h3>
