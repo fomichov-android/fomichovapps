@@ -142,8 +142,11 @@ html.theme-light .border-red-900\/40 {
 html.theme-light .text-red-400 {
   color: #dc2626 !important;
 }
-html.theme-light .text-purple-400 {
-  color: #7e22ce !important;
+body .text-getit {
+  color: #a5b4fc !important;
+}
+html.theme-light .text-getit {
+  color: #4338ca !important;
 }
 html.theme-light .text-yellow-400 {
   color: #b45309 !important;
@@ -224,7 +227,9 @@ html.theme-light .text-yellow-400 {
 }
 
 /* Comparison Table Scroll & Styling */
+/* padding keeps the table text off the frame */
 .comparison-table-wrap {
+  padding: .5rem;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   border-radius: 1rem;
