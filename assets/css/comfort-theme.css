@@ -324,10 +324,14 @@ body .bg-brand-card:has(> .feat-ico:first-child) {
   grid-template-columns: auto minmax(0, 1fr);
   column-gap: .6rem;
   align-items: center;
+  align-content: start;
 }
 .feat-ico { font-size: 1.3rem; line-height: 1; }
 body .bg-brand-card:has(> .feat-ico:first-child) > h3 { margin-top: 0 !important; }
 body .bg-brand-card:has(> .feat-ico:first-child) > :not(:first-child):not(h3) { grid-column: 1 / -1; }
+
+/* Tiny uppercase kicker above a section heading: the heading speaks for itself */
+body span.text-xs.uppercase.tracking-wider:has(+ h2) { display: none; }
 
 /* Calculator pages on phones: the calculator comes right after the intro, the phone mockup is dropped */
 @media (max-width: 1023px) {
