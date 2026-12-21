@@ -26,6 +26,60 @@ window.FOMICHOV_CONFIG = {
   developerId: "5082361350201276993"
 };
 
+// 0b. Owner opt-out ("do not count this device"):
+//   open any page with ?notrack=1 once per browser/device -> GA4 and Clarity are never loaded there;
+//   ?notrack=0 turns counting back on. The flag lives in localStorage of that browser only.
+(function () {
+  var KEY = "fomichov_notrack";
+  var on = false;
+  try {
+    var params = new URLSearchParams(window.location.search);
+    if (params.has("notrack")) {
+      var v = params.get("notrack");
+      if (v === "0" || v === "off" || v === "false") {
+        localStorage.removeItem(KEY);
+        sessionStorage.setItem(KEY + "_toast", "off");
+      } else {
+        localStorage.setItem(KEY, "1");
+        sessionStorage.setItem(KEY + "_toast", "on");
+      }
+      // Remove the parameter from the address so it is not shared or recorded
+      params.delete("notrack");
+      var q = params.toString();
+      window.history.replaceState(null, "", window.location.pathname + (q ? "?" + q : "") + window.location.hash);
+    }
+    on = localStorage.getItem(KEY) === "1";
+  } catch (e) {}
+  window.FOMICHOV_NOTRACK = on;
+  if (on) {
+    // Extra guard in case gtag is loaded some other way
+    var gaId = (window.FOMICHOV_CONFIG || {}).ga4MeasurementId;
+    if (gaId) window["ga-disable-" + gaId] = true;
+  }
+
+  // Short confirmation after the link was opened (also survives the root page's language redirect)
+  document.addEventListener("DOMContentLoaded", function () {
+    var mode = null;
+    try {
+      mode = sessionStorage.getItem(KEY + "_toast");
+      if (mode) sessionStorage.removeItem(KEY + "_toast");
+    } catch (e) {}
+    if (!mode) return;
+    var uk = (document.documentElement.getAttribute("lang") || "").toLowerCase().indexOf("uk") === 0;
+    var text = mode === "on"
+      ? (uk ? "Цей браузер більше не рахується в аналітиці сайту." : "This browser is no longer counted in the site analytics.")
+      : (uk ? "Аналітика для цього браузера знову ввімкнена." : "Analytics is turned back on for this browser.");
+    var box = document.createElement("div");
+    box.setAttribute("role", "status");
+    box.textContent = text;
+    box.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;" +
+      "max-width:90vw;padding:12px 18px;border-radius:12px;background:#1f2937;color:#fff;" +
+      "font:500 15px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35);text-align:center";
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 6000);
+  });
+})();
+
 (function () {
   // 1. Initialize Eye-Comfort Theme (Dark Soft by default, or user-saved Light/Dark)
   try {
@@ -39,7 +93,7 @@ window.FOMICHOV_CONFIG = {
 
   // 2. Initialize Google Analytics 4 (GA4) with Consent Mode v2 if configured
   var cfg = window.FOMICHOV_CONFIG || {};
-  if (cfg.ga4MeasurementId && cfg.ga4MeasurementId.indexOf("G-") === 0 && cfg.ga4MeasurementId !== "G-XXXXXXXXXX") {
+  if (!window.FOMICHOV_NOTRACK && cfg.ga4MeasurementId && cfg.ga4MeasurementId.indexOf("G-") === 0 && cfg.ga4MeasurementId !== "G-XXXXXXXXXX") {
     window.dataLayer = window.dataLayer || [];
     function gtag() { window.dataLayer.push(arguments); }
     window.gtag = gtag;
@@ -66,7 +120,7 @@ window.FOMICHOV_CONFIG = {
   }
 
   // 3. Initialize Microsoft Clarity if configured
-  if (cfg.clarityProjectId && cfg.clarityProjectId.length > 3) {
+  if (!window.FOMICHOV_NOTRACK && cfg.clarityProjectId && cfg.clarityProjectId.length > 3) {
     (function(c,l,a,r,i,t,y){
       c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
       t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
