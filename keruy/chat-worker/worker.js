@@ -1,12 +1,15 @@
 // Cloudflare Worker «keruy-chat»: the in-game chat between Gleb and Claude.
 // D1 binding DB → database keruy-chat (table messages: id, who, text, ts).
 // The game writes Gleb's messages here; Claude adds replies straight into D1.
-const H = {"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET,POST,OPTIONS","Access-Control-Allow-Headers":"Content-Type","Content-Type":"application/json; charset=utf-8"};
+// Reading and writing need the family code: secret FAMILY_CODE, digits only, sent by the game as X-Family-Code.
+// The secret is set on Cloudflare and must never be in this public repo. Without it the chat stays closed.
+const H = {"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET,POST,OPTIONS","Access-Control-Allow-Headers":"Content-Type,X-Family-Code","Cache-Control":"no-store","Content-Type":"application/json; charset=utf-8"};
 const j = (o, s=200) => new Response(JSON.stringify(o), {status:s, headers:H});
 export default { async fetch(req, env) {
   const u = new URL(req.url);
   if (req.method === "OPTIONS") return new Response(null, {headers:H});
   if (u.pathname !== "/messages") return j({error:"not found"}, 404);
+  if (!env.FAMILY_CODE || req.headers.get("X-Family-Code") !== env.FAMILY_CODE) return j({error:"code"}, 401);
   if (req.method === "GET") {
     const r = await env.DB.prepare("SELECT id, who, text, ts FROM messages ORDER BY id DESC LIMIT 200").all();
     return j({messages: r.results.reverse()});
