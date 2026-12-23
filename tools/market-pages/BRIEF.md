@@ -29,6 +29,7 @@ they actually search with (put the main query in title, h1, first paragraph, cal
   only when the user picks "no VAT", i.e. a seller who can't reclaim it; 0 if the country has no such VAT on fees), shipping (default 0),
   currency (ISO), symbol, vatRate, vatMode ("none" | "included" | "ontop"), hideVat (true where sellers don't deal with VAT in the price, e.g. US sales tax, Brazil),
   note (one short line shown under the fee inputs, e.g. minimum fee or where to put FBA)
+- optional: date_iso (this page's own check date), strings (dict that replaces shared strings from common.py on this page only)
 - fmt: how the Python side formats money in the worked example: dict(pre, post, dec, grp, pct). Keep example amounts under 1,000 so grouping never matters.
 
 ## Facts

@@ -54,6 +54,7 @@
   "market": "TikTok Shop",
   "link_label": "TikTok Shop fee calculator (US)",
   "link_note": "6% referral fee",
+  "cluster": "tiktok",
   "title": "TikTok Shop Fee Calculator 2026: Profit & Margin (US)",
   "url": "https://fomichovapps.com/en/margin-pro/tiktok-shop-fee-calculator/"
  },
@@ -139,6 +140,18 @@
   "cluster": "etsy",
   "title": "Etsy Fee Calculator UK 2026: Profit After Etsy Fees",
   "url": "https://fomichovapps.com/en/margin-pro/etsy-uk-fee-calculator/"
+ },
+ {
+  "id": "gb_tiktok",
+  "lang": "en",
+  "hreflang": "en-GB",
+  "slug": "tiktok-shop-uk-fee-calculator",
+  "market": "TikTok Shop",
+  "link_label": "TikTok Shop fee calculator (UK)",
+  "link_note": "9% commission, VAT included",
+  "cluster": "tiktok",
+  "title": "TikTok Shop UK Fee Calculator 2026: Profit After 9% Fee",
+  "url": "https://fomichovapps.com/en/margin-pro/tiktok-shop-uk-fee-calculator/"
  },
  {
   "id": "in_meesho",

@@ -136,6 +136,11 @@ def lang_menu(p, pages):
             f'<ul>{"".join(items)}</ul></details>')
 
 
+def strings_of(p):
+    """Shared strings of the language, with the page's own `strings` on top."""
+    return {**LC[p["lang"]], **p.get("strings", {})}
+
+
 def m_in(p):
     return p.get("m_in") or LC[p["lang"]].get("m_in", "{m}").format(m=p["market"])
 
@@ -238,7 +243,7 @@ def shots_html(p, c):
 
 
 def related_html(p, pages):
-    c = LC[p["lang"]]
+    c = strings_of(p)
     same = [q for q in pages if q["lang"] == p["lang"] and q is not p]
     items = []
     main = c["main_page"]
@@ -249,14 +254,14 @@ def related_html(p, pages):
 
 
 def json_ld(p, faq):
-    c = LC[p["lang"]]
+    c = strings_of(p)
     u = url(p)
     graph = [
         {"@type": "Person", "@id": f"{SITE}/#developer", "name": "Maksym Fomichov",
          "jobTitle": "Android Developer & Software Engineer", "url": f"{SITE}/en/",
          "sameAs": ["https://play.google.com/store/apps/dev?id=5082361350201276993"]},
         {"@type": "WebPage", "@id": u, "url": u, "name": p["title"], "description": p["description"],
-         "inLanguage": p["hreflang"], "dateModified": DATE_ISO, "isPartOf": {"@type": "WebSite", "name": "Maksym Fomichov Apps", "url": f"{SITE}/"},
+         "inLanguage": p["hreflang"], "dateModified": p.get("date_iso", DATE_ISO), "isPartOf": {"@type": "WebSite", "name": "Maksym Fomichov Apps", "url": f"{SITE}/"},
          "about": {"@type": "Thing", "name": p["market"]}, "breadcrumb": {"@id": f"{u}#breadcrumb"},
          "mainEntity": {"@id": f"{u}#calculator"}},
         {"@type": "BreadcrumbList", "@id": f"{u}#breadcrumb", "itemListElement": [
@@ -293,7 +298,7 @@ def calc_config(p):
 
 
 def render(p, pages):
-    c = LC[p["lang"]]
+    c = strings_of(p)
     faq = faq_items(p)
     play = play_url(p)
     _, example = example_block(p, c)
@@ -326,7 +331,7 @@ def render(p, pages):
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta property="og:image:alt" content="{e(p["og_title"])}">
-  <meta property="article:modified_time" content="{DATE_ISO}">
+  <meta property="article:modified_time" content="{p.get("date_iso", DATE_ISO)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{e(p["og_title"])}">
   <meta name="twitter:description" content="{e(p["description"])}">

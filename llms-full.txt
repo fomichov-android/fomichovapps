@@ -42,6 +42,7 @@ Website Root: https://fomichovapps.com/
   - Full warehouse inventory: tracks whole bars and usable remnants, offers non-destructive "Test Run" mode, deducts committed stock, and supports one-tap order rollback.
   - Imports cut lists from Excel (`.xlsx`, `.xls`), `.csv` or `.txt` and exports PDF cutting diagrams and stock to Excel (`.csv`).
 - **Links**:
+  - Free online calculator (8 languages): https://fomichovapps.com/en/linear-cutting/#calculator
   - EN: https://fomichovapps.com/en/linear-cutting/
   - UK: https://fomichovapps.com/uk/linear-cutting/
   - Google Play: https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.linearcutting
@@ -53,7 +54,7 @@ Website Root: https://fomichovapps.com/
   - EN: https://fomichovapps.com/en/margin-pro/ · UK: https://fomichovapps.com/uk/margin-pro/ · ES: https://fomichovapps.com/es/margin-pro/ · PT: https://fomichovapps.com/pt/margin-pro/ · DE: https://fomichovapps.com/de/margin-pro/ · FR: https://fomichovapps.com/fr/margin-pro/
 - **Marketplace fee calculators (same calculator, fees pre-filled, checked December 2026)**:
   - US: Amazon https://fomichovapps.com/en/margin-pro/amazon-fee-calculator/ · eBay https://fomichovapps.com/en/margin-pro/ebay-fee-calculator/ · Etsy https://fomichovapps.com/en/margin-pro/etsy-fee-calculator/ · Walmart https://fomichovapps.com/en/margin-pro/walmart-fee-calculator/ · TikTok Shop https://fomichovapps.com/en/margin-pro/tiktok-shop-fee-calculator/
-  - UK: Amazon https://fomichovapps.com/en/margin-pro/amazon-uk-fee-calculator/ · eBay https://fomichovapps.com/en/margin-pro/ebay-uk-fee-calculator/ · Etsy https://fomichovapps.com/en/margin-pro/etsy-uk-fee-calculator/
+  - UK: Amazon https://fomichovapps.com/en/margin-pro/amazon-uk-fee-calculator/ · eBay https://fomichovapps.com/en/margin-pro/ebay-uk-fee-calculator/ · Etsy https://fomichovapps.com/en/margin-pro/etsy-uk-fee-calculator/ · TikTok Shop https://fomichovapps.com/en/margin-pro/tiktok-shop-uk-fee-calculator/
   - India: Meesho https://fomichovapps.com/en/margin-pro/meesho-profit-calculator/
   - Germany: Amazon.de https://fomichovapps.com/de/margin-pro/amazon-gebuehren-rechner/ · eBay.de https://fomichovapps.com/de/margin-pro/ebay-gebuehren-rechner/ · Kaufland.de https://fomichovapps.com/de/margin-pro/kaufland-gebuehren-rechner/ · Etsy https://fomichovapps.com/de/margin-pro/etsy-gebuehren-rechner/
   - France: Etsy https://fomichovapps.com/fr/margin-pro/calculateur-frais-etsy/ · eBay.fr https://fomichovapps.com/fr/margin-pro/calculateur-frais-ebay/ · Cdiscount https://fomichovapps.com/fr/margin-pro/calculateur-commission-cdiscount/

@@ -1,6 +1,7 @@
 PAGE = dict(
     id="us_tiktok", order=5, lang="en", hreflang="en-US", og_locale="en_US", play_hl="en",
-    slug="tiktok-shop-fee-calculator", market="TikTok Shop",
+    slug="tiktok-shop-fee-calculator", market="TikTok Shop", cluster="tiktok", date_iso="2026-12-23",
+    switch_label="United States · TikTok Shop", switch_short="US",
     link_label="TikTok Shop fee calculator (US)", link_note="6% referral fee",
     title="TikTok Shop Fee Calculator 2026: Profit & Margin (US)",
     description="Free TikTok Shop fee calculator for US sellers: takes off the 6% referral fee, your shipping and product cost, then shows profit, margin and markup per order.",
@@ -50,6 +51,7 @@ PAGE = dict(
         ("How much are TikTok Shop fees in 2026?", "In the US, TikTok Shop charges a 6% referral fee per order in most categories and 5% in pre-owned and some jewelry categories. There is no separate per-order or payment processing fee. Creator commissions, shipping and refund administration fees come on top when they apply."),
         ("Does TikTok Shop charge a fixed fee per order?", "Not in the US. TikTok says the referral fee covers all its shop fees except shipping and tax, so the preset has no fixed fee."),
         ("How do I calculate my TikTok Shop profit?", "Profit = price − referral fee − creator commission − shipping − product cost. The calculator above does it and shows each deduction, plus margin and markup."),
+        ("How do I add landed cost for TikTok Shop?", "Landed cost is what one unit costs you by the time it reaches your stock: unit price + freight + import duty + other import charges, divided per unit. For example, $3.20 + $0.70 freight + $0.60 duty = $4.50. Enter that total as the cost, and keep delivery to the customer in Shipping."),
         ("Is the referral fee charged on shipping?", "Yes. The fee base includes the shipping fee the customer pays. Tax is excluded, and discounts you fund yourself reduce the base."),
         ("Is there a TikTok Shop fee calculator app?", "Yes. Margin Pro for Android is free, works offline and has presets for TikTok Shop, Amazon.com, eBay, Etsy, Walmart and many other marketplaces, plus a discount table and a calculation history."),
     ],

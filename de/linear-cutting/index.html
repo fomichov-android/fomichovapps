@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Linear Cutting: 1D-Zuschnittoptimierung App für Android</title>
-  <meta name="description" content="1D-Zuschnittoptimierung für Rohre, Profile, Holz &amp; Bewehrungsstahl: Schnittfuge, 45°/90°-Gehrung, Resteverwaltung, PDF- &amp; Excel-Export. 100 % offline.">
+  <title>Zuschnittrechner online: Stangen und Profile zuschneiden</title>
+  <meta name="description" content="Kostenloser Zuschnittrechner für Rohre, Profile, Holz und Bewehrungsstahl: Anzahl der Stangen, Schnittplan mit Schnittfuge und Reststücke.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#111827">
   <meta name="author" content="Maksym Fomichov">
@@ -128,6 +128,28 @@
       }
     },
     {
+      "@type": "WebApplication",
+      "@id": "https://fomichovapps.com/de/linear-cutting/#calculator",
+      "name": "Zuschnittrechner für Stangen und Profile",
+      "url": "https://fomichovapps.com/de/linear-cutting/#calculator",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "JavaScript",
+      "inLanguage": "de",
+      "description": "Geben Sie Stangenlänge, Schnittfuge und Ihre Teile ein. Der Rechner zeigt, wie viele Stangen Sie brauchen und wie jede geschnitten wird. Vorhandene Reststücke nutzt er zuerst.",
+      "isPartOf": {
+        "@id": "https://fomichovapps.com/de/linear-cutting/#app"
+      },
+      "author": {
+        "@id": "https://fomichovapps.com/#developer"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
       "@type": "FAQPage",
       "@id": "https://fomichovapps.com/de/linear-cutting/#faq",
       "mainEntity": [
@@ -162,6 +184,22 @@
             "@type": "Answer",
             "text": "Ja. Sie können Stücklisten direkt aus Excel-Dateien (.xlsx oder .csv) importieren, fertige Schnittpläne als PDF-Berichte mit Stangengrafik und Verschnittanteil exportieren und Ihren Lagerbestand als Excel (.csv) ausgeben — alles 100 % offline."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie berechne ich, wie viele Stangen ich brauche?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rechnen Sie zu jedem Schnitt die Schnittfuge dazu und prüfen Sie, wie viele Teile in eine Stange passen. Beispiel: 10 Teile zu 1450 mm aus 6-m-Stangen mit 3 mm Schnittfuge. Vier Teile und die drei Schnitte dazwischen brauchen 5809 mm, eine Stange ergibt also 4 Teile und Sie brauchen 3 Stangen. Bei verschiedenen Längen hilft der Online-Rechner auf dieser Seite: Er sortiert die Teile von lang nach kurz und füllt eine Stange nach der anderen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was ist der Unterschied zwischen Online-Rechner und App?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Der Online-Rechner verteilt gerade Schnitte mit dem Standard-Algorithmus und zeigt, wie viele Stangen der Optimale einsparen würde. Die App enthält den optimalen Schnittplan selbst (Premium), 45°-Gehrungen für 4 Profiltypen, ein Lager für Stangen und Reststücke und den Import von Teilen aus Excel. Sie funktioniert ohne Internet."
+          }
         }
       ]
     }
@@ -173,6 +211,8 @@
   <link rel="stylesheet" href="../../assets/css/comfort-theme.css">
   <script src="../../assets/js/site-core.js"></script>
   <link rel="stylesheet" href="../../assets/css/tailwind.css">
+  <link rel="stylesheet" href="../../assets/css/linear-calc.css">
+  <script src="../../assets/js/linear-calc.js" defer></script>
 </head>
 <body data-app="linear-cutting" class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
 
@@ -237,9 +277,9 @@
               <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
               Kostenlos herunterladen
             </a>
-            <a href="#logic" 
+            <a href="#calculator" 
                class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-brand-card hover:bg-brand-border text-white text-sm font-bold border border-brand-border transition">
-              So funktioniert die Optimierung ↓
+              Online berechnen ↓
             </a>
           </div>
 
@@ -262,6 +302,16 @@
         </div>
       </div>
 
+    </section>
+
+    <!-- ONLINE CALCULATOR: the plan is computed on the server, linear-calc.js only draws it -->
+    <section id="calculator" class="lc-calc">
+      <h2 class="lc-title">Zuschnittrechner für Stangen und Profile</h2>
+      <p class="lc-sub">Geben Sie Stangenlänge, Schnittfuge und Ihre Teile ein. Der Rechner zeigt, wie viele Stangen Sie brauchen und wie jede geschnitten wird. Vorhandene Reststücke nutzt er zuerst.</p>
+      <div class="lc-app" data-linear-calc>
+        <noscript><p class="lc-msg">Der Online-Rechner benötigt JavaScript. Die App Linear Cutting rechnet dasselbe ohne Internet.</p></noscript>
+      </div>
+      <p class="lc-note">Gerade 90°-Schnitte, bis zu 2000 Teile. Die Maße gehen nur zur Berechnung an unseren Server und werden dort nicht gespeichert; die Namen der Teile bleiben in Ihrem Browser.</p>
     </section>
 
     <!-- BEFORE / AFTER / WORKSHOP REALITY -->
@@ -489,6 +539,20 @@
           <h3 class="font-bold text-white text-sm sm:text-base">Kann ich Stücklisten aus Excel importieren und Schnittpläne drucken?</h3>
           <p class="text-slate-300 leading-relaxed">
             Ja. Sie können Stücklisten direkt aus Excel-Dateien (.xlsx oder .csv) importieren, fertige Schnittpläne als PDF-Berichte mit Stangengrafik und Verschnittanteil exportieren und Ihren Lagerbestand als Excel (.csv) ausgeben — alles 100 % offline.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Wie berechne ich, wie viele Stangen ich brauche?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Rechnen Sie zu jedem Schnitt die Schnittfuge dazu und prüfen Sie, wie viele Teile in eine Stange passen. Beispiel: 10 Teile zu 1450 mm aus 6-m-Stangen mit 3 mm Schnittfuge. Vier Teile und die drei Schnitte dazwischen brauchen 5809 mm, eine Stange ergibt also 4 Teile und Sie brauchen 3 Stangen. Bei verschiedenen Längen hilft der Online-Rechner auf dieser Seite: Er sortiert die Teile von lang nach kurz und füllt eine Stange nach der anderen.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Was ist der Unterschied zwischen Online-Rechner und App?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Der Online-Rechner verteilt gerade Schnitte mit dem Standard-Algorithmus und zeigt, wie viele Stangen der Optimale einsparen würde. Die App enthält den optimalen Schnittplan selbst (Premium), 45°-Gehrungen für 4 Profiltypen, ein Lager für Stangen und Reststücke und den Import von Teilen aus Excel. Sie funktioniert ohne Internet.
           </p>
         </div>
 
