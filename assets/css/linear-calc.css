@@ -40,7 +40,7 @@
 .lc-del { height: 100%; min-height: 2.75rem; border: 1px solid var(--border-color); border-radius: 4px; background: transparent; color: var(--text-muted); font-size: 1.25rem; line-height: 1; cursor: pointer; }
 .lc-btn {
   font: inherit; font-size: .9rem; font-weight: 700; padding: .65rem 1rem; border-radius: 4px; cursor: pointer;
-  background: var(--bg-subtle); color: var(--text-heading); border: 1px solid var(--border-color);
+  background: var(--bg-subtle); color: var(--text-heading); border: 1px solid var(--border-color); text-decoration: none;
 }
 .lc-btn:hover, .lc-del:hover { border-color: var(--accent-amber); color: var(--text-heading); }
 .lc-clear { justify-self: start; color: var(--text-muted); }
@@ -66,7 +66,9 @@
 .lc-trim { background: #64748b; }
 .lc-rest { background: repeating-linear-gradient(135deg, transparent 0 5px, var(--border-highlight) 5px 6px); }
 .lc-list { margin: 0; font-size: .9rem; line-height: 1.5; overflow-wrap: anywhere; }
-.lc-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.lc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.lc-actions .lc-btn { display: flex; align-items: center; justify-content: center; text-align: center; }
+@media (min-width: 640px) { .lc-actions { justify-content: start; grid-template-columns: repeat(2, auto); } }
 .lc-note { color: var(--text-muted); font-size: .85rem; line-height: 1.5; margin: 1.25rem 0 0; }
 .lc-out.is-old { opacity: .55; }
 .lc-out > .lc-msg + .lc-btn { margin-top: .75rem; }
@@ -85,21 +87,3 @@
 }
 .lc-tease-btn:hover { background: var(--accent-amber-hover); }
 @media (min-width: 640px) { .lc-tease { flex-direction: row; align-items: center; justify-content: space-between; } }
-
-#lc-print { display: none; }
-@media print {
-  body.lc-printing { background: #fff !important; }
-  body.lc-printing > *:not(#lc-print) { display: none !important; }
-  body.lc-printing #lc-print {
-    display: block; font-size: 11pt;
-    --text-heading: #000; --text-body: #000; --text-muted: #333; --bg-elevated: #fff; --border-color: #999; --border-highlight: #666;
-  }
-  #lc-print, #lc-print * { color: #000 !important; }
-  #lc-print * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  #lc-print h1 { font-size: 18pt; font-weight: 800; margin: 0 0 4pt; }
-  #lc-print p { margin: 0 0 6pt; }
-  #lc-print .lc-facts { grid-template-columns: repeat(4, 1fr); margin-top: 8pt; }
-  #lc-print .lc-facts > div { grid-column: auto; }
-  #lc-print .lc-facts dd { font-size: 12pt; }
-  #lc-print .lc-bar { break-inside: avoid; }
-}
