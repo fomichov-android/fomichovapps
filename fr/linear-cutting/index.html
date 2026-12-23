@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Linear Cutting : App d'optimisation de découpe 1D Android</title>
-  <meta name="description" content="Optimisation de découpe 1D pour tubes, profilés, bois et fers à béton : trait de scie, coupes d&#x27;onglet 45°/90°, stock de chutes, export PDF et Excel hors ligne.">
+  <title>Calculateur de découpe linéaire en ligne : barres, tubes</title>
+  <meta name="description" content="Calculateur de découpe linéaire gratuit pour tubes, profilés, bois et fers à béton : nombre de barres, plan de découpe avec trait de scie, chutes et PDF.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#111827">
   <meta name="author" content="Maksym Fomichov">
@@ -128,6 +128,28 @@
       }
     },
     {
+      "@type": "WebApplication",
+      "@id": "https://fomichovapps.com/fr/linear-cutting/#calculator",
+      "name": "Calculateur de découpe linéaire en ligne",
+      "url": "https://fomichovapps.com/fr/linear-cutting/#calculator",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "JavaScript",
+      "inLanguage": "fr",
+      "description": "Indiquez la longueur de barre, le trait de scie et vos pièces. Le calculateur montre combien de barres acheter et comment couper chacune, en utilisant d'abord les chutes que vous avez déjà.",
+      "isPartOf": {
+        "@id": "https://fomichovapps.com/fr/linear-cutting/#app"
+      },
+      "author": {
+        "@id": "https://fomichovapps.com/#developer"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
       "@type": "FAQPage",
       "@id": "https://fomichovapps.com/fr/linear-cutting/#faq",
       "mainEntity": [
@@ -162,6 +184,22 @@
             "@type": "Answer",
             "text": "Oui. Vous pouvez importer vos nomenclatures directement depuis des fichiers Excel (.xlsx ou .csv), exporter les plans de découpe terminés en PDF avec schémas des barres et taux de perte, et exporter votre inventaire au format Excel (.csv) — le tout 100 % hors ligne."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment calculer le nombre de barres nécessaires ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ajoutez le trait de scie à chaque coupe et regardez combien de pièces tiennent dans une barre. Exemple : 10 pièces de 1450 mm dans des barres de 6 m avec un trait de scie de 3 mm. Quatre pièces et les trois coupes entre elles prennent 5809 mm : une barre donne donc 4 pièces et il faut 3 barres. Si les longueurs sont différentes, utilisez le calculateur en ligne de cette page : il classe les pièces de la plus longue à la plus courte et remplit les barres une par une."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle différence entre le calculateur en ligne et l'application ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le calculateur en ligne répartit des coupes droites avec l'algorithme Standard et indique combien de barres l'algorithme Optimal économiserait. L'application contient le plan de découpe Optimal lui-même (Premium), les coupes d'onglet à 45° pour 4 types de profilés, le stock de barres et de chutes et l'import des pièces depuis Excel, et elle fonctionne sans internet."
+          }
         }
       ]
     }
@@ -173,6 +211,8 @@
   <link rel="stylesheet" href="../../assets/css/comfort-theme.css">
   <script src="../../assets/js/site-core.js"></script>
   <link rel="stylesheet" href="../../assets/css/tailwind.css">
+  <link rel="stylesheet" href="../../assets/css/linear-calc.css">
+  <script src="../../assets/js/linear-calc.js" defer></script>
 </head>
 <body data-app="linear-cutting" class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
 
@@ -237,9 +277,9 @@
               <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
               Télécharger gratuitement
             </a>
-            <a href="#logic" 
+            <a href="#calculator" 
                class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-brand-card hover:bg-brand-border text-white text-sm font-bold border border-brand-border transition">
-              Comment fonctionne l'optimisation ↓
+              Calculer en ligne ↓
             </a>
           </div>
 
@@ -262,6 +302,16 @@
         </div>
       </div>
 
+    </section>
+
+    <!-- ONLINE CALCULATOR: the plan is computed on the server, linear-calc.js only draws it -->
+    <section id="calculator" class="lc-calc">
+      <h2 class="lc-title">Calculateur de découpe linéaire en ligne</h2>
+      <p class="lc-sub">Indiquez la longueur de barre, le trait de scie et vos pièces. Le calculateur montre combien de barres acheter et comment couper chacune, en utilisant d'abord les chutes que vous avez déjà.</p>
+      <div class="lc-app" data-linear-calc>
+        <noscript><p class="lc-msg">Le calculateur en ligne a besoin de JavaScript. L'application Linear Cutting fait le même calcul sans internet.</p></noscript>
+      </div>
+      <p class="lc-note">Coupes droites à 90°, jusqu'à 2000 pièces. Les dimensions sont envoyées à notre serveur uniquement pour le calcul et n'y sont pas conservées ; les noms des pièces restent dans votre navigateur.</p>
     </section>
 
     <!-- BEFORE / AFTER / WORKSHOP REALITY -->
@@ -489,6 +539,20 @@
           <h3 class="font-bold text-white text-sm sm:text-base">Puis-je importer des listes de débit depuis Excel et imprimer les plans ?</h3>
           <p class="text-slate-300 leading-relaxed">
             Oui. Vous pouvez importer vos nomenclatures directement depuis des fichiers Excel (.xlsx ou .csv), exporter les plans de découpe terminés en PDF avec schémas des barres et taux de perte, et exporter votre inventaire au format Excel (.csv) — le tout 100 % hors ligne.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Comment calculer le nombre de barres nécessaires ?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Ajoutez le trait de scie à chaque coupe et regardez combien de pièces tiennent dans une barre. Exemple : 10 pièces de 1450 mm dans des barres de 6 m avec un trait de scie de 3 mm. Quatre pièces et les trois coupes entre elles prennent 5809 mm : une barre donne donc 4 pièces et il faut 3 barres. Si les longueurs sont différentes, utilisez le calculateur en ligne de cette page : il classe les pièces de la plus longue à la plus courte et remplit les barres une par une.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Quelle différence entre le calculateur en ligne et l'application ?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Le calculateur en ligne répartit des coupes droites avec l'algorithme Standard et indique combien de barres l'algorithme Optimal économiserait. L'application contient le plan de découpe Optimal lui-même (Premium), les coupes d'onglet à 45° pour 4 types de profilés, le stock de barres et de chutes et l'import des pièces depuis Excel, et elle fonctionne sans internet.
           </p>
         </div>
 

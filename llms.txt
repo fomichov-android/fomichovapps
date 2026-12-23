@@ -24,6 +24,7 @@
 ## Manufacturing, Retail & Finance Calculators
 
 - [Linear Cutting: 1D Cut List Optimizer & Warehouse](https://fomichovapps.com/en/linear-cutting/): Professional 1D linear bar cutting optimizer and warehouse stock manager for metal fabricators, window makers, welders, and carpenters. Features Standard (Greedy FFD) and Optimal (randomized heuristic, Premium) algorithms with side-by-side comparison, 45° and 90° miter nesting across 4 profile geometries, saw blade kerf, bar edge trim, usable offcut/remnant inventory, Excel (.xlsx/.xls/.csv/.txt) import, PDF cutting maps and Excel (.csv) stock export.
+  - Free online linear cutting calculator (straight cuts, blade kerf, own offcuts, printable plan): https://fomichovapps.com/en/linear-cutting/#calculator
   - Ukrainian Version: [Лінійний Розкрій: Оптимізація](https://fomichovapps.com/uk/linear-cutting/)
   - Spanish Version: [Linear Cutting: optimizador de cortes lineales](https://fomichovapps.com/es/linear-cutting/)
   - Google Play: https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.linearcutting

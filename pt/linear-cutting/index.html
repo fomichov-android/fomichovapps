@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Linear Cutting: App de Plano de Corte 1D para Android</title>
-  <meta name="description" content="Otimização de corte 1D para tubos, perfis, madeira e vergalhões: espessura de serra, meia-esquadria 45°/90°, retalhos, PDF e Excel. Funciona offline.">
+  <title>Calculadora de Corte Linear Online: Barras e Perfis</title>
+  <meta name="description" content="Calculadora de corte linear grátis para tubos, perfis, madeira e vergalhões: quantas barras comprar, plano de corte com espessura da serra, retalhos e PDF.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#111827">
   <meta name="author" content="Maksym Fomichov">
@@ -128,6 +128,28 @@
       }
     },
     {
+      "@type": "WebApplication",
+      "@id": "https://fomichovapps.com/pt/linear-cutting/#calculator",
+      "name": "Calculadora de corte linear online",
+      "url": "https://fomichovapps.com/pt/linear-cutting/#calculator",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "JavaScript",
+      "inLanguage": "pt",
+      "description": "Informe o comprimento da barra, a espessura da serra e as peças. A calculadora mostra quantas barras comprar e como cortar cada uma, e usa primeiro os retalhos que você já tem.",
+      "isPartOf": {
+        "@id": "https://fomichovapps.com/pt/linear-cutting/#app"
+      },
+      "author": {
+        "@id": "https://fomichovapps.com/#developer"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
       "@type": "FAQPage",
       "@id": "https://fomichovapps.com/pt/linear-cutting/#faq",
       "mainEntity": [
@@ -162,6 +184,22 @@
             "@type": "Answer",
             "text": "Sim. Você pode importar listas de peças direto de arquivos Excel (.xlsx ou .csv), exportar planos de corte prontos em PDF com diagramas das barras e taxa de desperdício e exportar seu estoque para Excel (.csv) — tudo 100% offline."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Como calcular quantas barras eu preciso?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Some a espessura da serra a cada corte e veja quantas peças cabem em uma barra. Exemplo: 10 peças de 1450 mm em barras de 6 m com serra de 3 mm. Quatro peças e os três cortes entre elas ocupam 5809 mm, então cada barra rende 4 peças e você precisa de 3 barras. Se os comprimentos forem diferentes, use a calculadora online desta página: ela ordena as peças da maior para a menor e preenche as barras uma a uma."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual a diferença entre a calculadora online e o app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A calculadora online distribui cortes retos com o algoritmo Padrão e informa quantas barras o algoritmo Otimizado economizaria. O app traz o próprio plano de corte Otimizado (Premium), cortes a 45° para 4 tipos de perfil, estoque de barras e retalhos e importação de peças do Excel, e funciona sem internet."
+          }
         }
       ]
     }
@@ -173,6 +211,8 @@
   <link rel="stylesheet" href="../../assets/css/comfort-theme.css">
   <script src="../../assets/js/site-core.js"></script>
   <link rel="stylesheet" href="../../assets/css/tailwind.css">
+  <link rel="stylesheet" href="../../assets/css/linear-calc.css">
+  <script src="../../assets/js/linear-calc.js" defer></script>
 </head>
 <body data-app="linear-cutting" class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
 
@@ -237,9 +277,9 @@
               <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
               Baixar grátis
             </a>
-            <a href="#logic" 
+            <a href="#calculator" 
                class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-brand-card hover:bg-brand-border text-white text-sm font-bold border border-brand-border transition">
-              Como funciona a otimização ↓
+              Calcular online ↓
             </a>
           </div>
 
@@ -262,6 +302,16 @@
         </div>
       </div>
 
+    </section>
+
+    <!-- ONLINE CALCULATOR: the plan is computed on the server, linear-calc.js only draws it -->
+    <section id="calculator" class="lc-calc">
+      <h2 class="lc-title">Calculadora de corte linear online</h2>
+      <p class="lc-sub">Informe o comprimento da barra, a espessura da serra e as peças. A calculadora mostra quantas barras comprar e como cortar cada uma, e usa primeiro os retalhos que você já tem.</p>
+      <div class="lc-app" data-linear-calc>
+        <noscript><p class="lc-msg">A calculadora online precisa de JavaScript. O app Linear Cutting faz o mesmo cálculo sem internet.</p></noscript>
+      </div>
+      <p class="lc-note">Cortes retos a 90°, até 2000 peças. As medidas vão ao nosso servidor só para o cálculo e não ficam guardadas lá; os nomes das peças ficam no seu navegador.</p>
     </section>
 
     <!-- BEFORE / AFTER / WORKSHOP REALITY -->
@@ -489,6 +539,20 @@
           <h3 class="font-bold text-white text-sm sm:text-base">Posso importar listas de corte do Excel e imprimir os planos?</h3>
           <p class="text-slate-300 leading-relaxed">
             Sim. Você pode importar listas de peças direto de arquivos Excel (.xlsx ou .csv), exportar planos de corte prontos em PDF com diagramas das barras e taxa de desperdício e exportar seu estoque para Excel (.csv) — tudo 100% offline.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Como calcular quantas barras eu preciso?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Some a espessura da serra a cada corte e veja quantas peças cabem em uma barra. Exemplo: 10 peças de 1450 mm em barras de 6 m com serra de 3 mm. Quatro peças e os três cortes entre elas ocupam 5809 mm, então cada barra rende 4 peças e você precisa de 3 barras. Se os comprimentos forem diferentes, use a calculadora online desta página: ela ordena as peças da maior para a menor e preenche as barras uma a uma.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Qual a diferença entre a calculadora online e o app?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            A calculadora online distribui cortes retos com o algoritmo Padrão e informa quantas barras o algoritmo Otimizado economizaria. O app traz o próprio plano de corte Otimizado (Premium), cortes a 45° para 4 tipos de perfil, estoque de barras e retalhos e importação de peças do Excel, e funciona sem internet.
           </p>
         </div>
 

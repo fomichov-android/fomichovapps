@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Optimizador de cortes lineales: app de despiece 1D</title>
-  <meta name="description" content="Optimizador de cortes 1D para perfiles, tubos y barras: grosor de disco, cortes a inglete, almacén de retales, plano de corte en PDF y Excel. Sin internet.">
+  <title>Calculadora de cortes lineales online: tubos y perfiles</title>
+  <meta name="description" content="Calculadora de cortes lineales gratis para tubos, perfiles, madera y varilla: cuántas barras necesitas, plano de corte con grosor de disco, retales y PDF.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#111827">
   <meta name="author" content="Maksym Fomichov">
@@ -85,7 +85,20 @@
       "name": "Linear Cutting: optimizador de cortes lineales",
       "operatingSystem": "Android",
       "applicationCategory": "UtilitiesApplication",
-      "inLanguage": ["en", "es", "pt-BR", "de", "fr", "it", "pl", "tr", "ar", "hi", "uk", "ru"],
+      "inLanguage": [
+        "en",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "it",
+        "pl",
+        "tr",
+        "ar",
+        "hi",
+        "uk",
+        "ru"
+      ],
       "url": "https://fomichovapps.com/es/linear-cutting/",
       "installUrl": "https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.linearcutting",
       "downloadUrl": "https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.linearcutting",
@@ -118,6 +131,28 @@
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock",
         "url": "https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.linearcutting"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://fomichovapps.com/es/linear-cutting/#calculator",
+      "name": "Calculadora de cortes lineales online",
+      "url": "https://fomichovapps.com/es/linear-cutting/#calculator",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "JavaScript",
+      "inLanguage": "es",
+      "description": "Indica el largo de la barra, el grosor de disco y tus piezas. La calculadora muestra cuántas barras comprar y cómo cortar cada una, y usa primero los retales que ya tienes.",
+      "isPartOf": {
+        "@id": "https://fomichovapps.com/es/linear-cutting/#app"
+      },
+      "author": {
+        "@id": "https://fomichovapps.com/#developer"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
       }
     },
     {
@@ -155,6 +190,22 @@
             "@type": "Answer",
             "text": "Sí. La lista de piezas se carga desde un archivo Excel (.xlsx, .xls), TXT o CSV: columna A el largo, B la cantidad y C una nota. El plano de corte se exporta a PDF y el almacén a Excel (.csv) con Premium. Todo funciona sin internet."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo calculo cuántas barras necesito?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Suma el grosor de disco a cada corte y mira cuántas piezas caben en una barra. Ejemplo: 10 piezas de 1450 mm de barras de 6 m con un disco de 3 mm. Cuatro piezas y los tres cortes entre ellas ocupan 5809 mm, así que salen 4 piezas por barra y necesitas 3 barras. Si los largos son distintos, usa la calculadora online de esta página: ordena las piezas de mayor a menor y llena las barras una a una."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿En qué se diferencia la calculadora online de la app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La calculadora online coloca cortes rectos con el algoritmo Estándar y te dice cuántas barras ahorraría el Óptimo. La app incluye el plano de corte del algoritmo Óptimo (Premium), cortes a 45° para 4 tipos de perfil, almacén de barras y retales e importación de piezas desde Excel, y funciona sin internet."
+          }
         }
       ]
     }
@@ -166,6 +217,8 @@
   <link rel="stylesheet" href="../../assets/css/comfort-theme.css">
   <script src="../../assets/js/site-core.js"></script>
   <link rel="stylesheet" href="/assets/css/tailwind.css">
+  <link rel="stylesheet" href="../../assets/css/linear-calc.css">
+  <script src="../../assets/js/linear-calc.js" defer></script>
 </head>
 <body data-app="linear-cutting" class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
 
@@ -230,9 +283,9 @@
               <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
               Descargar gratis
             </a>
-            <a href="#logic" 
+            <a href="#calculator" 
                class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-brand-card hover:bg-brand-border text-white text-sm font-bold border border-brand-border transition">
-              Cómo funciona ↓
+              Calcular online ↓
             </a>
           </div>
 
@@ -255,6 +308,16 @@
         </div>
       </div>
 
+    </section>
+
+    <!-- ONLINE CALCULATOR: the plan is computed on the server, linear-calc.js only draws it -->
+    <section id="calculator" class="lc-calc">
+      <h2 class="lc-title">Calculadora de cortes lineales online</h2>
+      <p class="lc-sub">Indica el largo de la barra, el grosor de disco y tus piezas. La calculadora muestra cuántas barras comprar y cómo cortar cada una, y usa primero los retales que ya tienes.</p>
+      <div class="lc-app" data-linear-calc>
+        <noscript><p class="lc-msg">La calculadora online necesita JavaScript. La app Linear Cutting hace el mismo cálculo sin internet.</p></noscript>
+      </div>
+      <p class="lc-note">Cortes rectos a 90°, hasta 2000 piezas. Las medidas se envían a nuestro servidor solo para el cálculo y no se guardan allí; los nombres de las piezas se quedan en tu navegador.</p>
     </section>
 
     <!-- BEFORE / AFTER / WORKSHOP REALITY -->
@@ -482,6 +545,20 @@
           <h3 class="font-bold text-white text-sm sm:text-base">¿Puedo cargar la lista de piezas desde Excel y exportar el plano?</h3>
           <p class="text-slate-300 leading-relaxed">
             Sí. La lista de piezas se carga desde un archivo Excel (.xlsx, .xls), TXT o CSV: columna A el largo, B la cantidad y C una nota. El plano de corte se exporta a PDF y el almacén a Excel (.csv) con Premium. Todo funciona sin internet.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">¿Cómo calculo cuántas barras necesito?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Suma el grosor de disco a cada corte y mira cuántas piezas caben en una barra. Ejemplo: 10 piezas de 1450 mm de barras de 6 m con un disco de 3 mm. Cuatro piezas y los tres cortes entre ellas ocupan 5809 mm, así que salen 4 piezas por barra y necesitas 3 barras. Si los largos son distintos, usa la calculadora online de esta página: ordena las piezas de mayor a menor y llena las barras una a una.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">¿En qué se diferencia la calculadora online de la app?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            La calculadora online coloca cortes rectos con el algoritmo Estándar y te dice cuántas barras ahorraría el Óptimo. La app incluye el plano de corte del algoritmo Óptimo (Premium), cortes a 45° para 4 tipos de perfil, almacén de barras y retales e importación de piezas desde Excel, y funciona sin internet.
           </p>
         </div>
 

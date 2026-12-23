@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Linear Cutting: Optymalizacja cięcia 1D na Android</title>
-  <meta name="description" content="Optymalizacja cięcia 1D rur, profili, drewna i prętów: rzaz piły, cięcie pod kątem 45°/90°, magazyn odpadów, eksport do PDF i Excel. Działa offline.">
+  <title>Kalkulator cięcia prętów, rur i profili online</title>
+  <meta name="description" content="Darmowy kalkulator cięcia rur, profili, drewna i prętów: ile sztang kupić, plan cięcia z rzazem piły, wykorzystanie odpadów i PDF. Jest też aplikacja offline.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#111827">
   <meta name="author" content="Maksym Fomichov">
@@ -128,6 +128,28 @@
       }
     },
     {
+      "@type": "WebApplication",
+      "@id": "https://fomichovapps.com/pl/linear-cutting/#calculator",
+      "name": "Kalkulator cięcia prętów, rur i profili online",
+      "url": "https://fomichovapps.com/pl/linear-cutting/#calculator",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "JavaScript",
+      "inLanguage": "pl",
+      "description": "Podaj długość sztangi, rzaz piły i elementy. Kalkulator pokaże, ile sztang kupić i jak pociąć każdą z nich, a najpierw wykorzysta odpady, które już masz.",
+      "isPartOf": {
+        "@id": "https://fomichovapps.com/pl/linear-cutting/#app"
+      },
+      "author": {
+        "@id": "https://fomichovapps.com/#developer"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
       "@type": "FAQPage",
       "@id": "https://fomichovapps.com/pl/linear-cutting/#faq",
       "mainEntity": [
@@ -162,6 +184,22 @@
             "@type": "Answer",
             "text": "Tak. Możesz importować listy elementów bezpośrednio z plików Excel (.xlsx lub .csv), eksportować gotowe plany rozkroju jako raporty PDF ze schematami sztang i procentem odpadu oraz eksportować stan magazynu do Excel (.csv) — wszystko w 100% offline."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak obliczyć, ile sztang potrzebuję?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Do każdego cięcia dodaj rzaz piły i sprawdź, ile elementów mieści się w jednej sztandze. Przykład: 10 elementów po 1450 mm ze sztang 6 m, rzaz 3 mm. Cztery elementy i trzy cięcia między nimi zajmują 5809 mm, więc ze sztangi wychodzą 4 elementy i potrzebne są 3 sztangi. Przy różnych długościach skorzystaj z kalkulatora online na tej stronie: układa elementy od najdłuższego do najkrótszego i wypełnia sztangi jedną po drugiej."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czym kalkulator online różni się od aplikacji?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kalkulator online rozkłada proste cięcia algorytmem Standard i pokazuje, ile sztang zaoszczędziłby algorytm optymalny. W aplikacji jest sam optymalny plan cięcia (Premium), cięcia pod kątem 45° dla 4 typów profili, magazyn sztang i odpadów oraz import elementów z Excela, a do tego działa bez internetu."
+          }
         }
       ]
     }
@@ -173,6 +211,8 @@
   <link rel="stylesheet" href="../../assets/css/comfort-theme.css">
   <script src="../../assets/js/site-core.js"></script>
   <link rel="stylesheet" href="../../assets/css/tailwind.css">
+  <link rel="stylesheet" href="../../assets/css/linear-calc.css">
+  <script src="../../assets/js/linear-calc.js" defer></script>
 </head>
 <body data-app="linear-cutting" class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
 
@@ -237,9 +277,9 @@
               <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
               Pobierz za darmo
             </a>
-            <a href="#logic" 
+            <a href="#calculator" 
                class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-brand-card hover:bg-brand-border text-white text-sm font-bold border border-brand-border transition">
-              Jak działa optymalizacja ↓
+              Oblicz online ↓
             </a>
           </div>
 
@@ -262,6 +302,16 @@
         </div>
       </div>
 
+    </section>
+
+    <!-- ONLINE CALCULATOR: the plan is computed on the server, linear-calc.js only draws it -->
+    <section id="calculator" class="lc-calc">
+      <h2 class="lc-title">Kalkulator cięcia prętów, rur i profili online</h2>
+      <p class="lc-sub">Podaj długość sztangi, rzaz piły i elementy. Kalkulator pokaże, ile sztang kupić i jak pociąć każdą z nich, a najpierw wykorzysta odpady, które już masz.</p>
+      <div class="lc-app" data-linear-calc>
+        <noscript><p class="lc-msg">Kalkulator online wymaga JavaScriptu. Aplikacja Linear Cutting liczy to samo bez internetu.</p></noscript>
+      </div>
+      <p class="lc-note">Cięcia proste 90°, do 2000 elementów. Wymiary trafiają na nasz serwer tylko do obliczeń i nie są tam przechowywane, a nazwy elementów zostają w przeglądarce.</p>
     </section>
 
     <!-- BEFORE / AFTER / WORKSHOP REALITY -->
@@ -489,6 +539,20 @@
           <h3 class="font-bold text-white text-sm sm:text-base">Czy mogę importować listy cięcia z Excel i drukować schematy rozkroju?</h3>
           <p class="text-slate-300 leading-relaxed">
             Tak. Możesz importować listy elementów bezpośrednio z plików Excel (.xlsx lub .csv), eksportować gotowe plany rozkroju jako raporty PDF ze schematami sztang i procentem odpadu oraz eksportować stan magazynu do Excel (.csv) — wszystko w 100% offline.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Jak obliczyć, ile sztang potrzebuję?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Do każdego cięcia dodaj rzaz piły i sprawdź, ile elementów mieści się w jednej sztandze. Przykład: 10 elementów po 1450 mm ze sztang 6 m, rzaz 3 mm. Cztery elementy i trzy cięcia między nimi zajmują 5809 mm, więc ze sztangi wychodzą 4 elementy i potrzebne są 3 sztangi. Przy różnych długościach skorzystaj z kalkulatora online na tej stronie: układa elementy od najdłuższego do najkrótszego i wypełnia sztangi jedną po drugiej.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Czym kalkulator online różni się od aplikacji?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Kalkulator online rozkłada proste cięcia algorytmem Standard i pokazuje, ile sztang zaoszczędziłby algorytm optymalny. W aplikacji jest sam optymalny plan cięcia (Premium), cięcia pod kątem 45° dla 4 typów profili, magazyn sztang i odpadów oraz import elementów z Excela, a do tego działa bez internetu.
           </p>
         </div>
 

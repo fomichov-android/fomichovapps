@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Linear Cutting Optimizer: 1D Cut List App for Android</title>
-  <meta name="description" content="1D cut list optimizer for pipes, profiles, timber and rebar: blade kerf, 45°/90° miters, offcut stock, cutting maps to PDF and Excel. Works offline.">
+  <title>Linear Cutting Calculator: Online 1D Cut List Optimizer</title>
+  <meta name="description" content="Free online linear cutting calculator for pipes, profiles, timber and rebar: bar count, cutting plan with blade kerf, offcuts, PDF. Android app works offline.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#111827">
   <meta name="author" content="Maksym Fomichov">
@@ -123,6 +123,28 @@
       }
     },
     {
+      "@type": "WebApplication",
+      "@id": "https://fomichovapps.com/en/linear-cutting/#calculator",
+      "name": "Online Linear Cutting Calculator",
+      "url": "https://fomichovapps.com/en/linear-cutting/#calculator",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "JavaScript",
+      "inLanguage": "en",
+      "description": "Enter the bar length, blade kerf and your parts. The calculator shows how many bars to buy and how to cut each one, and uses the offcuts you already have first.",
+      "isPartOf": {
+        "@id": "https://fomichovapps.com/en/linear-cutting/#app"
+      },
+      "author": {
+        "@id": "https://fomichovapps.com/#developer"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
       "@type": "FAQPage",
       "@id": "https://fomichovapps.com/en/linear-cutting/#faq",
       "mainEntity": [
@@ -157,6 +179,22 @@
             "@type": "Answer",
             "text": "Yes. You can import part lists directly from Excel (.xlsx or .csv) files, export finished cutting layouts as PDF reports with bar diagrams and waste percentage, and export your stock to Excel (.csv) — all 100% offline."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I work out how many bars I need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add the blade kerf to every cut and see how many parts fit into one bar. Example: 10 parts of 1450 mm from 6 m bars with a 3 mm kerf. Four parts and the three cuts between them take 5809 mm, so a bar gives 4 parts and you need 3 bars. For a mix of lengths, use the online calculator on this page: it sorts the parts from longest to shortest and fills the bars one by one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the online calculator differ from the app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The online calculator lays out straight cuts with the Standard algorithm and tells you how many bars the Optimal algorithm would save. The app also has the Optimal cutting plan itself (Premium), 45° miters for 4 profile types, bar and offcut stock, and import of parts from Excel, and it works without internet."
+          }
         }
       ]
     }
@@ -168,6 +206,8 @@
   <link rel="stylesheet" href="../../assets/css/comfort-theme.css">
   <script src="../../assets/js/site-core.js"></script>
   <link rel="stylesheet" href="/assets/css/tailwind.css">
+  <link rel="stylesheet" href="../../assets/css/linear-calc.css">
+  <script src="../../assets/js/linear-calc.js" defer></script>
 </head>
 <body data-app="linear-cutting" class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
 
@@ -232,9 +272,9 @@
               <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
               Download for Free
             </a>
-            <a href="#logic" 
+            <a href="#calculator" 
                class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-brand-card hover:bg-brand-border text-white text-sm font-bold border border-brand-border transition">
-              How optimization works ↓
+              Calculate online ↓
             </a>
           </div>
 
@@ -257,6 +297,16 @@
         </div>
       </div>
 
+    </section>
+
+    <!-- ONLINE CALCULATOR: the plan is computed on the server, linear-calc.js only draws it -->
+    <section id="calculator" class="lc-calc">
+      <h2 class="lc-title">Online linear cutting calculator</h2>
+      <p class="lc-sub">Enter the bar length, blade kerf and your parts. The calculator shows how many bars to buy and how to cut each one, and uses the offcuts you already have first.</p>
+      <div class="lc-app" data-linear-calc>
+        <noscript><p class="lc-msg">The online calculator needs JavaScript. The Linear Cutting app does the same calculation offline.</p></noscript>
+      </div>
+      <p class="lc-note">Straight 90° cuts, up to 2,000 parts. Sizes go to our server only for the calculation and are not stored there; part names stay in your browser.</p>
     </section>
 
     <!-- BEFORE / AFTER / WORKSHOP REALITY -->
@@ -484,6 +534,20 @@
           <h3 class="font-bold text-white text-sm sm:text-base">Can I import cut lists from Excel and print cutting diagrams?</h3>
           <p class="text-slate-300 leading-relaxed">
             Yes. You can import part lists directly from Excel (.xlsx or .csv) files, export finished cutting layouts as PDF reports with bar diagrams and waste percentage, and export your stock to Excel (.csv) — all 100% offline.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">How do I work out how many bars I need?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Add the blade kerf to every cut and see how many parts fit into one bar. Example: 10 parts of 1450 mm from 6 m bars with a 3 mm kerf. Four parts and the three cuts between them take 5809 mm, so a bar gives 4 parts and you need 3 bars. For a mix of lengths, use the online calculator on this page: it sorts the parts from longest to shortest and fills the bars one by one.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">How does the online calculator differ from the app?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            The online calculator lays out straight cuts with the Standard algorithm and tells you how many bars the Optimal algorithm would save. The app also has the Optimal cutting plan itself (Premium), 45° miters for 4 profile types, bar and offcut stock, and import of parts from Excel, and it works without internet.
           </p>
         </div>
 

@@ -42,6 +42,7 @@ Website Root: https://fomichovapps.com/
   - Full warehouse inventory: tracks whole bars and usable remnants, offers non-destructive "Test Run" mode, deducts committed stock, and supports one-tap order rollback.
   - Imports cut lists from Excel (`.xlsx`, `.xls`), `.csv` or `.txt` and exports PDF cutting diagrams and stock to Excel (`.csv`).
 - **Links**:
+  - Free online calculator (8 languages): https://fomichovapps.com/en/linear-cutting/#calculator
   - EN: https://fomichovapps.com/en/linear-cutting/
   - UK: https://fomichovapps.com/uk/linear-cutting/
   - Google Play: https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.linearcutting
