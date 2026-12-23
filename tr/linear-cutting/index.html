@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Linear Cutting: Kesim Optimizasyonu ve 1D Kesim Planı</title>
-  <meta name="description" content="Boru, profil, kereste ve inşaat demiri için 1D kesim optimizasyonu: testere payı, 45°/90° gönye kesim, fire stoğu, PDF kesim şeması ve Excel aktarımı. Çevrimdışı.">
+  <title>Online Boy Kesim Hesaplama: Boru, Profil, Demir</title>
+  <meta name="description" content="Boru, profil, kereste ve inşaat demiri için ücretsiz boy kesim hesaplama: kaç boy gerekir, testere paylı kesim planı, artan parçalar ve PDF.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#111827">
   <meta name="author" content="Maksym Fomichov">
@@ -129,6 +129,28 @@
       }
     },
     {
+      "@type": "WebApplication",
+      "@id": "https://fomichovapps.com/tr/linear-cutting/#calculator",
+      "name": "Online boy kesim hesaplama",
+      "url": "https://fomichovapps.com/tr/linear-cutting/#calculator",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "JavaScript",
+      "inLanguage": "tr",
+      "description": "Boy uzunluğunu, testere payını ve parçaları girin. Hesaplayıcı kaç boy almanız gerektiğini ve her birinin nasıl kesileceğini gösterir, önce elinizdeki artan parçaları kullanır.",
+      "isPartOf": {
+        "@id": "https://fomichovapps.com/tr/linear-cutting/#app"
+      },
+      "author": {
+        "@id": "https://fomichovapps.com/#developer"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
       "@type": "FAQPage",
       "@id": "https://fomichovapps.com/tr/linear-cutting/#faq",
       "mainEntity": [
@@ -163,6 +185,22 @@
             "@type": "Answer",
             "text": "Evet. Parça listelerini doğrudan Excel (.xlsx veya .csv) dosyalarından içe aktarabilir, tamamlanan kesim düzenlerini boy şemaları ve fire yüzdesiyle birlikte PDF raporu olarak dışa aktarabilir ve depo stoğunuzu Excel (.csv) formatında alabilirsiniz — üstelik tamamı %100 çevrimdışı çalışır."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Kaç boy gerektiğini nasıl hesaplarım?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Her kesime testere payını ekleyin ve bir boya kaç parça sığdığına bakın. Örnek: 6 m boylardan 3 mm testere payıyla 1450 mm'lik 10 parça. Dört parça ve aralarındaki üç kesim 5809 mm tutar, yani bir boydan 4 parça çıkar ve 3 boy gerekir. Uzunluklar farklıysa bu sayfadaki online hesaplayıcıyı kullanın: parçaları uzundan kısaya sıralar ve boyları sırayla doldurur."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Online hesaplayıcı ile uygulama arasındaki fark nedir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Online hesaplayıcı düz kesimleri Standart algoritmayla yerleştirir ve Optimal algoritmanın kaç boy kazandıracağını söyler. Uygulamada Optimal kesim planının kendisi (Premium), 4 profil tipi için 45° gönye kesim, boy ve artan parça stoğu ve Excel'den parça aktarma vardır; internetsiz çalışır."
+          }
         }
       ]
     }
@@ -174,6 +212,8 @@
   <link rel="stylesheet" href="../../assets/css/comfort-theme.css">
   <script src="../../assets/js/site-core.js"></script>
   <link rel="stylesheet" href="../../assets/css/tailwind.css">
+  <link rel="stylesheet" href="../../assets/css/linear-calc.css">
+  <script src="../../assets/js/linear-calc.js" defer></script>
 </head>
 <body data-app="linear-cutting" class="has-mobile-cta bg-brand-dark text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black min-h-screen flex flex-col">
 
@@ -238,9 +278,9 @@
               <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
               Ücretsiz İndir
             </a>
-            <a href="#logic" 
+            <a href="#calculator" 
                class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-brand-card hover:bg-brand-border text-white text-sm font-bold border border-brand-border transition">
-              Optimizasyon nasıl çalışır ↓
+              Online hesapla ↓
             </a>
           </div>
 
@@ -263,6 +303,16 @@
         </div>
       </div>
 
+    </section>
+
+    <!-- ONLINE CALCULATOR: the plan is computed on the server, linear-calc.js only draws it -->
+    <section id="calculator" class="lc-calc">
+      <h2 class="lc-title">Online boy kesim hesaplama</h2>
+      <p class="lc-sub">Boy uzunluğunu, testere payını ve parçaları girin. Hesaplayıcı kaç boy almanız gerektiğini ve her birinin nasıl kesileceğini gösterir, önce elinizdeki artan parçaları kullanır.</p>
+      <div class="lc-app" data-linear-calc>
+        <noscript><p class="lc-msg">Online hesaplayıcı için JavaScript gerekir. Linear Cutting uygulaması aynı hesabı internetsiz yapar.</p></noscript>
+      </div>
+      <p class="lc-note">90° düz kesim, en fazla 2000 parça. Ölçüler yalnızca hesaplama için sunucumuza gönderilir ve orada saklanmaz; parça adları tarayıcınızda kalır.</p>
     </section>
 
     <!-- BEFORE / AFTER / WORKSHOP REALITY -->
@@ -490,6 +540,20 @@
           <h3 class="font-bold text-white text-sm sm:text-base">Excel'den kesim listesi aktarabilir ve kesim şemalarını yazdırabilir miyim?</h3>
           <p class="text-slate-300 leading-relaxed">
             Evet. Parça listelerini doğrudan Excel (.xlsx veya .csv) dosyalarından içe aktarabilir, tamamlanan kesim düzenlerini boy şemaları ve fire yüzdesiyle birlikte PDF raporu olarak dışa aktarabilir ve depo stoğunuzu Excel (.csv) formatında alabilirsiniz — üstelik tamamı %100 çevrimdışı çalışır.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Kaç boy gerektiğini nasıl hesaplarım?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Her kesime testere payını ekleyin ve bir boya kaç parça sığdığına bakın. Örnek: 6 m boylardan 3 mm testere payıyla 1450 mm'lik 10 parça. Dört parça ve aralarındaki üç kesim 5809 mm tutar, yani bir boydan 4 parça çıkar ve 3 boy gerekir. Uzunluklar farklıysa bu sayfadaki online hesaplayıcıyı kullanın: parçaları uzundan kısaya sıralar ve boyları sırayla doldurur.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">Online hesaplayıcı ile uygulama arasındaki fark nedir?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Online hesaplayıcı düz kesimleri Standart algoritmayla yerleştirir ve Optimal algoritmanın kaç boy kazandıracağını söyler. Uygulamada Optimal kesim planının kendisi (Premium), 4 profil tipi için 45° gönye kesim, boy ve artan parça stoğu ve Excel'den parça aktarma vardır; internetsiz çalışır.
           </p>
         </div>
 
