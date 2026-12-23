@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Birim Fiyat Karşılaştırma — Kilo ve Litre Fiyatı Hesaplama</title>
-  <meta name="description" content="Ücretsiz çevrimiçi hesaplayıcı: 2–5 ürünü kg fiyatı, litre fiyatı veya adet fiyatına göre anında karşılaştırın. Hangi paketin daha ucuz olduğunu görün. Android uygulaması fiyat geçmişinizi saklar.">
+  <meta name="description" content="Fiyatı ve gramı yazın: kilo veya litre fiyatını, 250 gramın kaç lira tuttuğunu ve hangi paketin ucuz olduğunu görün. Ücretsiz, üyeliksiz.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#111827">
   <meta name="author" content="Maksym Fomichov">
@@ -38,7 +38,7 @@
   <meta property="og:locale:alternate" content="pt_BR">
   <meta property="og:locale:alternate" content="pl_PL">
   <meta property="og:title" content="Birim Fiyat Karşılaştırma — Kilo ve Litre Fiyatı Hesaplama">
-  <meta property="og:description" content="Ücretsiz çevrimiçi hesaplayıcı: 2–5 ürünü kg fiyatı, litre fiyatı veya adet fiyatına göre anında karşılaştırın. Hangi paketin daha ucuz olduğunu görün. Android uygulaması fiyat geçmişinizi saklar.">
+  <meta property="og:description" content="Fiyatı ve gramı yazın: kilo veya litre fiyatını, 250 gramın kaç lira tuttuğunu ve hangi paketin ucuz olduğunu görün. Ücretsiz, üyeliksiz.">
   <meta property="og:url" content="https://fomichovapps.com/tr/price-comparator/">
   <meta property="og:image" content="https://fomichovapps.com/assets/cover.jpg">
   <meta property="og:image:width" content="1200">
@@ -48,7 +48,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Birim Fiyat Karşılaştırma — Kilo ve Litre Fiyatı Hesaplama">
-  <meta name="twitter:description" content="Ücretsiz çevrimiçi hesaplayıcı: 2–5 ürünü kg fiyatı, litre fiyatı veya adet fiyatına göre anında karşılaştırın. Hangi paketin daha ucuz olduğunu görün. Android uygulaması fiyat geçmişinizi saklar.">
+  <meta name="twitter:description" content="Fiyatı ve gramı yazın: kilo veya litre fiyatını, 250 gramın kaç lira tuttuğunu ve hangi paketin ucuz olduğunu görün. Ücretsiz, üyeliksiz.">
   <meta name="twitter:image" content="https://fomichovapps.com/assets/cover.jpg">
 
   <!-- Schema.org JSON-LD (@graph: SoftwareApplication, BreadcrumbList, FAQPage, Person) -->
@@ -144,7 +144,7 @@
           "name": "Kilo fiyatı nasıl hesaplanır?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Fiyatı gram cinsinden ağırlığa bölün ve 1000 ile çarpın. Örneğin 870 g için $3.80: 3.80 ÷ 870 × 1000 = kg başına $4.37. Sıvılar için fiyat ÷ mililitre × 1000 formülü litre fiyatını verir."
+            "text": "Fiyatı gram cinsinden ağırlığa bölün ve 1000 ile çarpın. Örneğin 870 g için 38 TL: 38 ÷ 870 × 1000 = kg başına 43,68 TL. Sıvılar için fiyat ÷ mililitre × 1000 formülü litre fiyatını verir."
           }
         },
         {
@@ -231,55 +231,14 @@
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20 flex-grow w-full space-y-16">
 
-    <!-- HERO SECTION -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-      
-      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-          Kg, litre veya adet fiyatı. <br>
-          <span class="text-brand-amber">Hangi paketin gerçekten daha ucuz olduğunu görün.</span>
-        </h1>
-
-        <p class="hero-for">Gizli gramaj oyunlarına (shrinkflation) ve pazarlama tuzaklarına karşı koruma</p>
-
-        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-          870 ml'lik şişe mi yoksa 1 litrelik mi? 180 g tereyağı paketi mi yoksa 200 g mı? Fiyatı ve miktarı gram, mililitre veya adet olarak girin — hesaplayıcı gerçek 1 kg veya 1 litre birim fiyatını anında hesaplar, en avantajlı seçeneği vurgular ve zihinden hesap yapmadan net yüzde farkını gösterir.
-        </p>
-
-        <!-- CTA & Features Pills -->
-        <div class="space-y-4 pt-2">
-          <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
-            <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.compareprice" 
-               target="_blank" rel="noopener noreferrer"
-               class="js-gp-link inline-flex items-center justify-center gap-2.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-sm sm:text-base px-7 py-3.5 rounded-xl shadow-lg transition active:scale-95">
-              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
-              Ücretsiz İndir
-            </a>
-            <a href="#calculator" 
-               class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-brand-card hover:bg-brand-border text-white text-sm font-bold border border-brand-border transition">
-              Çevrimiçi hesapla ↓
-            </a>
-          </div>
-
-          <div class="flex flex-wrap gap-3 justify-center lg:justify-start text-xs font-semibold text-slate-400">
-            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> %100 Çevrimdışı çalışır</span>
-            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Kayıt veya hesap gerekmez</span>
-            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> 5 ürüne kadar karşılaştırın</span>
-          </div>
-        </div>
-
-      </div>
-
-<!-- Hero Phone Screenshot Container -->
-      <div class="lg:col-span-5 flex justify-center">
-        <div class="w-full max-w-[300px] sm:max-w-[330px] flex items-center justify-center">
-          <img width="1410" height="2968" fetchpriority="high" decoding="async" src="../../assets/price-comparator/screen-main-en.webp"
-               alt="Birim Fiyat Hesaplayıcı ana ekranı: kilo fiyatı karşılaştırma" 
-               class="w-full h-auto drop-shadow-2xl select-none"
-               onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-6 text-center rounded-2xl border border-slate-800 bg-brand-card space-y-2\'><div class=\'text-brand-amber font-bold text-sm\'>Calculator Main Screen</div><p class=\'text-xs text-slate-400\'>Screenshot placeholder:<br><code class=\'text-slate-300 font-mono text-[11px]\'>assets/price-comparator/screen-main-en.png</code></p></div>'">
-        </div>
-      </div>
-
+    <!-- PAGE HEADING -->
+    <div class="space-y-8">
+    <section class="text-center space-y-6">
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+        Kg, litre veya adet fiyatı. <br>
+        <span class="text-brand-amber">Hangi paketin gerçekten daha ucuz olduğunu görün.</span>
+      </h1>
+      <p class="hero-for">Gizli gramaj oyunlarına (shrinkflation) ve pazarlama tuzaklarına karşı koruma</p>
     </section>
 
     <!-- ONLINE UNIT PRICE CALCULATOR -->
@@ -294,6 +253,67 @@
         <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.compareprice" target="_blank" rel="noopener noreferrer" class="js-gp-link pc-cta-btn">Ücretsiz uygulamayı edinin</a>
       </div>
     </section>
+    </div>
+
+    <!-- COST BY GRAMS (price per kg -> cost of X g) -->
+    <section id="price-by-grams">
+      <div class="max-w-3xl mx-auto space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Kilo fiyatı belliyse 250 gram kaç lira eder?</h2>
+        <p class="text-sm text-slate-300 leading-relaxed">Kilo veya litre fiyatını ve istediğiniz miktarı yazın. Hesaplayıcı bu miktarın ve yaygın porsiyonların tutarını gösterir.</p>
+        <div class="pc-app" data-gram-calc></div>
+        <div class="rounded-xl bg-[#0a0f1d] border border-brand-border p-6">
+          <p class="font-mono font-bold text-white text-sm sm:text-base">Tutar = kilo fiyatı × gram ÷ 1000</p>
+        </div>
+        <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>Kilosu 480 TL olan peynir, 250 g:</strong> 480 × 250 ÷ 1000 = 120&nbsp;TL.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>Kilosu 390 TL olan sucuk, 300 g:</strong> 390 × 300 ÷ 1000 = 117&nbsp;TL.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>Litresi 64 TL olan meyve suyu, 750 ml:</strong> 64 × 750 ÷ 1000 = 48&nbsp;TL.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ANDROID APP -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Ücretsiz Android uygulaması: markette fiyatları internetsiz de karşılaştırın</h2>
+
+
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+          870 ml'lik şişe mi yoksa 1 litrelik mi? 180 g tereyağı paketi mi yoksa 200 g mı? Fiyatı ve miktarı gram, mililitre veya adet olarak girin — hesaplayıcı gerçek 1 kg veya 1 litre birim fiyatını anında hesaplar, en avantajlı seçeneği vurgular ve zihinden hesap yapmadan net yüzde farkını gösterir.
+        </p>
+
+        <!-- CTA & Features Pills -->
+        <div class="space-y-4 pt-2">
+          <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+            <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.compareprice" 
+               target="_blank" rel="noopener noreferrer"
+               class="js-gp-link inline-flex items-center justify-center gap-2.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-sm sm:text-base px-7 py-3.5 rounded-xl shadow-lg transition active:scale-95">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+              Ücretsiz İndir
+            </a>
+          </div>
+
+          <div class="flex flex-wrap gap-3 justify-center lg:justify-start text-xs font-semibold text-slate-400">
+            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> %100 Çevrimdışı çalışır</span>
+            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Kayıt veya hesap gerekmez</span>
+            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> 5 ürüne kadar karşılaştırın</span>
+          </div>
+        </div>
+
+      </div>
+
+<!-- Phone Screenshot Container -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="w-full max-w-[300px] sm:max-w-[330px] flex items-center justify-center">
+          <img width="1410" height="2968" loading="lazy" decoding="async" src="../../assets/price-comparator/screen-main-en.webp"
+               alt="Birim Fiyat Hesaplayıcı ana ekranı: kilo fiyatı karşılaştırma" 
+               class="w-full h-auto drop-shadow-2xl select-none"
+               onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-6 text-center rounded-2xl border border-slate-800 bg-brand-card space-y-2\'><div class=\'text-brand-amber font-bold text-sm\'>Calculator Main Screen</div><p class=\'text-xs text-slate-400\'>Screenshot placeholder:<br><code class=\'text-slate-300 font-mono text-[11px]\'>assets/price-comparator/screen-main-en.png</code></p></div>'">
+        </div>
+      </div>
+
+    </section>
 
     <!-- HOW TO CALCULATE (formula) -->
     <section id="how-to-calculate">
@@ -304,9 +324,9 @@
           <p class="font-mono font-bold text-white text-sm sm:text-base">Kg fiyatı = fiyat ÷ gram × 1000</p>
         </div>
         <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
-          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>870 g paket $3.80 ise:</strong> 3.80 ÷ 870 × 1000 = kg başına $4.37. 1 kg'lık paketin $4.10 olması kg başına $0.27 daha ucuzdur.</span></li>
-          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>750 ml şişe $2.90 ise:</strong> 2.90 ÷ 750 × 1000 = litre başına $3.87.</span></li>
-          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>10'lu paket $8.50 ise:</strong> 8.50 ÷ 10 = adet başına $0.85.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>870 g paket 38 TL ise:</strong> 38 ÷ 870 × 1000 = kg başına 43,68 TL. 1 kg'lık paketin 41 TL olması kg başına 2,68 TL daha ucuzdur.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>750 ml şişe 29 TL ise:</strong> 29 ÷ 750 × 1000 = litre başına 38,67 TL.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>10'lu paket 85 TL ise:</strong> 85 ÷ 10 = adet başına 8,50 TL.</span></li>
         </ul>
         <p class="text-sm text-slate-400">Yukarıdaki hesaplayıcı bu işlemi aynı anda 2 ila 5 ürün için yapar ve en iyi fırsatı vurgular.</p>
       </div>
@@ -498,7 +518,7 @@
         <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
           <h3 class="font-bold text-white text-sm sm:text-base">Kilo fiyatı nasıl hesaplanır?</h3>
           <p class="text-slate-300 leading-relaxed">
-            Fiyatı gram cinsinden ağırlığa bölün ve 1000 ile çarpın. Örneğin 870 g için $3.80: 3.80 ÷ 870 × 1000 = kg başına $4.37. Sıvılar için fiyat ÷ mililitre × 1000 formülü litre fiyatını verir.
+            Fiyatı gram cinsinden ağırlığa bölün ve 1000 ile çarpın. Örneğin 870 g için 38 TL: 38 ÷ 870 × 1000 = kg başına 43,68 TL. Sıvılar için fiyat ÷ mililitre × 1000 formülü litre fiyatını verir.
           </p>
         </div>
 

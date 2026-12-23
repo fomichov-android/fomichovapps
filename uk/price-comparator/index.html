@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Калькулятор ціни за кг, літр і штуку онлайн — порівняння товарів</title>
-  <meta name="description" content="Безкоштовний онлайн-калькулятор: порівняйте 2–5 товарів за ціною за 1 кг, 1 л або 1 шт прямо на цій сторінці. Дізнайтеся, яка упаковка справді вигідніша. Android-додаток зберігає історію цін.">
+  <meta name="description" content="Введіть ціну і вагу: побачите ціну за кг чи літр, скільки коштують 250 г і яка упаковка дешевша. Безкоштовно й без реєстрації.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#111827">
   <meta name="author" content="Maksym Fomichov">
@@ -32,7 +32,7 @@
   <meta property="og:locale" content="uk_UA">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="Калькулятор ціни за кг, літр і штуку онлайн — порівняння товарів">
-  <meta property="og:description" content="Безкоштовний онлайн-калькулятор: порівняйте 2–5 товарів за ціною за 1 кг, 1 л або 1 шт прямо на цій сторінці. Дізнайтеся, яка упаковка справді вигідніша. Android-додаток зберігає історію цін.">
+  <meta property="og:description" content="Введіть ціну і вагу: побачите ціну за кг чи літр, скільки коштують 250 г і яка упаковка дешевша. Безкоштовно й без реєстрації.">
   <meta property="og:url" content="https://fomichovapps.com/uk/price-comparator/">
   <meta property="og:image" content="https://fomichovapps.com/assets/cover.jpg">
   <meta property="og:image:width" content="1200">
@@ -42,7 +42,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Калькулятор ціни за кг, літр і штуку онлайн — порівняння товарів">
-  <meta name="twitter:description" content="Безкоштовний онлайн-калькулятор: порівняйте 2–5 товарів за ціною за 1 кг, 1 л або 1 шт прямо на цій сторінці. Дізнайтеся, яка упаковка справді вигідніша. Android-додаток зберігає історію цін.">
+  <meta name="twitter:description" content="Введіть ціну і вагу: побачите ціну за кг чи літр, скільки коштують 250 г і яка упаковка дешевша. Безкоштовно й без реєстрації.">
   <meta name="twitter:image" content="https://fomichovapps.com/assets/cover.jpg">
 
   <!-- Schema.org JSON-LD (@graph: SoftwareApplication, BreadcrumbList, FAQPage, Person) -->
@@ -215,16 +215,53 @@
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20 flex-grow w-full space-y-16">
 
-    <!-- HERO SECTION -->
+    <!-- PAGE HEADING -->
+    <div class="space-y-8">
+    <section class="text-center space-y-6">
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+        Ціна за кг, літр або штуку. <br>
+        <span class="text-brand-amber">Дізнайтеся, що справді дешевше.</span>
+      </h1>
+      <p class="hero-for">Захист від шринкфляції та маркетингових пасток</p>
+    </section>
+
+    <!-- ONLINE UNIT PRICE CALCULATOR -->
+    <section id="calculator" class="pc-calc" aria-labelledby="calculator-title">
+      <h2 id="calculator-title" class="pc-title">Калькулятор ціни за кг, літр або штуку</h2>
+      <p class="pc-sub">Введіть ціну і вагу або об'єм 2–5 товарів. Калькулятор покаже ціну за 1 кг, 1 л або 1 шт, позначить найвигідніший товар і скільки переплачуєте за інші.</p>
+      <div class="pc-app" data-price-calc>
+        <noscript><p>Увімкніть JavaScript, щоб скористатися калькулятором, або встановіть безкоштовний додаток.</p></noscript>
+      </div>
+      <div class="pc-cta">
+        <p>У магазині безкоштовний додаток рахує так само без інтернету, зберігає порівняння і пам'ятає ціни за магазинами.</p>
+        <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.compareprice" target="_blank" rel="noopener noreferrer" class="js-gp-link pc-cta-btn">Встановити додаток</a>
+      </div>
+    </section>
+    </div>
+
+    <!-- COST BY GRAMS (price per kg -> cost of X g) -->
+    <section id="price-by-grams">
+      <div class="max-w-3xl mx-auto space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Скільки коштують 250 грамів, якщо відома ціна за кілограм?</h2>
+        <p class="text-sm text-slate-300 leading-relaxed">Введіть ціну за кілограм або літр і потрібну кількість. Калькулятор покаже вартість цієї кількості та популярних фасувань.</p>
+        <div class="pc-app" data-gram-calc></div>
+        <div class="rounded-xl bg-[#0a0f1d] border border-brand-border p-6">
+          <p class="font-mono font-bold text-white text-sm sm:text-base">Вартість = ціна за 1 кг × грами ÷ 1000</p>
+        </div>
+        <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>Сир по 480 грн за кг, 250 г:</strong> 480 × 250 ÷ 1000 = 120&nbsp;грн.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>Шинка по 390 грн за кг, 300 г:</strong> 390 × 300 ÷ 1000 = 117&nbsp;грн.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>Сік по 64 грн за літр, 750 мл:</strong> 64 × 750 ÷ 1000 = 48&nbsp;грн.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ANDROID APP -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-          Ціна за кг, літр або штуку. <br>
-          <span class="text-brand-amber">Дізнайтеся, що справді дешевше.</span>
-        </h1>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Безкоштовний додаток для Android: порівнюйте ціни в магазині навіть без інтернету</h2>
 
-        <p class="hero-for">Захист від шринкфляції та маркетингових пасток</p>
 
 <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
           Пляшка 870 мл чи 1 літр? Пачка масла 180 г чи 200 г? Введіть ціну та вагу в грамах, мілілітрах або штуках — калькулятор миттєво порахує чесну вартість за 1 кг чи 1 л, виділить лідера та покаже точний відсоток переплати без математики в голові.
@@ -239,10 +276,6 @@
               <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
               Завантажити безкоштовно
             </a>
-            <a href="#calculator" 
-               class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-brand-card hover:bg-brand-border text-white text-sm font-bold border border-brand-border transition">
-              Порахувати онлайн ↓
-            </a>
           </div>
 
           <div class="flex flex-wrap gap-3 justify-center lg:justify-start text-xs font-semibold text-slate-400">
@@ -254,29 +287,16 @@
 
       </div>
 
-      <!-- Hero Phone Screenshot Container -->
+      <!-- Phone Screenshot Container -->
       <div class="lg:col-span-5 flex justify-center">
         <div class="w-full max-w-[300px] sm:max-w-[330px] flex items-center justify-center">
-          <img width="1410" height="2968" fetchpriority="high" decoding="async" src="../../assets/price-comparator/screen-main-uk.webp" 
+          <img width="1410" height="2968" loading="lazy" decoding="async" src="../../assets/price-comparator/screen-main-uk.webp" 
                alt="Головний екран: порівняння ціни за кг" 
                class="w-full h-auto drop-shadow-2xl select-none"
                onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-6 text-center rounded-2xl border border-slate-800 bg-brand-card space-y-2\'><div class=\'text-brand-amber font-bold text-sm\'>Головний екран калькулятора</div><p class=\'text-xs text-slate-400\'>Очікується скріншот:<br><code class=\'text-slate-300 font-mono text-[11px]\'>assets/price-comparator/screen-main-uk.png</code></p></div>'">
         </div>
       </div>
 
-    </section>
-
-    <!-- ONLINE UNIT PRICE CALCULATOR -->
-    <section id="calculator" class="pc-calc" aria-labelledby="calculator-title">
-      <h2 id="calculator-title" class="pc-title">Калькулятор ціни за кг, літр або штуку</h2>
-      <p class="pc-sub">Введіть ціну і вагу або об'єм 2–5 товарів. Калькулятор покаже ціну за 1 кг, 1 л або 1 шт, позначить найвигідніший товар і скільки переплачуєте за інші.</p>
-      <div class="pc-app" data-price-calc>
-        <noscript><p>Увімкніть JavaScript, щоб скористатися калькулятором, або встановіть безкоштовний додаток.</p></noscript>
-      </div>
-      <div class="pc-cta">
-        <p>У магазині безкоштовний додаток рахує так само без інтернету, зберігає порівняння і пам'ятає ціни за магазинами.</p>
-        <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.compareprice" target="_blank" rel="noopener noreferrer" class="js-gp-link pc-cta-btn">Встановити додаток</a>
-      </div>
     </section>
 
     <!-- HOW TO CALCULATE (formula) -->

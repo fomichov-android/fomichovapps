@@ -423,6 +423,18 @@
     }
   };
 
+  // "How much do X grams cost" calculator: price per kg or L -> cost of the amount
+  var GRAM_I18N = {
+    en: {"weight": "By weight, kg", "volume": "By volume, L", "price": {"weight": "Price per 1 kg", "volume": "Price per 1 L"}, "amount": {"weight": "How many grams", "volume": "How many ml"}, "hint": "Enter the price and the amount"},
+    uk: {"weight": "За вагою, кг", "volume": "За об'ємом, л", "price": {"weight": "Ціна за 1 кг", "volume": "Ціна за 1 л"}, "amount": {"weight": "Скільки грамів", "volume": "Скільки мл"}, "hint": "Введіть ціну і кількість"},
+    es: {"weight": "Por peso, kg", "volume": "Por volumen, L", "price": {"weight": "Precio por 1 kg", "volume": "Precio por 1 L"}, "amount": {"weight": "Cuántos gramos", "volume": "Cuántos ml"}, "hint": "Escribe el precio y la cantidad"},
+    de: {"weight": "Nach Gewicht, kg", "volume": "Nach Volumen, L", "price": {"weight": "Preis pro 1 kg", "volume": "Preis pro 1 L"}, "amount": {"weight": "Wie viel Gramm", "volume": "Wie viel ml"}, "hint": "Preis und Menge eingeben"},
+    fr: {"weight": "Au poids, kg", "volume": "Au volume, L", "price": {"weight": "Prix pour 1 kg", "volume": "Prix pour 1 L"}, "amount": {"weight": "Combien de grammes", "volume": "Combien de ml"}, "hint": "Saisissez le prix et la quantité"},
+    pt: {"weight": "Por peso, kg", "volume": "Por volume, L", "price": {"weight": "Preço de 1 kg", "volume": "Preço de 1 L"}, "amount": {"weight": "Quantos gramas", "volume": "Quantos ml"}, "hint": "Digite o preço e a quantidade"},
+    pl: {"weight": "Według wagi, kg", "volume": "Według objętości, l", "price": {"weight": "Cena za 1 kg", "volume": "Cena za 1 l"}, "amount": {"weight": "Ile gramów", "volume": "Ile ml"}, "hint": "Wpisz cenę i ilość"},
+    tr: {"weight": "Ağırlığa göre, kg", "volume": "Hacme göre, L", "price": {"weight": "1 kg fiyatı", "volume": "1 L fiyatı"}, "amount": {"weight": "Kaç gram", "volume": "Kaç ml"}, "hint": "Fiyatı ve miktarı yazın"}
+  };
+
   var LOCALES = { uk: "uk-UA", es: "es-ES", de: "de-DE", fr: "fr-FR", pt: "pt-BR", pl: "pl-PL", tr: "tr-TR" };
 
   var MAX_ITEMS = 5, MIN_ITEMS = 2;
@@ -527,6 +539,9 @@
     var multiplier = (!isPiece && amount >= 15) ? 1000 : 1;
     return round2((price / amount) * multiplier);
   }
+
+  // Cost of an amount in g or ml when the price per 1 kg or 1 L is known
+  function gramCost(perKg, amount) { return round2(perKg * amount / 1000); }
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -1049,8 +1064,75 @@
     }
   }
 
+  function initGrams(root) {
+    var lang = (document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase();
+    if (!GRAM_I18N[lang]) lang = "en";
+    var t = GRAM_I18N[lang], units = I18N[lang].units;
+    var locale = LOCALES[lang] || "en-US";
+    var nf = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    var nfAmount = new Intl.NumberFormat(locale, { maximumFractionDigits: 3 });
+    var mode = "weight", tracked = false;
+
+    root.textContent = "";
+    var modes = el("div", "pc-modes pc-modes-2");
+    modes.setAttribute("role", "group");
+    ["weight", "volume"].forEach(function (m) {
+      var b = el("button", "pc-mode", t[m]);
+      b.type = "button";
+      b.setAttribute("data-mode", m);
+      b.addEventListener("click", function () { mode = m; update(); });
+      modes.appendChild(b);
+    });
+    var fields = el("div", "pc-fields");
+    function field(value) {
+      var wrap = el("label", "pc-field"), caption = el("span", "pc-label"), input = el("input", "pc-input");
+      input.type = "text";
+      input.value = value;
+      input.autocomplete = "off";
+      input.setAttribute("inputmode", "decimal");
+      input.addEventListener("input", update);
+      wrap.appendChild(caption);
+      wrap.appendChild(input);
+      fields.appendChild(wrap);
+      return { caption: caption, input: input };
+    }
+    var price = field(""), amount = field("250");
+    var total = el("p", "pc-total");
+    total.setAttribute("aria-live", "polite");
+    var sizes = el("div", "pc-sizes");
+    [modes, fields, total, sizes].forEach(function (n) { root.appendChild(n); });
+
+    function update() {
+      modes.querySelectorAll(".pc-mode").forEach(function (b) {
+        var on = b.getAttribute("data-mode") === mode;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      price.caption.textContent = t.price[mode];
+      amount.caption.textContent = t.amount[mode];
+      var unit = mode === "volume" ? units.ml : units.g;
+      var perKg = parseNum(price.input.value), a = parseNum(amount.input.value);
+      var ready = perKg > 0 && a > 0;
+      total.classList.toggle("is-ready", ready);
+      total.textContent = ready ? nfAmount.format(a) + " " + unit + " = " + nf.format(gramCost(perKg, a)) : t.hint;
+      sizes.textContent = "";
+      [100, 250, 500, 750].forEach(function (g) {
+        var cell = el("div", "pc-size");
+        cell.appendChild(el("span", "pc-size-amount", g + " " + unit));
+        cell.appendChild(el("span", "pc-size-cost", perKg > 0 ? nf.format(gramCost(perKg, g)) : "–"));
+        sizes.appendChild(cell);
+      });
+      if (ready && !tracked && typeof window.gtag === "function") {
+        tracked = true;
+        window.gtag("event", "price_calc_used", { page_language: lang, unit_mode: "grams_" + mode });
+      }
+    }
+    update();
+  }
+
   function start() {
     document.querySelectorAll("[data-price-calc]").forEach(init);
+    document.querySelectorAll("[data-gram-calc]").forEach(initGrams);
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start);
@@ -1059,5 +1141,5 @@
   }
 
   // Exposed for tests only
-  window.__priceCalc = { unitPrice: unitPrice, encodeState: encodeState, decodeState: decodeState };
+  window.__priceCalc = { unitPrice: unitPrice, gramCost: gramCost, encodeState: encodeState, decodeState: decodeState };
 })();

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Calculadora de Preço por Quilo, Litro e Unidade Online</title>
-  <meta name="description" content="Calculadora online grátis: compare 2 a 5 produtos pelo preço por quilo, litro ou unidade. Descubra qual embalagem compensa mais e salve o histórico no Android.">
+  <meta name="description" content="Digite o preço e os gramas: veja o preço por quilo ou litro, quanto custam 250 g e qual embalagem sai mais barata. Grátis e sem cadastro.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#111827">
   <meta name="author" content="Maksym Fomichov">
@@ -37,7 +37,7 @@
   <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:locale:alternate" content="pl_PL">
   <meta property="og:title" content="Calculadora de Preço por Quilo, Litro e Unidade Online">
-  <meta property="og:description" content="Calculadora online grátis: compare 2 a 5 produtos pelo preço por quilo, litro ou unidade. Descubra qual embalagem compensa mais e salve o histórico no Android.">
+  <meta property="og:description" content="Digite o preço e os gramas: veja o preço por quilo ou litro, quanto custam 250 g e qual embalagem sai mais barata. Grátis e sem cadastro.">
   <meta property="og:url" content="https://fomichovapps.com/pt/price-comparator/">
   <meta property="og:image" content="https://fomichovapps.com/assets/cover.jpg">
   <meta property="og:image:width" content="1200">
@@ -47,7 +47,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Calculadora de Preço por Quilo, Litro e Unidade Online">
-  <meta name="twitter:description" content="Calculadora online grátis: compare 2 a 5 produtos pelo preço por quilo, litro ou unidade. Descubra qual embalagem compensa mais e salve o histórico no Android.">
+  <meta name="twitter:description" content="Digite o preço e os gramas: veja o preço por quilo ou litro, quanto custam 250 g e qual embalagem sai mais barata. Grátis e sem cadastro.">
   <meta name="twitter:image" content="https://fomichovapps.com/assets/cover.jpg">
 
   <!-- Schema.org JSON-LD (@graph: SoftwareApplication, BreadcrumbList, FAQPage, Person) -->
@@ -143,7 +143,7 @@
           "name": "Como calcular o preço por quilo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Divida o preço pelo peso em gramas e multiplique por 1000. Por exemplo, $3.80 por 870 g: 3.80 ÷ 870 × 1000 = $4.37 por kg. Para líquidos, preço ÷ mililitros × 1000 informa o preço por litro."
+            "text": "Divida o preço pelo peso em gramas e multiplique por 1000. Por exemplo, R$ 3,80 por 870 g: 3,80 ÷ 870 × 1000 = R$ 4,37 por kg. Para líquidos, preço ÷ mililitros × 1000 informa o preço por litro."
           }
         },
         {
@@ -230,55 +230,14 @@
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20 flex-grow w-full space-y-16">
 
-    <!-- HERO SECTION -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-      
-      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-          Preço por quilo, litro ou unidade. <br>
-          <span class="text-brand-amber">Veja qual embalagem é realmente mais barata.</span>
-        </h1>
-
-        <p class="hero-for">Proteção contra reduflação e pegadinhas de embalagem</p>
-
-        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-          Garrafa de 870 ml ou 1 litro? Pote de manteiga de 180 g ou 200 g? Digite o preço e a quantidade em gramas, mililitros ou unidades — a calculadora mostra na hora o preço real por 1 kg ou 1 litro, destaca a melhor oferta e revela a diferença exata em percentual sem conta de cabeça.
-        </p>
-
-        <!-- CTA & Features Pills -->
-        <div class="space-y-4 pt-2">
-          <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
-            <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.compareprice" 
-               target="_blank" rel="noopener noreferrer"
-               class="js-gp-link inline-flex items-center justify-center gap-2.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-sm sm:text-base px-7 py-3.5 rounded-xl shadow-lg transition active:scale-95">
-              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
-              Baixar grátis
-            </a>
-            <a href="#calculator" 
-               class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-brand-card hover:bg-brand-border text-white text-sm font-bold border border-brand-border transition">
-              Calcular online ↓
-            </a>
-          </div>
-
-          <div class="flex flex-wrap gap-3 justify-center lg:justify-start text-xs font-semibold text-slate-400">
-            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Funciona 100% offline</span>
-            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Sem cadastro ou login</span>
-            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Compare até 5 itens</span>
-          </div>
-        </div>
-
-      </div>
-
-<!-- Hero Phone Screenshot Container -->
-      <div class="lg:col-span-5 flex justify-center">
-        <div class="w-full max-w-[300px] sm:max-w-[330px] flex items-center justify-center">
-          <img width="1410" height="2968" fetchpriority="high" decoding="async" src="../../assets/price-comparator/screen-main-en.webp"
-               alt="Tela principal da calculadora: comparação de preço por quilo" 
-               class="w-full h-auto drop-shadow-2xl select-none"
-               onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-6 text-center rounded-2xl border border-slate-800 bg-brand-card space-y-2\'><div class=\'text-brand-amber font-bold text-sm\'>Calculator Main Screen</div><p class=\'text-xs text-slate-400\'>Screenshot placeholder:<br><code class=\'text-slate-300 font-mono text-[11px]\'>assets/price-comparator/screen-main-en.png</code></p></div>'">
-        </div>
-      </div>
-
+    <!-- PAGE HEADING -->
+    <div class="space-y-8">
+    <section class="text-center space-y-6">
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+        Preço por quilo, litro ou unidade. <br>
+        <span class="text-brand-amber">Veja qual embalagem é realmente mais barata.</span>
+      </h1>
+      <p class="hero-for">Proteção contra reduflação e pegadinhas de embalagem</p>
     </section>
 
     <!-- ONLINE UNIT PRICE CALCULATOR -->
@@ -293,6 +252,67 @@
         <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.compareprice" target="_blank" rel="noopener noreferrer" class="js-gp-link pc-cta-btn">Baixar app grátis</a>
       </div>
     </section>
+    </div>
+
+    <!-- COST BY GRAMS (price per kg -> cost of X g) -->
+    <section id="price-by-grams">
+      <div class="max-w-3xl mx-auto space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Quanto custam 250 gramas se você sabe o preço do quilo?</h2>
+        <p class="text-sm text-slate-300 leading-relaxed">Digite o preço do quilo ou do litro e a quantidade desejada. A calculadora mostra quanto custa essa quantidade e também as porções mais comuns.</p>
+        <div class="pc-app" data-gram-calc></div>
+        <div class="rounded-xl bg-[#0a0f1d] border border-brand-border p-6">
+          <p class="font-mono font-bold text-white text-sm sm:text-base">Custo = preço do quilo × gramas ÷ 1000</p>
+        </div>
+        <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>Queijo a R$ 48 o quilo, 250 g:</strong> 48 × 250 ÷ 1000 = R$&nbsp;12,00.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>Presunto a R$ 36,90 o quilo, 300 g:</strong> 36,90 × 300 ÷ 1000 = R$&nbsp;11,07.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>Suco a R$ 12 o litro, 750 ml:</strong> 12 × 750 ÷ 1000 = R$&nbsp;9,00.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ANDROID APP -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">App grátis para Android: compare preços no mercado, mesmo sem internet</h2>
+
+
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+          Garrafa de 870 ml ou 1 litro? Pote de manteiga de 180 g ou 200 g? Digite o preço e a quantidade em gramas, mililitros ou unidades — a calculadora mostra na hora o preço real por 1 kg ou 1 litro, destaca a melhor oferta e revela a diferença exata em percentual sem conta de cabeça.
+        </p>
+
+        <!-- CTA & Features Pills -->
+        <div class="space-y-4 pt-2">
+          <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+            <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.compareprice" 
+               target="_blank" rel="noopener noreferrer"
+               class="js-gp-link inline-flex items-center justify-center gap-2.5 bg-brand-amber hover:bg-brand-amberHover text-black font-extrabold text-sm sm:text-base px-7 py-3.5 rounded-xl shadow-lg transition active:scale-95">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
+              Baixar grátis
+            </a>
+          </div>
+
+          <div class="flex flex-wrap gap-3 justify-center lg:justify-start text-xs font-semibold text-slate-400">
+            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Funciona 100% offline</span>
+            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Sem cadastro ou login</span>
+            <span class="flex items-center gap-1.5"><span class="text-brand-emerald">✓</span> Compare até 5 itens</span>
+          </div>
+        </div>
+
+      </div>
+
+<!-- Phone Screenshot Container -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="w-full max-w-[300px] sm:max-w-[330px] flex items-center justify-center">
+          <img width="1410" height="2968" loading="lazy" decoding="async" src="../../assets/price-comparator/screen-main-en.webp"
+               alt="Tela principal da calculadora: comparação de preço por quilo" 
+               class="w-full h-auto drop-shadow-2xl select-none"
+               onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-6 text-center rounded-2xl border border-slate-800 bg-brand-card space-y-2\'><div class=\'text-brand-amber font-bold text-sm\'>Calculator Main Screen</div><p class=\'text-xs text-slate-400\'>Screenshot placeholder:<br><code class=\'text-slate-300 font-mono text-[11px]\'>assets/price-comparator/screen-main-en.png</code></p></div>'">
+        </div>
+      </div>
+
+    </section>
 
     <!-- HOW TO CALCULATE (formula) -->
     <section id="how-to-calculate">
@@ -303,9 +323,9 @@
           <p class="font-mono font-bold text-white text-sm sm:text-base">Preço por quilo = preço ÷ gramas × 1000</p>
         </div>
         <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
-          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>Pacote de 870 g por $3.80:</strong> 3.80 ÷ 870 × 1000 = $4.37 por kg. Um pacote de 1 kg por $4.10 sai $0.27 por kg mais barato.</span></li>
-          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>Garrafa de 750 ml por $2.90:</strong> 2.90 ÷ 750 × 1000 = $3.87 por litro.</span></li>
-          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>Pacote com 10 unidades por $8.50:</strong> 8.50 ÷ 10 = $0.85 por unidade.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>Pacote de 870 g por R$ 3,80:</strong> 3,80 ÷ 870 × 1000 = R$ 4,37 por kg. Um pacote de 1 kg por R$ 4,10 sai R$ 0,27 por kg mais barato.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>Garrafa de 750 ml por R$ 2,90:</strong> 2,90 ÷ 750 × 1000 = R$ 3,87 por litro.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>Pacote com 10 unidades por R$ 8,50:</strong> 8,50 ÷ 10 = R$ 0,85 por unidade.</span></li>
         </ul>
         <p class="text-sm text-slate-400">A calculadora acima faz esse cálculo para 2 a 5 produtos de uma vez e destaca a melhor compra.</p>
       </div>
@@ -497,7 +517,7 @@
         <div class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-2">
           <h3 class="font-bold text-white text-sm sm:text-base">Como calcular o preço por quilo?</h3>
           <p class="text-slate-300 leading-relaxed">
-            Divida o preço pelo peso em gramas e multiplique por 1000. Por exemplo, $3.80 por 870 g: 3.80 ÷ 870 × 1000 = $4.37 por kg. Para líquidos, preço ÷ mililitros × 1000 informa o preço por litro.
+            Divida o preço pelo peso em gramas e multiplique por 1000. Por exemplo, R$ 3,80 por 870 g: 3,80 ÷ 870 × 1000 = R$ 4,37 por kg. Para líquidos, preço ÷ mililitros × 1000 informa o preço por litro.
           </p>
         </div>
 

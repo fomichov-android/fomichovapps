@@ -99,3 +99,17 @@ html.theme-light .pc-diff { color: #dc2626; }
 .pc-btn-pdf:hover:not(:disabled), .pc-btn-share:hover:not(:disabled) { background: var(--accent-amber, #eab308); color: var(--accent-amber-text, #0f172a); }
 .pc-btn:disabled { opacity: .5; cursor: not-allowed; }
 .pc-export-msg { color: var(--accent-emerald, #10b981); font-size: .875rem; font-weight: 700; }
+/* Cost by grams: price per kg -> cost of X g */
+.pc-modes-2 { grid-template-columns: repeat(2, 1fr); }
+.pc-field { display: block; min-width: 0; }
+.pc-label { display: block; margin-bottom: .35rem; color: var(--text-muted, #94a3b8); font-size: .8rem; font-weight: 700; }
+.pc-total { margin: 1rem 0 0; text-align: center; color: var(--text-muted, #94a3b8); font-size: 1rem; line-height: 2rem; min-height: 2rem; }
+.pc-total.is-ready { color: var(--accent-emerald, #10b981); font-size: 1.5rem; font-weight: 800; }
+.pc-sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-top: .75rem; }
+.pc-size {
+  display: flex; flex-direction: column; align-items: center; gap: .15rem; min-width: 0;
+  padding: .6rem .25rem; border: 1px solid var(--border-color, #26344d); border-radius: .6rem;
+  background: var(--bg-subtle, #0e1523);
+}
+.pc-size-amount { color: var(--text-muted, #94a3b8); font-size: .8rem; }
+.pc-size-cost { color: var(--text-heading, #f1f5f9); font-weight: 800; font-size: .95rem; overflow-wrap: anywhere; }

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Unit Price Calculator — Price per Kg, Liter &amp; Piece Online</title>
-  <meta name="description" content="Free online calculator: compare 2–5 products by price per kg, per liter or per piece right on this page. See which pack is really cheaper. The Android app keeps your price history.">
+  <meta name="description" content="Enter the price and grams: see the price per kg or liter, what 250 g costs, and which pack is cheaper. Free online calculator, no sign-up.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#111827">
   <meta name="author" content="Maksym Fomichov">
@@ -33,7 +33,7 @@
   <meta property="og:locale:alternate" content="uk_UA">
   <meta property="og:locale:alternate" content="es_ES">
   <meta property="og:title" content="Unit Price Calculator — Price per Kg, Liter &amp; Piece Online">
-  <meta property="og:description" content="Free online calculator: compare 2–5 products by price per kg, per liter or per piece right on this page. See which pack is really cheaper. The Android app keeps your price history.">
+  <meta property="og:description" content="Enter the price and grams: see the price per kg or liter, what 250 g costs, and which pack is cheaper. Free online calculator, no sign-up.">
   <meta property="og:url" content="https://fomichovapps.com/en/price-comparator/">
   <meta property="og:image" content="https://fomichovapps.com/assets/cover.jpg">
   <meta property="og:image:width" content="1200">
@@ -43,7 +43,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Unit Price Calculator — Price per Kg, Liter &amp; Piece Online">
-  <meta name="twitter:description" content="Free online calculator: compare 2–5 products by price per kg, per liter or per piece right on this page. See which pack is really cheaper. The Android app keeps your price history.">
+  <meta name="twitter:description" content="Enter the price and grams: see the price per kg or liter, what 250 g costs, and which pack is cheaper. Free online calculator, no sign-up.">
   <meta name="twitter:image" content="https://fomichovapps.com/assets/cover.jpg">
 
   <!-- Schema.org JSON-LD (@graph: SoftwareApplication, BreadcrumbList, FAQPage, Person) -->
@@ -216,16 +216,53 @@
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20 flex-grow w-full space-y-16">
 
-    <!-- HERO SECTION -->
+    <!-- PAGE HEADING -->
+    <div class="space-y-8">
+    <section class="text-center space-y-6">
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+        Price per kg, liter or piece. <br>
+        <span class="text-brand-amber">See which pack is really cheaper.</span>
+      </h1>
+      <p class="hero-for">Protection against shrinkflation &amp; marketing traps</p>
+    </section>
+
+    <!-- ONLINE UNIT PRICE CALCULATOR -->
+    <section id="calculator" class="pc-calc" aria-labelledby="calculator-title">
+      <h2 id="calculator-title" class="pc-title">Unit price calculator: price per kg, liter or piece</h2>
+      <p class="pc-sub">Enter the price and the pack size of 2 to 5 products. The calculator shows the price per 1 kg, 1 L or 1 piece, marks the cheapest one and how much more the others cost.</p>
+      <div class="pc-app" data-price-calc>
+        <noscript><p>Turn on JavaScript to use the calculator, or install the free app.</p></noscript>
+      </div>
+      <div class="pc-cta">
+        <p>In the store, the free app does the same offline, saves every comparison and remembers prices by shop.</p>
+        <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.compareprice" target="_blank" rel="noopener noreferrer" class="js-gp-link pc-cta-btn">Get the free app</a>
+      </div>
+    </section>
+    </div>
+
+    <!-- COST BY GRAMS (price per kg -> cost of X g) -->
+    <section id="price-by-grams">
+      <div class="max-w-3xl mx-auto space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">How much do 250 grams cost if you know the price per kg?</h2>
+        <p class="text-sm text-slate-300 leading-relaxed">Enter the price per kilogram or liter and the amount you need. The calculator shows the cost of that amount and of common pack sizes.</p>
+        <div class="pc-app" data-gram-calc></div>
+        <div class="rounded-xl bg-[#0a0f1d] border border-brand-border p-6">
+          <p class="font-mono font-bold text-white text-sm sm:text-base">Cost = price per kg × grams ÷ 1000</p>
+        </div>
+        <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>Cheese at $12 per kg, 250 g:</strong> 12 × 250 ÷ 1000 = $3.00.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>Ham at $18.50 per kg, 300 g:</strong> 18.50 × 300 ÷ 1000 = $5.55.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">•</span><span><strong>Juice at $2.80 per liter, 750 ml:</strong> 2.80 × 750 ÷ 1000 = $2.10.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ANDROID APP -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-          Price per kg, liter or piece. <br>
-          <span class="text-brand-amber">See which pack is really cheaper.</span>
-        </h1>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Free Android app: compare prices in the store, even offline</h2>
 
-        <p class="hero-for">Protection against shrinkflation &amp; marketing traps</p>
 
         <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
           An 870 ml bottle or 1 liter? A 180 g butter pack or 200 g? Enter the price and quantity in grams, milliliters, or items — the calculator instantly computes the true unit price per 1 kg or 1 liter, highlights the best deal, and reveals the exact percentage difference with zero mental math.
@@ -240,10 +277,6 @@
               <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 0 1-.61-.954V2.768c.15-.37.363-.7.61-.954zm11.603 11.604l2.49 2.49-11.232 6.447 8.742-8.937zM4.47 1.253L15.7 7.7l-2.489 2.49L4.47 1.253zm13.149 7.747l2.84 1.63c1.02.585 1.02 1.542 0 2.128l-2.84 1.63-2.12-2.12 2.12-2.268z"/></svg>
               Download for Free
             </a>
-            <a href="#calculator" 
-               class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-brand-card hover:bg-brand-border text-white text-sm font-bold border border-brand-border transition">
-              Calculate online ↓
-            </a>
           </div>
 
           <div class="flex flex-wrap gap-3 justify-center lg:justify-start text-xs font-semibold text-slate-400">
@@ -255,29 +288,16 @@
 
       </div>
 
-<!-- Hero Phone Screenshot Container -->
+<!-- Phone Screenshot Container -->
       <div class="lg:col-span-5 flex justify-center">
         <div class="w-full max-w-[300px] sm:max-w-[330px] flex items-center justify-center">
-          <img width="1410" height="2968" fetchpriority="high" decoding="async" src="../../assets/price-comparator/screen-main-en.webp"
+          <img width="1410" height="2968" loading="lazy" decoding="async" src="../../assets/price-comparator/screen-main-en.webp"
                alt="Unit Price Calculator main screen: price per kg comparison" 
                class="w-full h-auto drop-shadow-2xl select-none"
                onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-6 text-center rounded-2xl border border-slate-800 bg-brand-card space-y-2\'><div class=\'text-brand-amber font-bold text-sm\'>Calculator Main Screen</div><p class=\'text-xs text-slate-400\'>Screenshot placeholder:<br><code class=\'text-slate-300 font-mono text-[11px]\'>assets/price-comparator/screen-main-en.png</code></p></div>'">
         </div>
       </div>
 
-    </section>
-
-    <!-- ONLINE UNIT PRICE CALCULATOR -->
-    <section id="calculator" class="pc-calc" aria-labelledby="calculator-title">
-      <h2 id="calculator-title" class="pc-title">Unit price calculator: price per kg, liter or piece</h2>
-      <p class="pc-sub">Enter the price and the pack size of 2 to 5 products. The calculator shows the price per 1 kg, 1 L or 1 piece, marks the cheapest one and how much more the others cost.</p>
-      <div class="pc-app" data-price-calc>
-        <noscript><p>Turn on JavaScript to use the calculator, or install the free app.</p></noscript>
-      </div>
-      <div class="pc-cta">
-        <p>In the store, the free app does the same offline, saves every comparison and remembers prices by shop.</p>
-        <a href="https://play.google.com/store/apps/details?id=com.gmail.fomichov.m.compareprice" target="_blank" rel="noopener noreferrer" class="js-gp-link pc-cta-btn">Get the free app</a>
-      </div>
     </section>
 
     <!-- HOW TO CALCULATE (formula) -->
