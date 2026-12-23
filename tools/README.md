@@ -4,7 +4,7 @@ Python 3, no dependencies. They write HTML files and never publish anything: pub
 
 | Folder | Makes | State |
 |---|---|---|
-| `market-pages/` | the 23 marketplace fee calculators in `<lang>/margin-pro/<slug>/` | In use. Its output is the same as the pages on the site |
+| `market-pages/` | the 24 marketplace fee calculators in `<lang>/margin-pro/<slug>/` | In use. Its output is the same as the pages on the site |
 | `margin-pro-pages/` | `<lang>/margin-pro/index.html` in en, uk, es, pt, de, fr | **Outdated, reference only.** It does not know Polish and Turkish, so it refuses to write into the site. Edit those pages as HTML |
 
 ## Marketplace calculators

@@ -1055,9 +1055,21 @@
   </url>
   <url>
     <loc>https://fomichovapps.com/en/margin-pro/tiktok-shop-fee-calculator/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://fomichovapps.com/en/margin-pro/tiktok-shop-fee-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://fomichovapps.com/en/margin-pro/tiktok-shop-uk-fee-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fomichovapps.com/en/margin-pro/tiktok-shop-fee-calculator/"/>
+  </url>
+  <url>
+    <loc>https://fomichovapps.com/en/margin-pro/tiktok-shop-uk-fee-calculator/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://fomichovapps.com/en/margin-pro/tiktok-shop-fee-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://fomichovapps.com/en/margin-pro/tiktok-shop-uk-fee-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fomichovapps.com/en/margin-pro/tiktok-shop-fee-calculator/"/>
   </url>
   <url>
     <loc>https://fomichovapps.com/de/margin-pro/amazon-gebuehren-rechner/</loc>
