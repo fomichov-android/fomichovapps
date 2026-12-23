@@ -176,7 +176,7 @@ UK = dict(
 
 ES = dict(
     hreflang="es", short="ES", lang_name="Español", lang_label="Idioma", og_locale="es_ES", play_hl="es-419",
-    home="en", privacy="privacy-policy-en.html", privacy_label="Política de privacidad", shots="es",
+    home="es", privacy="privacy-policy-en.html", privacy_label="Política de privacidad", shots="es",
     title="Calculadora de margen de ganancia y markup online | Margin Pro",
     description="Calculadora de margen gratis: ingresa 2 de 5 valores (costo, precio, margen, markup o ganancia) y obtén el resto, con IVA incluido o aparte. Comisiones de Mercado Libre, Amazon y eBay en la app.",
     og_title="Calculadora de margen y markup gratis — Margin Pro",
@@ -257,7 +257,7 @@ ES = dict(
 
 PT = dict(
     hreflang="pt", short="PT", lang_name="Português", lang_label="Idioma", og_locale="pt_BR", play_hl="pt-BR",
-    home="en", privacy="privacy-policy-en.html", privacy_label="Política de privacidade", shots="pt",
+    home="pt", privacy="privacy-policy-en.html", privacy_label="Política de privacidade", shots="pt",
     title="Calculadora de markup e margem de lucro online | Margin Pro",
     description="Calculadora de markup e margem grátis: digite 2 de 5 valores (custo, preço, margem, markup ou lucro) e veja o resto, com imposto incluso ou por fora. Taxas do Mercado Livre e Shopee no app.",
     og_title="Calculadora de markup e margem grátis — Margin Pro",
@@ -339,7 +339,7 @@ PT = dict(
 
 DE = dict(
     hreflang="de", short="DE", lang_name="Deutsch", lang_label="Sprache", og_locale="de_DE", play_hl="de",
-    home="en", privacy="privacy-policy-en.html", privacy_label="Datenschutz", shots="de",
+    home="de", privacy="privacy-policy-en.html", privacy_label="Datenschutz", shots="de",
     title="Margenrechner online — Marge, Aufschlag & Verkaufspreis | Margin Pro",
     description="Kostenloser Margenrechner: 2 von 5 Werten eingeben (Einkaufspreis, Verkaufspreis, Marge, Aufschlag, Gewinn), der Rest wird berechnet, mit MwSt. inklusive oder zuzüglich. Gebühren für Amazon, eBay, Etsy in der App.",
     og_title="Margenrechner & Aufschlagsrechner kostenlos — Margin Pro",
@@ -420,7 +420,7 @@ DE = dict(
 
 FR = dict(
     hreflang="fr", short="FR", lang_name="Français", lang_label="Langue", og_locale="fr_FR", play_hl="fr",
-    home="en", privacy="privacy-policy-en.html", privacy_label="Confidentialité", shots="fr",
+    home="fr", privacy="privacy-policy-en.html", privacy_label="Confidentialité", shots="fr",
     title="Calcul de marge en ligne : taux de marge et taux de marque | Margin Pro",
     description="Calculateur de marge gratuit : saisissez 2 valeurs sur 5 (coût, prix de vente, taux de marque, taux de marge, bénéfice) et obtenez le reste, en HT ou TTC. Frais Etsy, Amazon, eBay, Cdiscount dans l'appli.",
     og_title="Calculateur de marge et de taux de marque gratuit — Margin Pro",

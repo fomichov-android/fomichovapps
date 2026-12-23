@@ -108,7 +108,7 @@ OWN = {
         disclaimer="Ставки орієнтовні, перевірені 12–13 грудня 2026 року. Ставки за категоріями, акції та податки змінюються, тому перед важливим рішенням звірте чинний тариф майданчика. Це не податкова консультація.",
         sticky_sub="Калькулятор комісії {m}"),
     "pl": dict(
-        home="en", privacy="privacy-policy-en.html", privacy_label="Polityka prywatności", all_apps="Wszystkie aplikacje",
+        home="pl", privacy="privacy-policy-en.html", privacy_label="Polityka prywatności", all_apps="Wszystkie aplikacje",
         built_by="Autor: Maksym Fomichov", support="Wsparcie", install="Zainstaluj z Google Play",
         app_desc="Margin Pro to kalkulator marży i narzutu dla sprzedawców: 2 z 5 wartości, prowizje Allegro, Amazon, eBay i Etsy, VAT i podatki dla ponad 60 krajów, tabela rabatów, wykres progu rentowności i historia.",
         shots="en", faq_h2="Najczęstsze pytania",
