@@ -42,7 +42,7 @@
     <div class="border-b border-brand-border pb-5 space-y-2">
       <h1 class="text-2xl sm:text-4xl font-extrabold text-white">Unified Privacy Policy</h1>
       <p class="hero-for">Official Document • Google Play Data Safety Compliant</p>
-      <p class="text-xs sm:text-sm text-slate-400">Effective Date &amp; Last Updated: <strong>December 15, 2026</strong> • Developer: <strong>Maksym Fomichov</strong> (Developer ID: 5082361350201276993)</p>
+      <p class="text-xs sm:text-sm text-slate-400">Effective Date &amp; Last Updated: <strong>December 27, 2026</strong> • Developer: <strong>Maksym Fomichov</strong> (Developer ID: 5082361350201276993)</p>
     </div>
 
     <!-- Quick Navigation by App -->
@@ -212,7 +212,7 @@
           <span class="text-xs font-mono px-2 py-0.5 rounded bg-[#0a0f1d] border border-brand-border text-slate-300">#get-it</span>
         </div>
         <p class="text-xs sm:text-sm text-slate-300">
-          The 470-verb dictionary and card-matching modes run offline. Words are voiced by recordings built into the app or by the Android system Text-to-Speech (TTS) engine. Signing in with Google is optional and is used to synchronize your progress across devices. If you sign in, the app uses <strong>Google Firebase (Firebase Authentication and Cloud Firestore)</strong> to store your User ID (UID), the email address, name and profile photo link from your Google Account, and your learning data: word progress, XP score, daily streak, activity history, level records, unlocked modes and premium status. This data is used only to run your account and synchronize your progress. Other users cannot see it.
+          The 470-verb dictionary and card-matching modes run offline. Words are voiced by recordings built into the app or by the Android system Text-to-Speech (TTS) engine. Signing in with Google is optional and is used to synchronize your progress across devices. If you sign in, the app uses <strong>Google Firebase (Firebase Authentication and Cloud Firestore)</strong> to store your User ID (UID), the email address, name and profile photo link from your Google Account, and your learning data: word progress, XP score, daily streak, activity history, level records, unlocked modes and premium status. This data is used only to run your account and synchronize your progress. Other users cannot see it, except for the purchase mark described under "Invite a friend" below.
         </p>
         <p class="text-xs sm:text-sm text-slate-300">
           <strong>Weekly League (version 2.0 and later).</strong> To take part in the optional weekly league, the app signs you in to Firebase anonymously. No name, email address or phone number is needed. The app stores your league profile in Cloud Firestore, and other league members can see it:
@@ -225,6 +225,18 @@
         </ul>
         <p class="text-xs sm:text-sm text-slate-300">
           The league has no free text, photos or contact details. You can leave the league at any time with "Show me in the league" in the league settings. Your row is then removed from the table and your XP is no longer shared. You can save your avatar as a picture: it is created on your phone and is only saved to your gallery or shared when you tap the button. The app does not upload this picture anywhere. League data is deleted together with your cloud account (Settings → Delete account). You can also request deletion by email at <a href="mailto:fomichov.developer@gmail.com" class="text-brand-blue hover:underline">fomichov.developer@gmail.com</a>.
+        </p>
+        <p class="text-xs sm:text-sm text-slate-300">
+          <strong>Invite a friend (version 2.1.1 and later).</strong> When you share an invitation, the app creates a random code and adds it to your Google Play link. The code contains no name, email or phone number. If you install the app from such a link, the app reads the code from Google Play once and keeps it on your phone, together with the number of rounds you have played (up to three), to work out your discount.
+        </p>
+        <p class="text-xs sm:text-sm text-slate-300">
+          If you joined by an invitation and buy premium, the app saves a purchase mark in Cloud Firestore under the invitation code: your anonymous user ID (or your account ID if you signed in with Google) and the date and time. It contains no price, payment details, name or email. The inviter's app reads this mark to unlock their discount, so the inviter will learn that a friend they invited has bought premium. The app does not show them who it was, but they may guess if they invited only one person.
+        </p>
+        <p class="text-xs sm:text-sm text-slate-300">
+          To save or check the mark, the app may sign you in to Firebase anonymously, even if you do not take part in the league. We also count invitation events (shared, joined, discount received, purchased) in Firebase Analytics, without the code itself.
+        </p>
+        <p class="text-xs sm:text-sm text-slate-300">
+          The mark is kept until you delete it. Settings → Delete account removes it if you are signed in with Google and use the same app installation you bought premium on. In any other case, write to <a href="mailto:fomichov.developer@gmail.com" class="text-brand-blue hover:underline">fomichov.developer@gmail.com</a> and include the invitation link and the approximate purchase date.
         </p>
         <p class="text-xs sm:text-sm text-slate-300">
           You can permanently delete your cloud account and all synced progress in one tap inside the app's Settings menu, or via our <a href="data-deletion-en.html" class="text-brand-blue hover:underline">Data Deletion page</a>.
