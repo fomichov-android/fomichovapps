@@ -50,10 +50,11 @@ const used = [...code.matchAll(/\bT\(("(?:[^"\\]|\\.)*")/g)].map(m => vm.runInNe
 for (const s of new Set(used)) if (/[а-яіїєґ]/i.test(s) && !(s in EN)) fail("keruy/index.html", `no English text for «${s}»`);
 
 await playGame();
+await playCity();
 if (errors.length) { console.error(errors.join("\n") + `\n${errors.length} problem(s)`); process.exit(1); }
-console.log(`OK: ${pages.length} pages, game starts and resumes`);
+console.log(`OK: ${pages.length} pages, both games start and resume`);
 
-async function playGame() {
+async function withPage(file, viewport, run) {
   const { chromium } = createRequire(import.meta.url)("playwright-core");
   const types = { ".html": "text/html", ".js": "text/javascript", ".png": "image/png", ".webmanifest": "application/manifest+json" };
   const server = createServer((q, r) => {
@@ -63,13 +64,20 @@ async function playGame() {
   });
   await new Promise(ok => server.listen(0, "127.0.0.1", ok));
   const origin = `http://127.0.0.1:${server.address().port}`;
-  const browser = await chromium.launch({ channel: "chrome", args: ["--no-sandbox"] });
+  const browser = await chromium.launch({ channel: "chrome", args: ["--no-sandbox", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
   try {
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-    page.setDefaultTimeout(10000);
-    page.on("pageerror", e => fail("keruy/index.html", `error in the browser: ${e.message}`));
+    const page = await browser.newPage({ viewport });
+    page.setDefaultTimeout(20000);
+    page.on("pageerror", e => fail(file, `error in the browser: ${e.message}`));
     // The live chat stays out of tests: a message sent there is stored and answered as if a child wrote it.
     await page.route(u => u.origin !== origin, r => r.abort());
+    await run(page, origin);
+  } catch (e) { fail(file, e.message.split("\n")[0]); }
+  finally { await browser.close(); server.close(); }
+}
+
+function playGame() {
+  return withPage("keruy/index.html", { width: 390, height: 844 }, async (page, origin) => {
     const open = async () => { await page.goto(origin + "/keruy/"); await page.click("#b-skip"); await page.click("#b-start"); };
     await open();
     await page.click('.card[data-c="DE"]');
@@ -81,6 +89,22 @@ async function playGame() {
     await page.waitForFunction(() => Object.keys(JSON.parse(localStorage.getItem("kd_save1") || "{}").b || {}).length === 1);
     await open();
     await page.waitForSelector("#s-game.on");
-  } catch (e) { fail("keruy/index.html", e.message.split("\n")[0]); }
-  finally { await browser.close(); server.close(); }
+  });
+}
+
+// UA mobile: rent the scooter, ride it, and find it still rented after a reload.
+function playCity() {
+  return withPage("uamobile/index.html", { width: 844, height: 390 }, async (page, origin) => {
+    const open = async () => { await page.goto(origin + "/uamobile/"); await page.click("#go"); };
+    await open();
+    await page.evaluate(() => Object.assign(uam.P, { x: uam.poi.rent.x, z: uam.poi.rent.z }));
+    await page.click("#act");
+    await page.click('[data-a="rentgo"]');
+    await page.evaluate(() => Object.assign(uam.P, { x: uam.rental.x - 2, z: uam.rental.z }));
+    await page.click("#ent");
+    await page.keyboard.down("KeyW");
+    await page.waitForFunction(() => uam.P.v > 3);
+    await open();
+    if (!await page.evaluate(() => uam.S.rented && uam.S.scoot)) fail("uamobile/game.js", "the rented scooter is lost after a reload");
+  });
 }
