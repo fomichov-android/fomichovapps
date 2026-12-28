@@ -115,6 +115,8 @@ Website Root: https://fomichovapps.com/
   - Frequency Heatmap, Rating and Top 10 hot/cold numbers; historical 2-to-6 number matches for any combination.
   - Optional notifications when new draw results are available, plus a draw-day reminder 3 hours before the draw.
   - Settings to show or hide each lottery and turn its notifications on or off.
+  - Latest draw shown above saved tickets, with matching numbers outlined.
+  - Backup of tickets and settings to a file for moving to a new phone (saving is part of the one-time Premium purchase, restoring is free).
 - **Links**:
   - EN: https://fomichovapps.com/en/super-loto/
   - UK: https://fomichovapps.com/uk/super-loto/
