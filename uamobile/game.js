@@ -80,6 +80,15 @@ class Batch {
     const m = new T.Mesh(g, mat); m.castShadow = shadow; m.receiveShadow = true; return m;
   }
 }
+// Місто ріжемо на клітинки 90 на 90 м, щоб не малювати те, чого не видно.
+function chunks(b, mat) {
+  const cells = {}, map = {}, g = new T.Group();
+  for (let t = 0; t < b.i.length; t += 3) {
+    const f = b.i[t] * 3, key = Math.floor(b.p[f] / 90) + "," + Math.floor(b.p[f + 2] / 90), q = cells[key] || (map[key] = new Map(), cells[key] = new Batch());
+    for (let e = 0; e < 3; e++) { const v = b.i[t + e]; let n = map[key].get(v); if (n === undefined) { n = q.p.length / 3; map[key].set(v, n); for (const [k, w] of [["p", 3], ["n", 3], ["c", 3], ["u", 2]]) for (let j = 0; j < w; j++) q[k].push(b[k][v * w + j]); } q.i.push(n); }
+  }
+  for (const k in cells) g.add(cells[k].mesh(mat)); return g;
+}
 const canvas = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d")); return c; };
 const tex = (w, h, draw) => { const t = new T.CanvasTexture(canvas(w, h, draw)); t.magFilter = t.minFilter = T.NearestFilter; t.generateMipmaps = false; t.wrapS = t.wrapT = T.RepeatWrapping; t.colorSpace = T.SRGBColorSpace; return t; };
 const noise = (g, w, h, amt) => { for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = 255 - Math.floor(sr() * amt); g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(x, y, 1, 1); } };
@@ -320,7 +329,7 @@ const BLOCKS = []; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) BLOCK
     }
     if (sr() < .7) tree(x, z); for (const s of [-1, 1]) { lamp(x + s * 22.5, z + 2); lamp(x + 2, z + s * 22.5); if (sr() < .6) tree(x + s * 21.5, z - 12); }
   }
-  scene.add(g.mesh(M.flat), r.mesh(M.rough), wn.mesh(M.win), gl.mesh(M.glass));
+  scene.add(chunks(g, M.flat), chunks(r, M.rough), chunks(wn, M.win), chunks(gl, M.glass));
 }
 const clouds = new T.Group(); for (let i = 0; i < 14; i++) { const b = new Batch(); for (let q = 0; q < 5; q++) b.ball((q - 2) * 5, rnd(-.5, 1.5), rnd(-2, 2), rnd(5, 7), rnd(2, 3.6), rnd(4, 6), "#ffffff"); const m = b.mesh(new T.MeshBasicMaterial({ vertexColors: true, fog: false }), false); m.position.set(rnd(-600, 330), rnd(75, 100), rnd(-330, 330)); clouds.add(m); } scene.add(clouds);
 
@@ -604,7 +613,7 @@ function hud(dt) {
 }
 
 /* ---------- картинка ---------- */
-const cam = new T.PerspectiveCamera(60, 1, .3, 420); let R;
+const cam = new T.PerspectiveCamera(60, 1, .3, 300); let R;
 try { R = new T.WebGLRenderer({ canvas: $("c"), antialias: false }); } catch (e) { $("ld").textContent = "Цей браузер не вміє показувати 3D. Спробуй Chrome."; return; }
 R.shadowMap.type = T.BasicShadowMap;
 let bump = 0;
