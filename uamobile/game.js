@@ -127,7 +127,8 @@ function makePerson(o) {
 }
 function pose(m, v, dt, sit) {
   const u = m.userData;
-  if (sit) { u.ll.rotation.x = u.rl.rotation.x = -1.35; u.la.rotation.x = u.ra.rotation.x = -1.1; return; }
+  if (sit) { u.ll.rotation.x = u.rl.rotation.x = -1.35; u.la.rotation.x = u.ra.rotation.x = -.95; u.la.rotation.z = -.3; u.ra.rotation.z = .3; return; }
+  u.la.rotation.z = u.ra.rotation.z = 0;
   u.ph += v * dt * 2.6; const a = v > .2 ? Math.sin(u.ph) * Math.min(.9, .25 + v * .12) : 0;
   u.ll.rotation.x = a; u.rl.rotation.x = -a; u.la.rotation.x = -a; u.ra.rotation.x = a;
 }
@@ -551,7 +552,7 @@ function drawMap(g, w, h, x0, z0, scale, big) {
   const X = x => (x - x0) * scale + w / 2, Z = z => (z - z0) * scale + h / 2, R = (x, z, a, b, c) => { g.fillStyle = c; g.fillRect(Math.round(X(x - a / 2)), Math.round(Z(z - b / 2)), Math.ceil(a * scale), Math.ceil(b * scale)); };
   g.fillStyle = "#79b356"; g.fillRect(0, 0, w, h); R(E + 47, 0, 66, 900, "#3f8fd0"); for (const { a, b, d } of EDGES) R(node(a) + d[0] * B / 2, node(b) + d[1] * B / 2, d[0] ? B + 12 : 12, d[0] ? 12 : B + 12, "#5a5f6b");
   for (const [i, j] of BLOCKS) R(cen(i), cen(j), 48, 48, "#d3cdbb"); for (const [x, z] of parks) R(x, z, 46, 46, "#6fb04c"); for (const b of boxes) R((b.x0 + b.x1) / 2, (b.z0 + b.z1) / 2, b.x1 - b.x0, b.z1 - b.z0, "#a39b86");
-  const s = 9, dot = (x, z, c, q = s) => { const px = clamp(Math.round(X(x)), 4, w - 4), pz = clamp(Math.round(Z(z)), 4, h - 4); g.fillStyle = "#10182c"; g.fillRect(px - q / 2 - 1, pz - q / 2 - 1, q + 2, q + 2); g.fillStyle = c; g.fillRect(px - q / 2, pz - q / 2, q, q); };
+  const s = 9, dot = (x, z, c, q = s) => { const px = clamp(Math.round(X(x)), 10, w - 10), pz = clamp(Math.round(Z(z)), 10, h - 10); g.fillStyle = "#10182c"; g.fillRect(px - q / 2 - 1, pz - q / 2 - 1, q + 2, q + 2); g.fillStyle = c; g.fillRect(px - q / 2, pz - q / 2, q, q); };
   for (const k in poi) if (big || (Math.abs(X(poi[k].x) - w / 2) < w / 2 && Math.abs(Z(poi[k].z) - h / 2) < h / 2)) dot(poi[k].x, poi[k].z, poi[k].c); for (const o of [mine, rental]) if (o && o !== P.veh) dot(o.x, o.z, "#fff", 6);
   const t = goal(); if (t.x !== undefined) { dot(t.x, t.z, "#ffffff", 17); dot(t.x, t.z, "#ff5a4a", 11); dot(t.x, t.z, "#ffffff", 3); }
   g.save(); g.translate(X(P.x), Z(P.z)); g.rotate(-P.h); g.fillStyle = "#10182c"; g.beginPath(); g.moveTo(0, s + 1); g.lineTo(-s + .5, -s); g.lineTo(s - .5, -s); g.fill(); g.fillStyle = "#ffd23f"; g.beginPath(); g.moveTo(0, s - 1.5); g.lineTo(-s + 2, -s + 1.2); g.lineTo(s - 2, -s + 1.2); g.fill(); g.restore();
