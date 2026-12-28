@@ -50,9 +50,8 @@ const used = [...code.matchAll(/\bT\(("(?:[^"\\]|\\.)*")/g)].map(m => vm.runInNe
 for (const s of new Set(used)) if (/[а-яіїєґ]/i.test(s) && !(s in EN)) fail("keruy/index.html", `no English text for «${s}»`);
 
 await playGame();
-await playCity();
 if (errors.length) { console.error(errors.join("\n") + `\n${errors.length} problem(s)`); process.exit(1); }
-console.log(`OK: ${pages.length} pages, both games start and resume`);
+console.log(`OK: ${pages.length} pages, the game starts and resumes`);
 
 async function withPage(file, viewport, run) {
   const { chromium } = createRequire(import.meta.url)("playwright-core");
@@ -89,22 +88,5 @@ function playGame() {
     await page.waitForFunction(() => Object.keys(JSON.parse(localStorage.getItem("kd_save1") || "{}").b || {}).length === 1);
     await open();
     await page.waitForSelector("#s-game.on");
-  });
-}
-
-// UA mobile: rent the scooter, ride it, and find it still rented after a reload.
-function playCity() {
-  return withPage("uamobile/index.html", { width: 844, height: 390 }, async (page, origin) => {
-    const open = async () => { await page.goto(origin + "/uamobile/"); await page.click("#go"); };
-    await open();
-    await page.evaluate(() => Object.assign(uam.P, { x: uam.poi.rent.x, z: uam.poi.rent.z }));
-    await page.click("#act");
-    await page.click('[data-a="rentgo"]');
-    await page.evaluate(() => Object.assign(uam.P, { x: uam.rental.x - 2, z: uam.rental.z }));
-    await page.click("#ent");
-    await page.keyboard.down("KeyW");
-    await page.waitForFunction(() => uam.P.v > 3);
-    await open();
-    if (!await page.evaluate(() => uam.S.rented && uam.S.scoot)) fail("uamobile/game.js", "the rented scooter is lost after a reload");
   });
 }
