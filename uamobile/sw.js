@@ -1,5 +1,5 @@
 // UA mobile: щоб гра відкривалась без інтернету. Спершу мережа, без неї збережена копія.
-const CACHE = "uamobile-v1";
+const CACHE = "uamobile-v2";
 const FILES = ["./", "index.html", "game.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "vendor/three.min.js",
   "vendor/press-start-2p-cyrillic-400-normal.woff2", "vendor/press-start-2p-latin-400-normal.woff2"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });

@@ -19,7 +19,7 @@ let seed = 7; const sr = () => (seed = (seed * 16807) % 2147483647) / 2147483647
 /* ---------- збереження ---------- */
 const KEY = "uam_save1";
 const fresh = () => ({ v: 1, ch: 0, name: "", money: 1000, xp: 0, pass: false, lic: { A: false, B: false }, paid: { A: false, B: false }, theory: { A: false, B: false },
-  cars: [], scoot: null, rented: false, del: 0, taxi: 0, x: -30, z: -8, set: { snd: true, px: 1, shadow: true } });
+  cars: [], scoot: null, rented: false, bank: 0, fines: [], t: 0, del: 0, taxi: 0, x: -30, z: -8, set: { snd: true, px: 1, shadow: true } });
 let saved = null;
 try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* пошкоджене збереження: починаємо нову гру */ }
 let S = fresh();
@@ -27,6 +27,11 @@ if (saved && saved.v === 1) { for (const k in S) if (k in saved) S[k] = ["lic", 
 const save = () => { S.x = P.x; S.z = P.z; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* приватний режим: граємо без збереження */ } };
 const need = l => (l - 1) * (l + 2) / 2;
 const level = () => { let l = 1; while (S.xp >= need(l + 1)) l++; return l; };
+
+// Гроші: спершу готівка, решта з рахунку в банку.
+const rich = () => S.money + S.bank, spend = n => { const c = Math.min(S.money, n); S.money -= c; S.bank -= n - c; };
+// Штрафи як у справжніх правилах: понад 20 км/год зайвих 340 грн, понад 50 км/год 1 700 грн. Хто платить швидко, платить половину.
+const LIMIT = 50, HURRY = 600, due = f => S.t - f.t < HURRY ? f.sum / 2 : f.sum, owed = () => S.fines.reduce((a, f) => a + due(f), 0);
 
 /* ---------- форми ---------- */
 const SPH = new T.SphereGeometry(1, 12, 8), DOME = new T.SphereGeometry(1, 16, 6, 0, Math.PI * 2, 0, Math.PI / 2), ICO = new T.IcosahedronGeometry(1, 1);
@@ -162,6 +167,7 @@ const V = {
   e90: { n: "BMW 3 серія E90", k: "car", t: "Середній клас", sil: "sport", w: 1.8, max: 38, acc: 9, price: 180000, c: "#23262f", kidney: 1 },
   v60: { n: "Volvo V60", k: "car", t: "Преміум", sil: "wagon", w: 1.85, max: 40, acc: 9.5, price: 380000, c: "#2d4d78" },
   a6: { n: "Audi A6", k: "car", t: "Преміум", sil: "long", w: 1.85, max: 42, acc: 10.5, price: 450000, c: "#e8ebef" },
+  police: { n: "Поліція", k: "car", sil: "long", w: 1.85, c: "#f7f7f2", police: 1 },
   eclass: { n: "Mercedes E-Class", k: "car", t: "Преміум", sil: "long", w: 1.88, max: 43, acc: 11, price: 650000, c: "#17181f", chrome: 1 }
 };
 const CLASS = { "Економ": 1, "Середній клас": 1.8, "Преміум": 3 }, COLORS = ["#f7f7f2", "#23262f", "#b8322a", "#2f5fc0", "#3b7d4a", "#e8b52c"];
@@ -199,6 +205,7 @@ function buildVehicle(b, id, color) {
     for (const s of [-1, 1]) { b.side(s > 0 ? [[F - .1, .34], [F + .05, .36], [F + .05, .47], [F - .1, .49]] : [[-F - .05, .36], [-F + .1, .34], [-F + .1, .49], [-F - .05, .47]], w * .94, v.chrome ? "#c8ccd2" : v.t === "Економ" || v.learn ? "#33353d" : c, .02); b.box(0, .37, s * (F + .055), .5, .11, .02, "#ffffff"); }
     if (v.kidney) for (const s of [-1, 1]) b.ball(s * .12, nose - .14, F - .02, .1, .08, .05, "#22242c"); else if (v.sil !== "zaz") b.box(0, Math.min(nose - .2, .6), F - .02, w - 1.05, .14, .05, v.chrome ? "#8d939c" : "#22242c");
     if (v.spoiler) b.side([[-F + .02, deck + .12], [-F + .3, deck + .15], [-F + .3, deck + .19], [-F + .02, deck + .17]], w - .3, c);
+    if (v.police) { for (const q of [-1, 1]) { b.box(q * .3, top, -.3, .5, .14, .24, q > 0 ? "#2f7be0" : "#e2483d"); b.box(q * (w / 2 + .004), .62, 0, .02, .14, L * .8, "#2f5fc0"); b.box(q * (w / 2 + .006), .55, 0, .02, .05, L * .8, "#ffd23f"); } }
     if (v.learn) { b.box(0, top, -.35, .7, .24, .26, "#e2483d"); b.box(0, top + .06, -.35, .3, .12, .3, "#ffffff"); }
     return L;
   }
@@ -220,6 +227,11 @@ for (let a = 0; a <= N; a++) for (let b = 0; b <= N; b++) { if (a < N) road(a, b
 for (let a = -5; a <= -2; a++) for (let b = 4; b <= 7; b++) { if (a < -2) road(a, b, [1, 0]); if (b < 7) road(a, b, [0, 1]); }
 road(-2, 5, [1, 0]); road(-1, 5, [1, 0]);
 const AREA = [[-E - 6, E + 6, -E - 6, E + 6], [node(-5) - 6, node(-2) + 6, node(4) - 6, node(7) + 6], [node(-2), node(0), node(5) - 10, node(5) + 10]];
+// Камери й блокпости стоять посередині дороги між перехрестями; d уздовж дороги.
+const midway = ([a, b, d]) => ({ a, b, d, x: node(a) + d[0] * B / 2, z: node(b) + d[1] * B / 2 });
+const CAMS = [[5, 2, [0, 1]], [6, 6, [1, 0]], [1, 3, [0, 1]], [4, 1, [1, 0]], [2, 7, [1, 0]], [-1, 5, [1, 0]], [-4, 6, [1, 0]]].map(midway), POSTS = [[-2, 5, [1, 0]], [6, 1, [0, 1]]].map(midway);
+const CLOSED = new Set(POSTS.flatMap(({ a, b, d }) => [[a, b, ...d].join(), [a + d[0], b + d[1], -d[0], -d[1]].join()])); // міські машини блокпости об'їжджають
+const wnBooth = (g, gl, x, z) => { g.box(x, .02, z, 2.6, 1.1, 2.6, "#e9eef2"); gl.box(x, 1.1, z, 2.5, 1.2, 2.5, "#ffffff", 1.3); g.box(x, 2.3, z, 3, .3, 3, "#2f5fc0"); };
 const BLOCKS = []; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) BLOCKS.push([i, j]); for (let i = -5; i < -2; i++) for (let j = 4; j < 7; j++) BLOCKS.push([i, j]);
 {
   const g = new Batch(), r = new Batch(), wn = new Batch(), gl = new Batch(); // рівне, шорстке, вікна, скло
@@ -258,6 +270,10 @@ const BLOCKS = []; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) BLOCK
   shop("pass", 2, 3, 1, { w: 24, d: 14, h: 9, c: "#dfe5ea", bg: "#2f5fc0", txt: "ЦНАП ПАСПОРТ", name: "ЦНАП: паспорт" });
   shop("school", 2, 5, 1, { w: 24, d: 14, h: 9, c: "#f2dc9b", bg: "#7a3fb0", txt: "АВТОШКОЛА", name: "Автошкола" });
   shop("salon", 5, 5, 1, { w: 33, d: 15, h: 6, c: "#e9eef2", bg: "#22242c", txt: "АВТОСАЛОН", name: "Автосалон" });
+  for (const [key, i, j, dir, name] of [["bank", 3, 2, 1, "Банк"], ["bank2", -5, 5, -1, "Банк, Борщагівка"]]) {
+    shop(key, i, j, dir, { w: 24, d: 14, h: 9, c: "#e9eef2", roof: "#2a7a4b", bg: "#2a7a4b", txt: "БАНК", name });
+    const x = cen(i), f = cen(j) - dir * 7 + dir * 8.4; for (const q of [-10, -5, 5, 10]) g.cyl(x + q, .1, f, 8.6, .55, .45, "#ffffff"); r.side([[f - 1.6, 8.7], [f, 11.2], [f + 1.6, 8.7]], 25, "#f4f0e2", 0, x); for (const q of [-1, 1]) solid(x + q * 7.5, f, 6.4, 1.1, 9);
+  }
   for (let q = 0; q < 6; q++) { const x = cen(2) - 18 + q * 2.4, z = cen(5) + 16; g.box(x, .1, z, .5, .1, .5, "#22242c"); g.box(x, .2, z, .3, .5, .3, "#f07b1e"); g.box(x, .4, z, .32, .12, .32, "#fff"); }
   gl.box(cen(5), 0, cen(5) - 7, 33.2, 5.4, 15.4, "#ffffff", 3);
   ["zaz968", "e90", "v60", "vaz2109"].forEach((id, q) => { const x = cen(5) + [-17, -11, 11, 17][q], z = cen(5) + 12; buildVehicle(g.at(x, .1, z, .3), id); solid(x, z, 3, 4.4, 1.5); }); g.at(0, 0, 0);
@@ -289,6 +305,20 @@ const BLOCKS = []; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) BLOCK
   }
   shop("pizza2", -3, 5, -1, { w: 18, d: 12, h: 6, c: "#f0b98a", bg: "#c8372d", txt: "ПІЦЕРІЯ", name: "Піцерія, Борщагівка" });
   poi.borsh = { x: cen(-4), z: node(5) + 9, n: "Софіївська Борщагівка", c: "#2f9e9e", look: 1 };
+  for (const c of CAMS) { // камера на стовпі та знаки 50 з обох боків
+    const [dx, dz] = c.d, px = c.x - dz * 7.2, pz = c.z + dx * 7.2; g.cyl(px, 0, pz, 5, .11, .08, "#8d939c", 1, 6); g.box(px + dz * .7, 4.9, pz - dx * .7, dz ? 1.6 : .5, .16, dz ? .5 : 1.6, "#8d939c"); g.box(px + dz * 1.5, 4.5, pz - dx * 1.5, .5, .42, .5, "#ffffff"); g.box(px + dz * 1.5, 4.6, pz - dx * 1.5, .54, .2, .54, "#22242c"); g.box(px, 1, pz, .5, .9, .5, "#ffd23f");
+    for (const q of [-1, 1]) { const hx = dx * q, hz = dz * q, sx = c.x - hx * 20 - hz * 7.2, sz = c.z - hz * 20 + hx * 7.2; g.cyl(sx, 0, sz, 3.3, .06, .06, "#8d939c", 1, 6); const t = new T.CanvasTexture(signArt("s50")); t.magFilter = t.minFilter = T.NearestFilter; t.generateMipmaps = false; t.colorSpace = T.SRGBColorSpace; const m = new T.Mesh(new T.PlaneGeometry(1.5, 1.5), new T.MeshBasicMaterial({ map: t, alphaTest: .5 })); m.position.set(sx - hx * .1, 3, sz - hz * .1); m.rotation.y = Math.atan2(-hx, -hz); scene.add(m); }
+  }
+  for (const c of POSTS) { // блокпост: шлагбаум, бетонні блоки, будка, поліція
+    const [dx, dz] = c.d, at = (al, ac) => [c.x + dx * al - dz * ac, c.z + dz * al + dx * ac], bx = (al, ac, y, l, h, w, k) => { const [x, z] = at(al, ac); g.box(x, y, z, dx ? l : w, h, dx ? w : l, k); return [x, z]; };
+    for (const s of [-1, 1]) { const [x, z] = at(0, s * 8.6); for (let q = 0; q < 3; q++) bx(0, s * (7.6 + q), .02, 1.1, 1, .96, q % 2 ? "#e2483d" : "#f4f0e2"); solid(x, z, dx ? 1.2 : 3, dx ? 3 : 1.2, 1.1); }
+    for (const [a, b] of [[-13, 1], [13, -1]]) { bx(a, b * 6.4, .02, 2.6, .9, .9, "#b9b6ad"); const [x, z] = at(a, b * 6.4); solid(x, z, dx ? 2.6 : .9, dx ? .9 : 2.6, 1); }
+    { const [x, z] = at(5, 9); wnBooth(g, gl, x, z); solid(x, z, 2.8, 2.8, 3); sign("ПОЛІЦІЯ", at(3.4, 9)[0], 3.2, at(3.4, 9)[1], 3, "#2f5fc0", Math.atan2(-dx, -dz)); sign("ПОЛІЦІЯ", at(6.6, 9)[0], 3.2, at(6.6, 9)[1], 3, "#2f5fc0", Math.atan2(dx, dz)); flag(...at(8, 9.4), 6); }
+    { const [x, z] = at(-6, -8.2); buildVehicle(g.at(x, .06, z, Math.atan2(dx, dz)), "police"); g.at(0, 0, 0); solid(x, z, dx ? 4.8 : 2, dx ? 2 : 4.8, 1.4); }
+    const m = makePerson({ hair: "#2b2320", skin: "#f0c39b", eye: "#3a5f8a", leg: "#1b2440", shoe: "#17161b", top: "#1f2c55", cap: "#1b2440" }); [m.position.x, m.position.z] = at(-2, 5.4); m.rotation.y = Math.atan2(-dx + dz, -dz - dx); scene.add(m); c.cop = m;
+    const arm = new Batch(); for (let q = 0; q < 12; q++) arm.box(.5 + q, -.08, 0, 1, .18, .14, q % 2 ? "#ffffff" : "#e2483d"); arm.box(-.5, -.3, 0, 1, .6, .3, "#33353d"); c.arm = new T.Group(); c.arm.add(arm.mesh(M.flat)); const [ax, az] = at(0, -6.3); c.arm.position.set(ax, 1.1, az); c.arm.rotation.y = Math.atan2(-dx, -dz); scene.add(c.arm); bx(0, -6.3, 0, .35, 1.1, .35, "#33353d");
+    solid(c.x, c.z, dx ? .4 : 12.4, dx ? 12.4 : .4, 1.3); c.box = boxes[boxes.length - 1];
+  }
   for (const [x, z, t, ry, w] of [[node(-2) + 14, node(5) - 9.5, "СОФІЇВСЬКА БОРЩАГІВКА", Math.PI / 2, 9], [node(0) - 14, node(5) + 9.5, "КИЇВ", -Math.PI / 2, 5]]) { for (const s of [-1, 1]) g.cyl(x - Math.sin(ry) * .1, 0, z + s * w * .4, 2.8, .07, .07, "#8d939c", 1, 6); g.box(x - Math.sin(ry) * .06, 1.55, z, .08, w / 6 + 1, w + .3, "#22242c"); sign(t, x, 2.3, z, w, "#ffffff", ry, "#10182c"); }
   for (let q = 0; q < 60; q++) { const t = sr() * 230, o = 14 + sr() * 30, x = node(-5) - 20 + t, z = q & 1 ? node(4) - o : node(7) + o; tree(x, z, 1.2); if (q % 4 === 0) tree(node(-5) - o, node(4) + sr() * 180, 1.3); if (q % 6 === 0) tree(node(-2) + 18 + sr() * 80, node(5) + (q & 2 ? 1 : -1) * (16 + sr() * 40), 1.1); }
   const lawn = (x, z) => r.box(x, .06, z, 40, .04, 40, "#8cbf62", 3), BOR = {
@@ -312,7 +342,7 @@ const BLOCKS = []; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) BLOCK
     },
     church(x, z) { lawn(x, z); r.box(x, .1, z - 13, 5, .03, 16, "#cfc4b0", 2); wn.box(x, 0, z, 11, 7, 16, "#ffffff", 3); r.side([[z - 8.6, 6.9], [z - 7.6, 10], [z + 7.6, 10], [z + 8.6, 6.9]], 12, "#3f8a62", 0, x); dome(x, z + 2, 9.4, 1.1, "#e8b52c"); dome(x, z - 6, 9.4, .7, "#e8b52c"); g.box(x, .1, z - 8.1, 2.2, 3.2, .3, "#6b4228"); solid(x, z, 11.4, 16.6, 12); for (const [a, b] of [[-15, -14], [15, -14], [-15, 0], [15, 2], [-14, 14], [14, 15]]) tree(x + a, z + b); }
   };
-  const PLAN = { "-5,4": "towers", "-4,4": "towers", "-3,4": "houses", "-5,5": "houses", "-4,5": "play", "-5,6": "church", "-4,6": "towers", "-3,6": "houses" };
+  const PLAN = { "-5,4": "towers", "-4,4": "towers", "-3,4": "houses", "-4,5": "play", "-5,6": "church", "-4,6": "towers", "-3,6": "houses" };
   for (const [i, j] of BLOCKS) {
     const x = cen(i), z = cen(j); r.box(x, 0, z, 48, .06, 48, "#b9b6ad", 2);
     if (special[i + "," + j]) continue;
@@ -354,6 +384,7 @@ function setPerson(i) { if (P.mesh) scene.remove(P.mesh); P.mesh = makePerson(CH
 function push(p, r) { // виштовхуємо з будинків і дерев
   let nx = 0, nz = 0; const add = (dx, dz) => { p.x += dx; p.z += dz; nx += dx; nz += dz; };
   for (const b of boxes) {
+    if (b.off) continue;
     const dx = p.x - clamp(p.x, b.x0, b.x1), dz = p.z - clamp(p.z, b.z0, b.z1), d = Math.hypot(dx, dz);
     if (d >= r) continue;
     if (d > 0) add(dx / d * (r - d), dz / d * (r - d));
@@ -411,12 +442,13 @@ function walk(dt) {
 
 /* ---------- машини та люди міста ---------- */
 const traffic = [], walkers = [], DIR = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+const FREE = EDGES.filter(e => !CLOSED.has([e.a, e.b, ...e.d].join()));
 const lane = (a, b, d, s) => ({ x: node(a) + d[0] * s - d[1] * 3, z: node(b) + d[1] * s + d[0] * 3 });
-for (let i = 0; i < 18; i++) { const c = makeVehicle(pick(["vaz2107", "vaz2109", "nexia", "octavia", "passat", "v60", "zaz968"]), pick(COLORS)); Object.assign(c, i < 3 ? EDGES[EDGES.length - 4 - i * 6] : EDGES[(i * 11 + 5) % 140]); c.leg = 1; place(c, { ...lane(c.a, c.b, c.d, 12 + i % 3 * 12), h: Math.atan2(c.d[0], c.d[1]) }); c.max = rnd(7, 10); c.wait = 0; traffic.push(c); }
+for (let i = 0; i < 18; i++) { const c = makeVehicle(pick(["vaz2107", "vaz2109", "nexia", "octavia", "passat", "v60", "zaz968"]), pick(COLORS)); Object.assign(c, i < 3 ? EDGES[EDGES.length - 4 - i * 6] : FREE[(i * 11 + 5) % 140]); c.leg = 1; place(c, { ...lane(c.a, c.b, c.d, 12 + i % 3 * 12), h: Math.atan2(c.d[0], c.d[1]) }); c.max = rnd(7, 10); c.wait = 0; traffic.push(c); }
 function drivers(dt) {
   for (const c of traffic) {
     const t = lane(c.a, c.b, c.d, c.leg ? B - 9 : 9), dx = t.x - c.x, dz = t.z - c.z, d = Math.hypot(dx, dz);
-    if (d < 1.2) { if (c.leg) { c.a += c.d[0]; c.b += c.d[1]; const o = c.d; c.d = pick(DIR.filter(q => !(q[0] === -o[0] && q[1] === -o[1]) && ES.has([c.a, c.b, ...q].join()))); c.leg = 0; } else c.leg = 1; continue; }
+    if (d < 1.2) { if (c.leg) { c.a += c.d[0]; c.b += c.d[1]; const o = c.d; c.d = pick(DIR.filter(q => !(q[0] === -o[0] && q[1] === -o[1]) && ES.has([c.a, c.b, ...q].join()) && !CLOSED.has([c.a, c.b, ...q].join()))); c.leg = 0; } else c.leg = 1; continue; }
     const ux = dx / d, uz = dz / d, near = o => { const ox = o.x - c.x, oz = o.z - c.z, f = ox * ux + oz * uz; return f > 0 && f < 8 && Math.abs(ox * uz - oz * ux) < 2.1; };
     const me = near(P) || (mine && near(mine)) || (rental && near(rental)) || walkers.some(w => near(w) && dist(w, c) < 5), other = traffic.some(o => o !== c && near(o));
     if (me || other) { c.wait += dt; if (me && !P.veh && c.wait > 3 && c.wait - dt <= 3 && dist(c, P) < 9) snd.horn(); } else c.wait = 0;
@@ -453,6 +485,33 @@ function jobs(dt) {
   else { const pay = job.pay; endJob(); S.taxi++; earn(pay, "Дякую за поїздку!"); }
 }
 
+/* ---------- камери, штрафи, блокпости ---------- */
+const camNear = () => P.veh && !exam && CAMS.find(c => dist(P, c) < 50);
+function law(dt) {
+  S.t += dt;
+  if (S.bank && Math.floor(S.t / 300) > Math.floor((S.t - dt) / 300)) { const n = Math.min(1000, Math.floor(S.bank / 100)); if (n) { S.bank += n; toast(`Банк додав тобі 1%<br>+${uah(n)}`); save(); } }
+  const kmh = Math.abs(P.v * 3.6);
+  for (const c of CAMS) {
+    c.cool = (c.cool || 0) - dt; if (!P.veh || exam || c.cool > 0 || kmh <= LIMIT + 20) continue;
+    if (Math.abs((P.x - c.x) * c.d[0] + (P.z - c.z) * c.d[1]) < 5 && Math.abs((P.z - c.z) * c.d[0] - (P.x - c.x) * c.d[1]) < 7) { c.cool = 12; const f = { v: Math.round(kmh), sum: kmh > LIMIT + 50 ? 1700 : 340, t: S.t }; S.fines.push(f); snd.bad(); toast(`Камера! ${f.v} км/год, а можна ${LIMIT}.<br>Штраф ${uah(f.sum)}`, 4000); save(); }
+  }
+  for (const c of POSTS) {
+    const d = dist(P, c); if (c.box.off && d > 25) c.box.off = false;
+    c.up = clamp((c.up || 0) + (c.box.off ? dt : -dt) * 1.4, 0, 1); c.arm.rotation.z = c.up * 1.35;
+    if (!P.veh || exam || c.box.off) { if (d > 30) c.said = false; continue; }
+    if (d < 24 && !c.said) { c.said = true; toast("Блокпост. Зупинись біля шлагбаума."); }
+    if (d < 11 && Math.abs(P.v) < 1.5) { if (c.last !== undefined && S.t - c.last < 180) { openPost(c); toast("Тебе вже перевіряли. Проїжджай!"); } else stopped(c); }
+  }
+}
+let post = null;
+function openPost(c) { c.box.off = true; c.last = S.t; snd.tap(); }
+function stopped(c) { post = c; win(`<h2>Поліція</h2><p>Добрий день! Покажи, будь ласка, документи.</p><div class="acts"><button class="b" data-a="showdocs">ПОКАЗАТИ ДОКУМЕНТИ</button></div>`); $("x").classList.add("hide"); }
+function checked() {
+  const v = P.veh, cat = !v || v.k === "scooter" ? "" : v.k === "car" ? "B" : "A", n = S.fines.length, ok = (a, b) => `<p>${a ? "Є" : "НЕМА"}: ${b}</p>`, sum = owed();
+  win(`<h2>Перевірка</h2>${ok(S.pass, S.pass ? "паспорт, " + esc(S.name) : "паспорт. Зроби його в ЦНАПі")}${cat ? ok(S.lic[cat], "права категорії " + cat) : "<p>Для скутера права не потрібні.</p>"}<p>${n ? `Несплачених штрафів: ${n}, разом ${uah(sum)}.` : "Штрафів немає. Молодець!"}</p>${n >= 3 && rich() >= sum ? "<p>Три штрафи або більше треба сплатити зараз.</p>" : n ? "<p>Не забудь сплатити їх у банку.</p>" : ""}<div class="acts">${n >= 3 && rich() >= sum ? `<button class="b" data-a="postpay">СПЛАТИТИ ${uah(sum)}</button>` : `<button class="b" data-a="postgo">ЩАСЛИВОЇ ДОРОГИ!</button>`}</div>`); $("x").classList.add("hide");
+}
+function payFines(i) { const a = i === undefined ? S.fines : [S.fines[i]], sum = a.reduce((q, f) => q + due(f), 0); if (!a[0] || rich() < sum) return false; spend(sum); S.fines = i === undefined ? [] : S.fines.filter((f, k) => k !== +i); snd.coin(); save(); return true; }
+
 /* ---------- іспит з водіння ---------- */
 const TRACK = [[-20, 123], [3, 88], [-30, 57], [-90, 57], [-123, 90], [-90, 123]];
 function startDrive(cat) { closeWin(); endJob(); if (P.veh) leave(); const v = makeVehicle(cat === "A" ? "exA" : "exB"); place(v, { x: -84, z: 123, h: Math.PI / 2 }); exam = { cat, i: 0, t: 90, v }; enter(v); toast("Проїдь через усі 6 позначок.<br>Кермо: ліворуч. Газ: праворуч.", 4000); }
@@ -463,13 +522,14 @@ function examStep(dt) { if (!exam) return; exam.t -= dt; const [x, z] = TRACK[ex
 function goal() {
   if (exam) return { t: `Іспит: ${exam.i}/${TRACK.length}, час ${Math.ceil(exam.t)}`, x: TRACK[exam.i][0], z: TRACK[exam.i][1] };
   if (job) return { t: job.t === "pizza" ? `Відвези піцу: ${uah(job.pay)}` : !taxiCar() ? "Повернись у своє авто" : job.t === "call" ? "Забери пасажира" : `Відвези пасажира: ${uah(job.pay)}`, x: job.x, z: job.z };
-  const at = (t, k) => (k === "pizza" && dist(P, poi.pizza2) < dist(P, poi.pizza) && (k = "pizza2"), { t, x: poi[k].x, z: poi[k].z, k });
+  const at = (t, k) => (poi[k + "2"] && dist(P, poi[k + "2"]) < dist(P, poi[k]) && (k += "2"), { t, x: poi[k].x, z: poi[k].z, k });
   if (way) return { t: `Їдемо: ${way.n}`, x: way.x, z: way.z };
+  if (S.fines.length && rich() >= owed()) return at(`Сплати штрафи в банку: ${S.fines.length}`, "bank");
   if (!S.rented) return at("Візьми скутер в оренду", "rent");
   if (!S.pass) return at("Зроби паспорт у ЦНАПі", "pass");
   if (S.del < 3) return at(`Розвези піцу: ${S.del}/3`, "pizza");
-  if (!S.lic.B) return S.paid.B || S.money >= 5000 ? at("Здай на права B", "school") : at("Зароби 5 000 на права", "pizza");
-  if (!S.cars.some(c => V[c.id].k === "car")) return S.money >= 20000 ? at("Купи перше авто!", "salon") : at("Зароби 20 000 на ЗАЗ", "pizza");
+  if (!S.lic.B) return S.paid.B || rich() >= 5000 ? at("Здай на права B", "school") : at("Зароби 5 000 на права", "pizza");
+  if (!S.cars.some(c => V[c.id].k === "car")) return rich() >= 20000 ? at("Купи перше авто!", "salon") : at("Зароби 20 000 на ЗАЗ", "pizza");
   if (S.taxi < 3) return { t: `Таксі в меню: ${S.taxi}/3` };
   return { t: "Накопич на авто мрії" };
 }
@@ -490,23 +550,27 @@ let toastT; function toast(h, ms = 2600) { const t = $("toast"); t.innerHTML = h
 const row = (img, a, b, btn) => `<div class="row">${img ? `<img src="${img}" alt="">` : ""}<div>${a}<small>${b}</small></div>${btn}</div>`;
 
 const UI = {
-  rent() { const free = level() < 3; win(`<h2>Оренда скутера</h2>${row(carPic("scoot"), V.scoot.n, free ? "Безкоштовно до 3 рівня" : "15 хвилин катання", "")}<p>Для скутера права не потрібні.</p><div class="acts">${S.scoot ? `<button class="b" data-a="callscoot">ПРИГНАТИ СКУТЕР</button>` : `<button class="b" data-a="rentgo" ${!free && S.money < 5000 ? "disabled" : ""}>${free ? "ВЗЯТИ" : "ВЗЯТИ ЗА 5 000"}</button>`}</div>${!S.scoot && !free && S.money < 5000 ? `<p>Не вистачає ${uah(5000 - S.money)}.</p>` : ""}`); },
+  rent() { const free = level() < 3; win(`<h2>Оренда скутера</h2>${row(carPic("scoot"), V.scoot.n, free ? "Безкоштовно до 3 рівня" : "15 хвилин катання", "")}<p>Для скутера права не потрібні.</p><div class="acts">${S.scoot ? `<button class="b" data-a="callscoot">ПРИГНАТИ СКУТЕР</button>` : `<button class="b" data-a="rentgo" ${!free && rich() < 5000 ? "disabled" : ""}>${free ? "ВЗЯТИ" : "ВЗЯТИ ЗА 5 000"}</button>`}</div>${!S.scoot && !free && rich() < 5000 ? `<p>Не вистачає ${uah(5000 - rich())}.</p>` : ""}`); },
   pass() { if (S.pass) return docs("Паспорт у тебе вже є."); win(`<h2>Паспорт</h2><p>Без паспорта не пустять в автошколу. Як тебе звати в грі?</p><input id="nm" maxlength="14" autocomplete="off" aria-label="Ім'я" value="${esc(S.name)}"><div class="acts"><button class="b" data-a="passgo">ОТРИМАТИ</button></div>`); },
   pizza() { if (job) return win(`<h2>Піцерія</h2><p>Спочатку закінчи роботу, яку взяв.</p><div class="acts"><button class="b w" data-a="quit">КИНУТИ РОБОТУ</button></div>`); win(`<h2>Піцерія</h2><p>Відвези гарячу піцу. Чим далі їхати, тим більше платять. Встигнеш швидко, дадуть чайові.</p><p>Твій рівень ${level()}: плата +${(level() - 1) * 10}%.</p><div class="acts"><button class="b" data-a="pizzago">ВЗЯТИ ЗАМОВЛЕННЯ</button></div>`); },
   school() {
     if (!S.pass) return win(`<h2>Автошкола</h2><p>Потрібен паспорт. Його роблять у ЦНАПі.</p><div class="acts"><button class="b" data-a="way:pass">ПОКАЗАТИ ШЛЯХ</button></div>`);
-    const c = (k, n, pr, id) => row(carPic(id), `${k}: ${n}`, S.lic[k] ? "Права є" : S.theory[k] ? "Знаки здано, лишилась їзда" : S.paid[k] ? "Оплачено" : uah(pr), S.lic[k] ? "" : `<button class="b" data-a="${S.paid[k] ? "learn" : "pay"}:${k}" ${!S.paid[k] && S.money < pr ? "disabled" : ""}>${S.paid[k] ? "ДАЛІ" : "ВЧИТИСЬ"}</button>`);
+    const c = (k, n, pr, id) => row(carPic(id), `${k}: ${n}`, S.lic[k] ? "Права є" : S.theory[k] ? "Знаки здано, лишилась їзда" : S.paid[k] ? "Оплачено" : uah(pr), S.lic[k] ? "" : `<button class="b" data-a="${S.paid[k] ? "learn" : "pay"}:${k}" ${!S.paid[k] && rich() < pr ? "disabled" : ""}>${S.paid[k] ? "ДАЛІ" : "ВЧИТИСЬ"}</button>`);
     win(`<h2>Автошкола</h2><p>Спочатку 5 питань про дорожні знаки, потім їзда.</p>${c("A", "мотоцикли", 3000, "exA")}${c("B", "легкові авто", 5000, "exB")}`);
   },
+  bank() {
+    const b = (a, v, n, max) => `<button class="b w" data-a="${a}:${v}" ${max < 1 || (v !== "all" && max < v) ? "disabled" : ""}>${n}</button>`, set = (a, max) => b(a, 1000, "1 000", max) + b(a, 5000, "5 000", max) + b(a, "all", "УСЕ", max);
+    win(`<h2>Банк</h2><div class="row"><div>Готівка<small>${uah(S.money)}</small></div><div>На рахунку<small>${uah(S.bank)}</small></div></div><h3>Покласти на рахунок</h3><div class="acts">${set("put", S.money)}</div><h3>Зняти з рахунку</h3><div class="acts">${set("take", S.bank)}</div><p style="margin-top:12px">Кожні 5 хвилин гри банк додає 1%. У магазинах можна платити з рахунку.</p><h3>Штрафи</h3>${S.fines.length ? S.fines.map((f, i) => row("", `${f.v} км/год замість ${LIMIT}`, due(f) < f.sum ? `Зараз половина: ${uah(due(f))}, потім ${uah(f.sum)}` : uah(f.sum), `<button class="b" data-a="fine:${i}" ${rich() < due(f) ? "disabled" : ""}>СПЛАТИТИ</button>`)).join("") : "<p>Штрафів немає.</p>"}`);
+  },
   salon() {
-    let h = `<h2>Автосалон</h2><p>У тебе ${uah(S.money)}</p>`, t = "";
+    let h = `<h2>Автосалон</h2><p>У тебе ${uah(rich())}${S.bank ? ", з них у банку " + uah(S.bank) : ""}</p>`, t = "";
     for (const id in V) { const v = V[id]; if (!v.price) continue; if (v.t !== t) h += `<h3>${t = v.t}</h3>`; const own = S.cars.some(c => c.id === id); h += row(carPic(id), v.n, `${uah(v.price)}<br>до ${Math.round(v.max * 3.6)} км/год`, own ? "Твоє" : `<button class="b" data-a="look:${id}">ДИВИТИСЬ</button>`); }
     win(h);
   }
 };
-UI.pizza2 = UI.pizza;
+UI.pizza2 = UI.pizza; UI.bank2 = UI.bank;
 function look(id, c) {
-  const v = V[id], cat = v.k === "moto" ? "A" : "B", no = !S.lic[cat] ? `Потрібні права категорії ${cat}.` : S.money < v.price ? `Не вистачає ${uah(v.price - S.money)}.` : "";
+  const v = V[id], cat = v.k === "moto" ? "A" : "B", no = !S.lic[cat] ? `Потрібні права категорії ${cat}.` : rich() < v.price ? `Не вистачає ${uah(v.price - rich())}.` : "";
   win(`<h2>${v.n}</h2><img src="${carPic(id, c)}" alt="" class="car"><p>${uah(v.price)}. Швидкість до ${Math.round(v.max * 3.6)} км/год.${v.k === "car" && CLASS[v.t] > 1 ? ` У таксі платять у ${String(CLASS[v.t]).replace(".", ",")} раза більше.` : ""}</p><div>${COLORS.map((q, i) => `<button class="sw ${q === c ? "on" : ""}" style="background:${q}" data-a="look:${id}:${q}" aria-label="Колір ${i + 1}"></button>`).join("")}</div>${no ? `<p>${no}</p>` : ""}<div class="acts"><button class="b" data-a="buy:${id}:${c || ""}" ${no ? "disabled" : ""}>КУПИТИ</button><button class="b w" data-a="salon">НАЗАД</button></div>`);
 }
 function docs(msg) { win(`<h2>Документи</h2>${msg ? `<p>${msg}</p>` : ""}${S.pass ? `<div class="doc"><img src="${facePic(S.ch)}" alt=""><div>ПАСПОРТ<br>${esc(S.name)}<br>м. Київ</div></div>` : "<p>Паспорта ще немає.</p>"}${["A", "B"].filter(k => S.lic[k]).map(k => `<div class="doc y"><img src="${facePic(S.ch)}" alt=""><div>ПОСВІДЧЕННЯ ВОДІЯ<br>${esc(S.name)}<br>Категорія ${k}</div></div>`).join("") || "<p>Прав водія ще немає.</p>"}<div class="acts"><button class="b" data-a="close">ДОБРЕ</button></div>`); }
@@ -514,8 +578,8 @@ function menu() {
   let h = `<h2>Меню</h2><h3>Мій транспорт</h3>`;
   if (S.scoot) h += row(carPic("scoot"), V.scoot.n, S.scoot.free ? "Оренда безкоштовна" : `Лишилось ${Math.ceil(S.scoot.left / 60)} хв`, `<button class="b" data-a="callscoot">СЮДИ</button>`);
   S.cars.forEach((c, i) => h += row(carPic(c.id, c.c), V[c.id].n, `до ${Math.round(V[c.id].max * 3.6)} км/год`, `<button class="b" data-a="call:${i}">СЮДИ</button>`)); if (!S.scoot && !S.cars.length) h += "<p>Поки порожньо. Почни з оренди скутера.</p>";
-  h += `<h3>Робота</h3><p>${job ? "Ти вже на роботі." : "Таксі: сядь у своє авто й вези пасажирів."}</p><div class="acts">${job ? `<button class="b w" data-a="quit">КИНУТИ РОБОТУ</button>` : `<button class="b" data-a="taxi" ${taxiCar() ? "" : "disabled"}>ПОЧАТИ ТАКСІ</button>`}</div>`;
-  h += `<h3>Інше</h3><div class="acts"><button class="b w" data-a="map">КАРТА</button><button class="b w" data-a="docs">ДОКУМЕНТИ</button><button class="b w" data-a="set">НАЛАШТУВАННЯ</button></div><h3>Скоро в грі</h3><p>Львів, Одеса, Дніпро, Донецьк, банки, штрафи, камери та блокпости.</p>`; win(h);
+  h += `<h3>Робота</h3><p>${job ? "Ти вже на роботі." : S.fines.length >= 3 ? "Таксі не працює, поки є 3 несплачені штрафи. Сплати їх у банку." : "Таксі: сядь у своє авто й вези пасажирів."}</p><div class="acts">${job ? `<button class="b w" data-a="quit">КИНУТИ РОБОТУ</button>` : `<button class="b" data-a="taxi" ${taxiCar() && S.fines.length < 3 ? "" : "disabled"}>ПОЧАТИ ТАКСІ</button>`}</div>`;
+  h += `<h3>Інше</h3><div class="acts"><button class="b w" data-a="map">КАРТА</button><button class="b w" data-a="docs">ДОКУМЕНТИ</button><button class="b w" data-a="set">НАЛАШТУВАННЯ</button></div><h3>Скоро в грі</h3><p>Львів, Одеса, Дніпро, Донецьк та гра онлайн.</p>`; win(h);
 }
 function settings() { const s = S.set, b = (a, n) => `<button class="b w" data-a="${a}">${n}</button>`; win(`<h2>Налаштування</h2><div class="acts">${b("snd", "ЗВУК: " + (s.snd ? "Є" : "НЕМА"))}${b("shd", "ТІНІ: " + (s.shadow ? "Є" : "НЕМА"))}${b("px", "ПІКСЕЛІ: " + ({ 1: "ДРІБНІ", 1.5: "СЕРЕДНІ", 2: "ВЕЛИКІ" }[s.px] || "ДРІБНІ"))}</div><h3>Нова гра</h3><p>Усі гроші, права й машини зникнуть.</p><div class="acts">${b("wipe", "ПОЧАТИ СПОЧАТКУ")}</div>`); }
 
@@ -529,7 +593,8 @@ const SIGNS = [
   ["park", "Місце для стоянки", ["Поліція", "Поворот праворуч"], "Літера P: тут можна залишити авто."],
   ["kids", "Обережно, діти", ["Дитячий майданчик", "Бігати заборонено"], "Поруч школа або садок. Їдь повільно."]
 ];
-function signPic(k) {
+const signPic = k => signArt(k).toDataURL();
+function signArt(k) {
   return canvas(40, 40, g => {
     const poly = (p, c) => { g.fillStyle = c; g.beginPath(); p.forEach(([x, y]) => g.lineTo(x, y)); g.fill(); }, circ = (r, c) => { g.fillStyle = c; g.beginPath(); g.arc(20, 20, r, 0, 7); g.fill(); }, txt = (t, y, c, f = "8px Px") => { g.fillStyle = c; g.font = f; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(t, 20.5, y); };
     const man = (x, y, c) => { g.fillStyle = c; g.fillRect(x + 1, y, 3, 3); g.fillRect(x, y + 4, 5, 5); g.fillRect(x - 2, y + 5, 2, 2); g.fillRect(x + 5, y + 5, 2, 2); g.fillRect(x - 1, y + 9, 2, 4); g.fillRect(x + 4, y + 9, 2, 4); };
@@ -541,7 +606,7 @@ function signPic(k) {
     if (k === "main") { poly([[20, 1], [39, 20], [20, 39], [1, 20]], "#fff"); poly([[20, 7], [33, 20], [20, 33], [7, 20]], "#ffc21a"); }
     if (k === "park") { g.fillStyle = "#2f5fc0"; g.fillRect(2, 2, 36, 36); txt("P", 23, "#fff", "24px Px"); }
     if (k === "kids") { poly([[20, 2], [39, 36], [1, 36]], "#d8332a"); poly([[20, 10], [32, 32], [8, 32]], "#fff"); man(13, 18, "#10182c"); man(22, 18, "#10182c"); }
-  }).toDataURL();
+  });
 }
 let quiz;
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -554,25 +619,28 @@ function drawMap(g, w, h, x0, z0, scale, big) {
   g.fillStyle = "#79b356"; g.fillRect(0, 0, w, h); R(E + 47, 0, 66, 900, "#3f8fd0"); for (const { a, b, d } of EDGES) R(node(a) + d[0] * B / 2, node(b) + d[1] * B / 2, d[0] ? B + 12 : 12, d[0] ? 12 : B + 12, "#5a5f6b");
   for (const [i, j] of BLOCKS) R(cen(i), cen(j), 48, 48, "#d3cdbb"); for (const [x, z] of parks) R(x, z, 46, 46, "#6fb04c"); for (const b of boxes) R((b.x0 + b.x1) / 2, (b.z0 + b.z1) / 2, b.x1 - b.x0, b.z1 - b.z0, "#a39b86");
   const s = 9, dot = (x, z, c, q = s) => { const px = clamp(Math.round(X(x)), 10, w - 10), pz = clamp(Math.round(Z(z)), 10, h - 10); g.fillStyle = "#10182c"; g.fillRect(px - q / 2 - 1, pz - q / 2 - 1, q + 2, q + 2); g.fillStyle = c; g.fillRect(px - q / 2, pz - q / 2, q, q); };
-  for (const k in poi) if (big || (Math.abs(X(poi[k].x) - w / 2) < w / 2 && Math.abs(Z(poi[k].z) - h / 2) < h / 2)) dot(poi[k].x, poi[k].z, poi[k].c); for (const o of [mine, rental]) if (o && o !== P.veh) dot(o.x, o.z, "#fff", 6);
+  for (const k in poi) if (big || (Math.abs(X(poi[k].x) - w / 2) < w / 2 && Math.abs(Z(poi[k].z) - h / 2) < h / 2)) dot(poi[k].x, poi[k].z, poi[k].c); for (const c of CAMS) dot(c.x, c.z, "#ffd23f", 5); for (const c of POSTS) dot(c.x, c.z, "#4aa3ff", 7); for (const o of [mine, rental]) if (o && o !== P.veh) dot(o.x, o.z, "#fff", 6);
   const t = goal(); if (t.x !== undefined) { dot(t.x, t.z, "#ffffff", 17); dot(t.x, t.z, "#ff5a4a", 11); dot(t.x, t.z, "#ffffff", 3); }
   g.save(); g.translate(X(P.x), Z(P.z)); g.rotate(-P.h); g.fillStyle = "#10182c"; g.beginPath(); g.moveTo(0, s + 1); g.lineTo(-s + .5, -s); g.lineTo(s - .5, -s); g.fill(); g.fillStyle = "#ffd23f"; g.beginPath(); g.moveTo(0, s - 1.5); g.lineTo(-s + 2, -s + 1.2); g.lineTo(s - 2, -s + 1.2); g.fill(); g.restore();
 }
 function map() {
-  win(`<h2>Карта</h2><div class="mapw"><canvas id="big" width="600" height="340"></canvas><div><p>Куди їдемо?</p><div class="acts">${Object.keys(poi).map(k => `<button class="b w" data-a="way:${k}"><span style="color:${poi[k].c}">■</span> ${poi[k].n}</button>`).join("")}${way ? `<button class="b" data-a="noway">ПРИБРАТИ ЦІЛЬ</button>` : ""}</div></div></div>`);
+  win(`<h2>Карта</h2><div class="mapw"><canvas id="big" width="600" height="340"></canvas><div><p>Маленькі жовті: камери. Блакитні: блокпости.</p><p style="margin-top:8px">Куди їдемо?</p><div class="acts">${Object.keys(poi).map(k => `<button class="b w" data-a="way:${k}"><span style="color:${poi[k].c}">■</span> ${poi[k].n}</button>`).join("")}${way ? `<button class="b" data-a="noway">ПРИБРАТИ ЦІЛЬ</button>` : ""}</div></div></div>`);
   drawMap($("big").getContext("2d"), 600, 340, -120, 0, 600 / 880, true);
 }
 const DO = {
   close: closeWin, menu, map, docs: () => docs(), set: settings, salon: () => UI.salon(), next: nextQ,
-  rentgo() { const free = level() < 3; if (!free) { if (S.money < 5000) return; S.money -= 5000; } S.scoot = free ? { free: true } : { left: 900 }; S.rented = true; DO.callscoot(); save(); },
+  rentgo() { const free = level() < 3; if (!free) { if (rich() < 5000) return; spend(5000); } S.scoot = free ? { free: true } : { left: 900 }; S.rented = true; DO.callscoot(); save(); },
   callscoot() { if (exam) return toast("Спочатку закінчи іспит."); closeWin(); if (P.veh) leave(); drop(rental); rental = makeVehicle("scoot"); place(rental, roadSpot(P.x, P.z)); toast("Скутер стоїть на дорозі поруч."); snd.tap(); },
   call(i) { if (exam) return toast("Спочатку закінчи іспит."); const c = S.cars[i]; closeWin(); if (P.veh) leave(); drop(mine); mine = makeVehicle(c.id, c.c); place(mine, roadSpot(P.x, P.z)); toast(`${V[c.id].n} чекає на дорозі поруч.`); snd.tap(); },
   passgo() { const n = $("nm").value.trim(); if (!n) { $("nm").focus(); return; } S.name = n; S.pass = true; snd.win(); save(); docs("Паспорт готовий!"); },
   pizzago() { closeWin(); takePizza(); }, taxi() { closeWin(); takeTaxi(); }, quit() { endJob(); closeWin(); toast("Роботу скасовано."); },
-  pay(k) { const p = k === "A" ? 3000 : 5000; if (S.money < p || S.paid[k]) return; S.money -= p; S.paid[k] = true; save(); DO.learn(k); },
+  pay(k) { const p = k === "A" ? 3000 : 5000; if (rich() < p || S.paid[k]) return; spend(p); S.paid[k] = true; save(); DO.learn(k); },
   learn(k) { if (S.theory[k]) return win(`<h2>Іспит з їзди</h2><p>6 позначок за 90 секунд.</p><div class="acts"><button class="b" data-a="drive:${k}">ЗА КЕРМО</button></div>`); quiz = { cat: k, q: shuffle(SIGNS).slice(0, 5), i: 0, ok: 0 }; ask(); },
   drive: startDrive, ans: i => answer(+i), look,
-  buy(id, c) { const v = V[id]; if (S.money < v.price || !S.lic[v.k === "moto" ? "A" : "B"] || S.cars.some(q => q.id === id)) return; S.money -= v.price; S.cars.push({ id, c: c || v.c }); snd.win(); save(); DO.call(S.cars.length - 1); toast(`Вітаю! ${v.n} твій!<br>Він на дорозі поруч.`, 4000); },
+  buy(id, c) { const v = V[id]; if (rich() < v.price || !S.lic[v.k === "moto" ? "A" : "B"] || S.cars.some(q => q.id === id)) return; spend(v.price); S.cars.push({ id, c: c || v.c }); snd.win(); save(); DO.call(S.cars.length - 1); toast(`Вітаю! ${v.n} твій!<br>Він на дорозі поруч.`, 4000); },
+  put(v) { const n = v === "all" ? S.money : +v; if (n > S.money) return; S.money -= n; S.bank += n; snd.coin(); save(); UI.bank(); },
+  take(v) { const n = v === "all" ? S.bank : +v; if (n > S.bank) return; S.bank -= n; S.money += n; snd.coin(); save(); UI.bank(); },
+  fine(i) { if (payFines(+i)) UI.bank(); }, showdocs: checked, postgo() { closeWin(); openPost(post); }, postpay() { if (payFines()) DO.postgo(); },
   way(k) { way = poi[k]; closeWin(); }, noway() { way = null; closeWin(); },
   snd() { S.set.snd = !S.set.snd; save(); settings(); }, shd() { S.set.shadow = !S.set.shadow; applySet(); save(); settings(); }, px() { S.set.px = { 1: 1.5, 1.5: 2, 2: 1 }[S.set.px] || 1; applySet(); save(); settings(); },
   wipe() { win(`<h2>Точно спочатку?</h2><p>Це не можна повернути.</p><div class="acts"><button class="b w" data-a="wipego">ТАК, СТЕРТИ</button><button class="b" data-a="close">НІ, ГРАТИ ДАЛІ</button></div>`); },
@@ -593,7 +661,7 @@ function resetInput() { inp.x = inp.y = 0; inp.gas = inp.brk = false; for (const
   c.addEventListener("pointermove", e => { if (e.pointerId !== cid) return; camYaw -= (e.clientX - lx) * .007; camPitch = clamp(camPitch + (e.clientY - ly) * .004, .08, 1.1); lx = e.clientX; ly = e.clientY; dragT = 2; });
   for (const n of ["pointerup", "pointercancel"]) c.addEventListener(n, () => { cid = null; });
   const KM = { KeyW: "up", ArrowUp: "up", KeyS: "dn", ArrowDown: "dn", KeyA: "lt", ArrowLeft: "lt", KeyD: "rt", ArrowRight: "rt" };
-  addEventListener("keydown", e => { if (!started) return; if (e.code === "Escape" && paused) return closeWin(); if (paused || e.target.tagName === "INPUT") return; if (KM[e.code]) { keys[KM[e.code]] = true; e.preventDefault(); } if (e.repeat) return; if (e.code === "KeyE") $("act").click(); if (e.code === "KeyF") $("ent").click(); if (e.code === "KeyH") snd.horn(); if (e.code === "KeyM") map(); });
+  addEventListener("keydown", e => { if (!started) return; if (e.code === "Escape" && paused) return $("x").classList.contains("hide") ? undefined : closeWin(); if (paused || e.target.tagName === "INPUT") return; if (KM[e.code]) { keys[KM[e.code]] = true; e.preventDefault(); } if (e.repeat) return; if (e.code === "KeyE") $("act").click(); if (e.code === "KeyF") $("ent").click(); if (e.code === "KeyH") snd.horn(); if (e.code === "KeyM") map(); });
   addEventListener("keyup", e => { if (KM[e.code]) keys[KM[e.code]] = false; }); addEventListener("blur", resetInput); addEventListener("contextmenu", e => e.preventDefault());
 }
 let actFn = null, entFn = null; $("act").onclick = () => actFn && actFn(); $("ent").onclick = () => entFn && entFn(); $("horn").onclick = () => snd.horn(); $("menu").onclick = menu; $("mm").onclick = map;
@@ -602,8 +670,8 @@ let hudT = 0;
 const put = (el, h) => { if (el.__h !== h) { el.__h = h; el.innerHTML = h; } };
 function hud(dt) {
   if ((hudT -= dt) > 0) return; hudT = .1; const l = level(), g = goal();
-  put($("money"), uah(S.money)); put($("lvl"), "Рівень " + l); $("xp").firstElementChild.style.width = (S.xp - need(l)) / (need(l + 1) - need(l)) * 100 + "%";
-  put($("goal"), g.t + (g.x !== undefined ? ` <b>${Math.round(dist(P, g))} м</b>` : "")); if (P.veh) put($("spd"), Math.abs(Math.round(P.v * 3.6)) + " км/год");
+  put($("money"), uah(S.money)); put($("lvl"), "Рівень " + l + (S.bank ? "<br>Банк: " + uah(S.bank) : "") + (S.fines.length ? `<br><b class="bad">Штрафи: ${S.fines.length}</b>` : "")); $("xp").firstElementChild.style.width = (S.xp - need(l)) / (need(l + 1) - need(l)) * 100 + "%";
+  put($("goal"), g.t + (g.x !== undefined ? ` <b>${Math.round(dist(P, g))} м</b>` : "")); if (P.veh) { const k = Math.abs(Math.round(P.v * 3.6)), c = camNear(); put($("spd"), (c ? `<b class="${k > LIMIT ? "bad" : "yel"}">КАМЕРА ${LIMIT}</b><br>` : "") + k + " км/год"); }
   beam.visible = g.x !== undefined && dist(P, g) > 4; if (beam.visible) beam.position.set(g.x, 0, g.z); for (const k in poi) if (poi[k].m) poi[k].m.visible = !beam.visible || g.x !== poi[k].x || g.z !== poi[k].z; if (way && dist(P, way) < 9) { toast(`Ти на місці: ${way.n}`); way = null; }
   drawMap($("mm").getContext("2d"), 104, 104, P.x, P.z, .56);
   // що можна зробити поруч
@@ -635,7 +703,7 @@ function camera(dt) {
 let last = 0, time = 0, slow = 0, frames = 0, ft = 0;
 function step(dt) {
   if (P.veh) drive(P.veh, dt); else walk(dt);
-  drivers(dt); people(dt); jobs(dt); examStep(dt);
+  drivers(dt); people(dt); jobs(dt); examStep(dt); law(dt);
   if (S.scoot && !S.scoot.free && (S.scoot.left -= dt) <= 0) { S.scoot = null; drop(rental); rental = null; toast("Час оренди скутера закінчився."); save(); }
   camera(dt); hud(dt);
 }
@@ -662,5 +730,5 @@ addEventListener("pagehide", () => { if (started) save(); });
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 requestAnimationFrame(frame);
 // Для перевірок у браузері (scripts/check.mjs).
-window.uam = { info: () => ({ ...R.info.render, px: [R.domElement.width, R.domElement.height] }), cam: (y, p) => { camYaw = y; camPitch = p; dragT = 9; }, S, P, inp, poi, step, goal, TRACK, BLOCKS, get job() { return job; }, get exam() { return exam; }, get mine() { return mine; }, get rental() { return rental; }, traffic, pause: v => { paused = v; } };
+window.uam = { CAMS, POSTS, law, owed, info: () => ({ ...R.info.render, px: [R.domElement.width, R.domElement.height] }), cam: (y, p) => { camYaw = y; camPitch = p; dragT = 9; }, S, P, inp, poi, step, goal, TRACK, BLOCKS, get job() { return job; }, get exam() { return exam; }, get mine() { return mine; }, get rental() { return rental; }, traffic, pause: v => { paused = v; } };
 })();
