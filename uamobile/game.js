@@ -223,16 +223,17 @@ const AREA = [[-E - 6, E + 6, -E - 6, E + 6], [node(-5) - 6, node(-2) + 6, node(
 const BLOCKS = []; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) BLOCKS.push([i, j]); for (let i = -5; i < -2; i++) for (let j = 4; j < 7; j++) BLOCKS.push([i, j]);
 {
   const g = new Batch(), r = new Batch(), wn = new Batch(), gl = new Batch(); // рівне, шорстке, вікна, скло
-  const tree = (x, z, s = 1) => { const c = sp(["#4f9d3f", "#5fae48", "#3f8a3c", "#7ab648"]); r.cyl(x, 0, z, 2.2 * s, .24, .15, "#7a5230", 1, 6); r.add(ICO, c, x, 2.9 * s, z, 1.55 * s, 1.35 * s, 1.55 * s); r.add(ICO, c, x + .9 * s, 2.4 * s, z + .5 * s, s, .9 * s, s); r.add(ICO, c, x - .7 * s, 3.6 * s, z - .3 * s, 1.05 * s, .95 * s, 1.05 * s); circles.push({ x, z, r: .45 }); };
+  const tree = (x, z, s = 1) => { const c = sp(["#4f9d3f", "#5fae48", "#3f8a3c", "#7ab648"]); r.cyl(x, -.3, z, 2.2 * s + .3, .24, .15, "#7a5230", 1, 6); r.add(ICO, c, x, 2.9 * s, z, 1.55 * s, 1.35 * s, 1.55 * s); r.add(ICO, c, x + .9 * s, 2.4 * s, z + .5 * s, s, .9 * s, s); r.add(ICO, c, x - .7 * s, 3.6 * s, z - .3 * s, 1.05 * s, .95 * s, 1.05 * s); circles.push({ x, z, r: .45 }); };
   const flag = (x, z, h) => { g.cyl(x, 0, z, h, .08, .05, "#d9dde2", 1, 6); g.box(x + .95, h - 1.2, z, 1.8, .6, .06, "#ffd23f"); g.box(x + .95, h - .6, z, 1.8, .6, .06, "#2f7be0"); };
   const lamp = (x, z) => { g.cyl(x, 0, z, 4.6, .1, .06, "#3c4250", 1, 6); g.ball(x, 4.75, z, .24, .24, .24, "#fff3a8"); };
   const sign = (txt, x, y, z, w, bg, ry, fg = "#fff") => { const cw = Math.max(64, txt.length * 8 + 12); const t = tex(cw, 16, c => { c.fillStyle = bg; c.fillRect(0, 0, cw, 16); c.fillStyle = fg; c.font = "8px Px"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(txt, cw / 2, 9); });
     const m = new T.Mesh(new T.PlaneGeometry(w, w * 16 / cw), new T.MeshBasicMaterial({ map: t })); m.position.set(x, y, z); m.rotation.y = ry; scene.add(m); };
   // земля, дороги, розмітка
-  r.box(-120, -.5, 0, 1300, .5, 900, "#79b356", 6); r.box(0, -.4, 0, E * 2 + 14, .42, E * 2 + 14, "#5a5f6b", 4); r.box((node(-5) + node(-2)) / 2, -.4, (node(4) + node(7)) / 2, 194, .42, 194, "#5a5f6b", 4); r.box((node(-2) + node(0)) / 2, -.4, node(5), 106, .42, 13, "#5a5f6b", 4);
+  r.box(-120, -.7, 0, 1300, .5, 900, "#79b356", 6); // нижче за асфальт, інакше трава проступає крізь дорогу
+  r.box(0, -.4, 0, E * 2 + 14, .42, E * 2 + 14, "#5a5f6b", 4); r.box((node(-5) + node(-2)) / 2, -.4, (node(4) + node(7)) / 2, 194, .42, 194, "#5a5f6b", 4); r.box((node(-2) + node(0)) / 2, -.4, node(5), 106, .42, 13, "#5a5f6b", 4);
   r.box(E + 47, -.4, 0, 66, .45, 900, "#3f8fd0", 5); g.box(E + 11, 0, 0, 1, 1.1, E * 2 + 14, "#b9b3a3");
   for (const { a, b, d } of EDGES) {
-    const x = node(a), z = node(b), put = (along, across, l, w) => g.box(x + d[0] * along + d[1] * across, .02, z + d[1] * along + d[0] * across, d[0] ? l : w, .02, d[0] ? w : l, "#f1efe4");
+    const x = node(a), z = node(b), put = (along, across, l, w) => g.box(x + d[0] * along + d[1] * across, .02, z + d[1] * along + d[0] * across, d[0] ? l : w, .045, d[0] ? w : l, "#f1efe4");
     for (let q = 12; q <= 48; q += 6) put(q, 0, 2.6, .18);
     for (let q = -4; q <= 4; q += 2) { if (a !== -1) put(7.5, q, 2.4, .9); if (a + d[0] !== -1) put(B - 7.5, q, 2.4, .9); }
   }
