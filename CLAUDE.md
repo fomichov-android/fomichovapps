@@ -1,6 +1,6 @@
 # fomichovapps.com
 
-Static site for Maksym's Android apps, plus two browser games: «Керуй державою!» in `keruy/` and «UA mobile» in `uamobile/`. There is no build step: GitHub Pages serves `main` as it is, so a merge or push to `main` is a public release. Work on a branch and merge only when Maksym says so. The repository is public too, so keep private details out of files, commits and pull requests.
+Static site for Maksym's Android apps, plus the browser game «Керуй державою!» in `keruy/`. There is no build step: GitHub Pages serves `main` as it is, so a merge or push to `main` is a public release. Work on a branch and merge only when Maksym says so. The repository is public too, so keep private details out of files, commits and pull requests.
 
 ## Done means
 
@@ -18,14 +18,8 @@ Do what was asked. If you notice other work worth doing, list it at the end and 
 - Write game texts in Ukrainian through `T("…")` and add the English line to `EN`.
 - `keruy/chat-worker/` is not deployed by a merge. It runs on Cloudflare and has to be deployed separately, with the family code as the secret `FAMILY_CODE`. The code never goes into this repository.
 
-## The game «UA mobile»
-
-- A separate pixel-style 3D city game for one player, on a phone or tablet. The code is `uamobile/game.js`, and the texts are Ukrainian only.
-- The save is `uam_save1` in the browser. A new field needs a default in `fresh()`, and a new key inside a nested object needs it there too.
-- `uamobile/vendor/three.min.js` is three.js 0.188 bundled with esbuild from only the classes the game uses. To use another class, add it to the export list and bundle again.
-- After changing any file in `uamobile/`, keep the list in `sw.js` complete, because the game also opens offline.
-
 ## The site
 
 - The same app page exists in up to eight languages, and prices, features and links have to agree between them, so check the other languages when you change one.
 - Keep the addresses of the root pages `privacy-policy.html`, `terms.html` and `data-deletion.html`, which redirect into `legal/`, because store listings and installed apps may still point to them. AdMob reads `app-ads.txt` from the root.
+- «UA mobile» was a browser game in `uamobile/` until December 2026. It is becoming an Android app and is no longer part of this site.
