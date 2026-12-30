@@ -59,6 +59,11 @@
   --accent-emerald: #10b981;
   --header-bg: rgba(17, 24, 39, 0.88);
   --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.28), 0 4px 10px -2px rgba(0, 0, 0, 0.15);
+  /* Corner radius grows with the component; inside a 4px gap use the next step down */
+  --r-tag: 4px;                /* tags, badges */
+  --r-control: 8px;            /* inputs, small buttons, chips, menu items */
+  --r-card: 12px;              /* cards, large buttons, segmented switches */
+  --r-panel: 16px;             /* full-width panels */
 }
 
 html.theme-light {
@@ -71,11 +76,11 @@ html.theme-light {
   --text-heading: #0f172a;     /* Deep slate ink */
   --text-body: #334155;        /* Comfortable charcoal body */
   --text-muted: #475569;
-  --accent-amber: #d97706;     /* Rich readable amber */
-  --accent-amber-hover: #b45309;
+  --accent-amber: #b45309;     /* 5:1 on white, also under white button text */
+  --accent-amber-hover: #92400e;
   --accent-amber-text: #ffffff;
-  --accent-blue: #0284c7;
-  --accent-emerald: #059669;
+  --accent-blue: #0369a1;
+  --accent-emerald: #047857;
   --header-bg: rgba(248, 250, 252, 0.90);
   --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
 }
@@ -198,7 +203,7 @@ html.theme-light .text-yellow-400 {
   justify-content: center;
   width: 2.25rem;
   height: 2.25rem;
-  border-radius: 0.5rem;
+  border-radius: var(--r-control);
   border: 1px solid var(--border-color);
   background-color: var(--bg-elevated);
   color: var(--text-heading);
@@ -232,7 +237,7 @@ html.theme-light .text-yellow-400 {
     scroll-snap-align: center;
     background: var(--bg-elevated);
     border: 1px solid var(--border-color);
-    border-radius: 1rem;
+    border-radius: var(--r-panel);
     padding: 0.75rem;
   }
   /* Add padding at bottom of body when sticky mobile CTA bar is present */
@@ -252,7 +257,7 @@ html.theme-light .text-yellow-400 {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-top: 1px solid var(--border-color);
-  padding: 0.65rem 1rem;
+  padding: 0.75rem 1rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -271,7 +276,7 @@ html.theme-light .text-yellow-400 {
   padding: .5rem;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  border-radius: 1rem;
+  border-radius: var(--r-panel);
   border: 1px solid var(--border-color);
   background-color: var(--bg-elevated);
 }
@@ -283,7 +288,7 @@ html.theme-light .text-yellow-400 {
 }
 .comparison-table th,
 .comparison-table td {
-  padding: 0.85rem 1rem;
+  padding: 0.75rem 1rem;
   border-bottom: 1px solid var(--border-color);
 }
 .comparison-table th {
@@ -307,18 +312,18 @@ html.theme-light .text-yellow-400 {
 /* Language menu (all pages) */
 .mp-lang { position: relative; }
 .mp-lang summary {
-  list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .3rem;
-  font-size: .75rem; font-weight: 700; padding: .3rem .6rem; border-radius: .5rem;
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .25rem;
+  font-size: .75rem; font-weight: 700; padding: 0 .5rem; min-height: 2.25rem; border-radius: var(--r-control);
   border: 1px solid var(--border-color, #26344d); background: var(--bg-elevated, #182235); color: var(--text-heading, #f1f5f9);
 }
 .mp-lang summary::-webkit-details-marker { display: none; }
 .mp-lang[open] summary { border-color: var(--accent-amber, #eab308); }
 .mp-lang ul {
-  position: absolute; right: 0; top: calc(100% + .35rem); z-index: 60; min-width: 9.5rem;
-  margin: 0; padding: .3rem; list-style: none; border-radius: .6rem;
+  position: absolute; right: 0; top: calc(100% + .25rem); z-index: 60; min-width: 9.5rem;
+  margin: 0; padding: .25rem; list-style: none; border-radius: var(--r-card);
   border: 1px solid var(--border-color, #26344d); background: var(--bg-elevated, #182235); box-shadow: var(--shadow-card, none);
 }
-.mp-lang a, .mp-lang span.is-current { display: block; padding: .45rem .6rem; border-radius: .4rem; font-size: .85rem; text-decoration: none; color: var(--text-body, #cbd5e1); }
+.mp-lang a, .mp-lang span.is-current { display: block; padding: .5rem; border-radius: var(--r-control); font-size: .85rem; text-decoration: none; color: var(--text-body, #cbd5e1); }
 .mp-lang a:hover { background: var(--bg-subtle, #0e1523); color: var(--text-heading, #f1f5f9); }
 .mp-lang span.is-current { background: var(--accent-amber, #eab308); color: var(--accent-amber-text, #0f172a); font-weight: 700; }
 
@@ -366,7 +371,7 @@ body section.rounded-2xl.bg-brand-card:has(.rounded-xl[class*="border"], .rounde
 body .bg-brand-card:has(> .feat-ico:first-child) {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  column-gap: .6rem;
+  column-gap: .5rem;
   align-items: center;
   align-content: start;
 }
@@ -389,7 +394,7 @@ body span.text-xs.uppercase.tracking-wider:has(+ h2) { display: none; }
   .comparison-table tbody,
   .comparison-table tr,
   .comparison-table td { display: block; width: 100%; }
-  .comparison-table tr { padding: .9rem 1rem; border-bottom: 1px solid var(--border-color); }
+  .comparison-table tr { padding: 1rem; border-bottom: 1px solid var(--border-color); }
   .comparison-table tr:last-child { border-bottom: none; }
   .comparison-table td { padding: .25rem 0; border: 0; }
   .comparison-table td[data-label]::before {
@@ -399,7 +404,7 @@ body span.text-xs.uppercase.tracking-wider:has(+ h2) { display: none; }
     font-weight: 700;
     color: var(--text-muted);
   }
-  .comparison-table td:first-child { font-size: 1rem; padding-bottom: .4rem; }
+  .comparison-table td:first-child { font-size: 1rem; padding-bottom: .5rem; }
   .comparison-table td:first-child::before { display: none; }
   .comparison-table tr:hover td { background-color: transparent; }
 }
@@ -456,6 +461,10 @@ body[data-app="linear-cutting"] {
   --accent-amber-text: #1b1400;
   --accent-blue: #8fc8ff;
   --header-bg: rgba(15, 35, 70, 0.92);
+  --r-tag: 0px;
+  --r-control: 4px;
+  --r-card: 4px;
+  --r-panel: 4px;
   --shadow-card: none;
   background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.2px) !important;
   background-size: 22px 22px !important;
@@ -474,6 +483,7 @@ html.theme-light body[data-app="linear-cutting"] {
   --accent-amber-hover: #000000;
   --accent-amber-text: #f3f1ea;
   --accent-blue: #0047b3;
+  --accent-emerald: #065f46;
   --header-bg: rgba(243, 241, 234, 0.94);
   background-image: radial-gradient(rgba(21, 23, 28, 0.08) 1px, transparent 1.2px) !important;
 }
@@ -488,4 +498,84 @@ body[data-app="linear-cutting"] .hero-for {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: .85rem;
   color: var(--accent-blue);
+}
+
+/* ==========================================================================
+   Design rules pass (30 Dec 2026): one grid, flat panels, readable controls
+   ========================================================================== */
+
+/* Flat panels. The final call to action faded to a dark colour in the light theme,
+   which hid its text; the monogram tile had a decorative gradient. */
+body .bg-gradient-to-b,
+body .bg-gradient-to-br { background-image: none !important; background-color: var(--bg-elevated) !important; }
+body .bg-gradient-to-br { background-color: var(--bg-subtle) !important; border-color: var(--border-color) !important; box-shadow: none !important; }
+
+/* Headings break into even lines, no single word left on the last one */
+h1, h2 { text-wrap: balance; }
+h3 { text-wrap: pretty; }
+
+/* One left edge: page intro, section headings and FAQ start on the same line as the cards */
+main > section:first-child .text-center,
+main > section.grid .text-center,
+main > div:first-child > section.text-center,
+main > section > .text-center.mx-auto:has(> h2),
+main > section.max-w-3xl > h2.text-center { text-align: left !important; }
+main > section:first-child .mx-auto,
+main > section.grid .mx-auto,
+main > section > .text-center.mx-auto:has(> h2) { margin-left: 0 !important; }
+main > section:first-child .justify-center.flex-wrap,
+main > section.grid .justify-center.flex-wrap,
+main > section:first-child .justify-center.sm\:flex-row,
+main > section.grid .justify-center.sm\:flex-row { justify-content: flex-start !important; }
+main > section > .text-center.mx-auto:has(> h2) { max-width: 48rem !important; }
+main > section.max-w-3xl:has(> h2.text-center),
+main > section > .max-w-3xl.mx-auto { max-width: none !important; }
+main > section > .max-w-3xl.mx-auto > p { max-width: 48rem; }
+main > section > .text-center:has(> .js-gp-link:only-child),
+main > section > p.text-center:has(> a:only-child) { text-align: left !important; }
+
+/* FAQ uses the page width: two columns on wide screens, a last odd card fills its row */
+@media (min-width: 1024px) {
+  main > section.max-w-3xl > div.space-y-3 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  main > section.max-w-3xl > div.space-y-3 > * { margin: 0 !important; }
+  main > section.max-w-3xl > div.space-y-3 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* Long names such as Android permission codes wrap instead of widening the page */
+code, h3 { overflow-wrap: anywhere; }
+
+/* Small buttons and chips: at least 36px high, the same as the theme button */
+body a.rounded-lg[class*="py-"],
+body .mc-mode { min-height: 2.25rem; }
+body a.rounded-lg[class*="py-"]:not(.hidden) { display: inline-flex; align-items: center; justify-content: center; }
+
+/* Large buttons and panels: padding on the 4-8-12-16-24 scale */
+body a[class*="py-3.5"] { padding-top: .75rem !important; padding-bottom: .75rem !important; }
+body a[class*="px-7"] { padding-left: 1.5rem !important; padding-right: 1.5rem !important; }
+body a[class*="px-3.5"] { padding-left: .75rem !important; padding-right: .75rem !important; }
+body .gap-3\.5 { gap: .75rem !important; }
+@media (min-width: 640px) { body .sm\:p-7 { padding: 1.5rem !important; } }
+
+/* 404 page: its colours were fixed for the dark theme */
+body .bg-\[\#182235\] { background-color: var(--bg-elevated) !important; }
+body .border-\[\#26344d\] { border-color: var(--border-color) !important; }
+html.theme-light a.bg-\[\#26344d\] { background-color: #e2e8f0 !important; }
+
+/* Step numbers in the light theme: darker digit on the tinted circle */
+html.theme-light .rounded-full.text-brand-amber,
+html.theme-light .text-amber-400 { color: #92400e !important; }
+
+/* Table header strip follows the inner corner of its frame */
+.comparison-table th:first-child { border-radius: var(--r-control) 0 0 var(--r-control); }
+.comparison-table th:last-child { border-radius: 0 var(--r-control) var(--r-control) 0; }
+
+/* Numbers line up when results change */
+.pc-unit, .pc-diff, .pc-total, .pc-size-cost, .mc-card-value, .mc-stat-value, .lc-facts dd, .lc-bar-head { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 639px) {
+  /* Section title and its note go one under the other instead of squeezing the title */
+  main > section > .border-b.justify-between:has(> h2) { flex-direction: column; align-items: flex-start; gap: .25rem; }
+  /* Final call to action: narrower side padding so the button text stays on one line */
+  main > section.p-8 { padding-left: 1rem !important; padding-right: 1rem !important; }
+  main > section.p-8 > a.js-gp-link { padding-left: 1rem !important; padding-right: 1rem !important; }
 }
