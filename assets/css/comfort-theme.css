@@ -579,3 +579,31 @@ html.theme-light .text-amber-400 { color: #92400e !important; }
   main > section.p-8 { padding-left: 1rem !important; padding-right: 1rem !important; }
   main > section.p-8 > a.js-gp-link { padding-left: 1rem !important; padding-right: 1rem !important; }
 }
+
+/* ==========================================================================
+   Unslop pass (1 Jan 2027): one filled button, quiet tags, gaps on the scale
+   ========================================================================== */
+
+/* A tag must not look like a button: soft fill instead of the button colour */
+body span.bg-brand-amber.text-black.rounded {
+  background-color: color-mix(in srgb, var(--accent-amber) 12%, transparent) !important;
+  color: var(--accent-amber) !important;
+  box-shadow: none;
+}
+html.theme-light body span.bg-brand-amber.text-black.rounded { color: var(--accent-amber-hover) !important; }
+
+/* Facts under the home page intro are text, not buttons: no box, no shadow */
+body span.bg-\[\#0f172a\].border { background: transparent !important; border-color: transparent !important; box-shadow: none; padding-left: 0; padding-right: .5rem; }
+
+/* App cards: "Overview" leads, "Google Play" is the quieter second action in both themes */
+html.theme-light a.js-gp-link.flex-1.bg-slate-800 { background-color: transparent !important; border: 1px solid var(--border-color); }
+html.theme-light a.js-gp-link.flex-1.bg-slate-800:hover { background-color: var(--bg-subtle) !important; }
+
+/* 10px and 40px gaps were off the 4-8-12-16-24-32 scale */
+body .gap-2\.5 { gap: .5rem !important; }
+body .gap-10 { gap: 2rem !important; }
+body main .mt-10 { margin-top: 2rem !important; }
+body .mt-2\.5 { margin-top: .5rem !important; }
+body .px-2\.5 { padding-left: .5rem !important; padding-right: .5rem !important; }
+body .py-2\.5 { padding-top: .5rem !important; padding-bottom: .5rem !important; }
+@media (min-width: 640px) { body .sm\:p-10 { padding: 2rem !important; } }

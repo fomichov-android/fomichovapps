@@ -665,6 +665,15 @@
       return i;
     }
 
+    // The caption stays visible after the field is filled (a placeholder does not)
+    function labelled(input) {
+      var wrap = el("label", "pc-field");
+      wrap.appendChild(el("span", "pc-label", input.placeholder));
+      input.placeholder = "";
+      wrap.appendChild(input);
+      return wrap;
+    }
+
     function render() {
       modes.querySelectorAll(".pc-mode").forEach(function (b) {
         var on = b.getAttribute("data-mode") === state.mode;
@@ -692,10 +701,10 @@
         }
         row.appendChild(head);
         var fields = el("div", "pc-fields");
-        fields.appendChild(makeInput("pc-price", item.price, t.price, "decimal",
-          function (v) { item.price = v; }));
-        fields.appendChild(makeInput("pc-amount", item.amount, t.amount[state.mode],
-          state.mode === "pieces" ? "numeric" : "decimal", function (v) { item.amount = v; }));
+        fields.appendChild(labelled(makeInput("pc-price", item.price, t.price, "decimal",
+          function (v) { item.price = v; })));
+        fields.appendChild(labelled(makeInput("pc-amount", item.amount, t.amount[state.mode],
+          state.mode === "pieces" ? "numeric" : "decimal", function (v) { item.amount = v; })));
         row.appendChild(fields);
         row.appendChild(el("div", "pc-result"));
         list.appendChild(row);
@@ -736,7 +745,9 @@
         res.textContent = "";
         row.classList.remove("is-best");
         if (up == null) return;
-        res.appendChild(el("span", "pc-unit", nf.format(up) + " " + t.per[state.mode]));
+        var unit = el("span", "pc-unit", nf.format(up) + " ");
+        unit.appendChild(el("span", "pc-per", t.per[state.mode]));
+        res.appendChild(unit);
         if (valid.length >= 2) {
           if (Math.abs(up - min) < 0.0001) {
             row.classList.add("is-best");
